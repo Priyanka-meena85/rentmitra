@@ -21,7 +21,14 @@
         "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Lift", "Car Parking", "24h Water", "Power Backup", "WiFi", "Gym"]
+      "amenities": [
+        "Lift",
+        "Car Parking",
+        "24h Water",
+        "Power Backup",
+        "WiFi",
+        "Gym"
+      ]
     },
     {
       "id": "FLAT-102",
@@ -43,7 +50,13 @@
         "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Lift", "24h Water", "Gated Security", "WiFi", "Market 100m"]
+      "amenities": [
+        "Lift",
+        "24h Water",
+        "Gated Security",
+        "WiFi",
+        "Market 100m"
+      ]
     },
     {
       "id": "FLAT-103",
@@ -65,7 +78,13 @@
         "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Clubhouse", "Swimming Pool", "2 Reserved Parking", "Power Backup", "Gym"]
+      "amenities": [
+        "Clubhouse",
+        "Swimming Pool",
+        "2 Reserved Parking",
+        "Power Backup",
+        "Gym"
+      ]
     },
     {
       "id": "FLAT-104",
@@ -87,7 +106,13 @@
         "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Food Included Option", "AC", "WiFi", "Daily Cleaning", "Power Backup"]
+      "amenities": [
+        "Food Included Option",
+        "AC",
+        "WiFi",
+        "Daily Cleaning",
+        "Power Backup"
+      ]
     },
     {
       "id": "FLAT-105",
@@ -108,7 +133,12 @@
       "images": [
         "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Main Road Facing", "High Footfall", "Water Connection", "24/7 Access"]
+      "amenities": [
+        "Main Road Facing",
+        "High Footfall",
+        "Water Connection",
+        "24/7 Access"
+      ]
     },
     {
       "id": "FLAT-106",
@@ -129,7 +159,12 @@
       "images": [
         "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
       ],
-      "amenities": ["Park Facing", "Metro 200m", "Modular Kitchen", "Terrace Access"]
+      "amenities": [
+        "Park Facing",
+        "Metro 200m",
+        "Modular Kitchen",
+        "Terrace Access"
+      ]
     }
   ],
   "tenants": [
@@ -174,21 +209,105 @@
     }
   ],
   "rentCollections": [
-    { "id": "RC-01", "property": "Flat 204, Royal Palm", "tenant": "Rahul Verma", "dueDate": "05 Dec 2026", "amount": 14500, "status": "Paid" },
-    { "id": "RC-02", "property": "Flat 302, Gaur City", "tenant": "Amit Singhal", "dueDate": "05 Nov 2026", "amount": 12200, "status": "Late" },
-    { "id": "RC-03", "property": "Tower 4, ATS Pristine", "tenant": "Col. Rajesh Tyagi", "dueDate": "05 Dec 2026", "amount": 28000, "status": "Paid" },
-    { "id": "RC-04", "property": "Studio 12, DLF Phase 5", "tenant": "Deepak Rawat", "dueDate": "01 Dec 2026", "amount": 9500, "status": "Pending" }
+    {
+      "id": "RC-01",
+      "property": "Flat 204, Royal Palm",
+      "tenant": "Rahul Verma",
+      "dueDate": "05 Dec 2026",
+      "amount": 14500,
+      "status": "Paid"
+    },
+    {
+      "id": "RC-02",
+      "property": "Flat 302, Gaur City",
+      "tenant": "Amit Singhal",
+      "dueDate": "05 Nov 2026",
+      "amount": 12200,
+      "status": "Late"
+    },
+    {
+      "id": "RC-03",
+      "property": "Tower 4, ATS Pristine",
+      "tenant": "Col. Rajesh Tyagi",
+      "dueDate": "05 Dec 2026",
+      "amount": 28000,
+      "status": "Paid"
+    },
+    {
+      "id": "RC-04",
+      "property": "Studio 12, DLF Phase 5",
+      "tenant": "Deepak Rawat",
+      "dueDate": "01 Dec 2026",
+      "amount": 9500,
+      "status": "Pending"
+    }
   ],
   "commissions": [
-    { "id": "COM-01", "date": "15 Nov 2026", "property": "Flat 204, Royal Palm", "tenant": "Rahul Verma", "rent": 14500, "commission": 14500, "status": "Received" },
-    { "id": "COM-02", "date": "20 Nov 2026", "property": "ATS Pristine 3BHK", "tenant": "Col. Rajesh Tyagi", "rent": 28000, "commission": 28000, "status": "Received" },
-    { "id": "COM-03", "date": "24 Nov 2026", "property": "Studio 12, Gurgaon", "tenant": "Deepak Rawat", "rent": 9500, "commission": 9500, "status": "Received" },
-    { "id": "COM-04", "date": "25 Nov 2026", "property": "Lajpat Nagar 2BHK", "tenant": "Mrs. Kamla Devi Deal", "rent": 22000, "commission": 8000, "status": "Pending" }
+    {
+      "id": "COM-01",
+      "date": "15 Nov 2026",
+      "property": "Flat 204, Royal Palm",
+      "tenant": "Rahul Verma",
+      "rent": 14500,
+      "commission": 14500,
+      "status": "Received"
+    },
+    {
+      "id": "COM-02",
+      "date": "20 Nov 2026",
+      "property": "ATS Pristine 3BHK",
+      "tenant": "Col. Rajesh Tyagi",
+      "rent": 28000,
+      "commission": 28000,
+      "status": "Received"
+    },
+    {
+      "id": "COM-03",
+      "date": "24 Nov 2026",
+      "property": "Studio 12, Gurgaon",
+      "tenant": "Deepak Rawat",
+      "rent": 9500,
+      "commission": 9500,
+      "status": "Received"
+    },
+    {
+      "id": "COM-04",
+      "date": "25 Nov 2026",
+      "property": "Lajpat Nagar 2BHK",
+      "tenant": "Mrs. Kamla Devi Deal",
+      "rent": 22000,
+      "commission": 8000,
+      "status": "Pending"
+    }
   ],
   "leads": [
-    { "id": "VISIT-1024", "tenant": "Amit Kumar", "phone": "9876501234", "property": "Flat 204, Royal Palm", "date": "26 Nov 2026", "time": "11:00 AM", "status": "Visit Done" },
-    { "id": "VISIT-1025", "tenant": "Pooja Hegde", "phone": "9811199887", "property": "Flat 302, Gaur City", "date": "26 Nov 2026", "time": "02:00 PM", "status": "Token Done" },
-    { "id": "VISIT-1026", "tenant": "Saurabh Mishra", "phone": "9988776655", "property": "ATS Pristine 3BHK", "date": "27 Nov 2026", "time": "05:00 PM", "status": "New" }
+    {
+      "id": "VISIT-1024",
+      "tenant": "Amit Kumar",
+      "phone": "9876501234",
+      "property": "Flat 204, Royal Palm",
+      "date": "26 Nov 2026",
+      "time": "11:00 AM",
+      "status": "Visit Done"
+    },
+    {
+      "id": "VISIT-1025",
+      "tenant": "Pooja Hegde",
+      "phone": "9811199887",
+      "property": "Flat 302, Gaur City",
+      "date": "26 Nov 2026",
+      "time": "02:00 PM",
+      "status": "Token Done"
+    },
+    {
+      "id": "VISIT-1026",
+      "tenant": "Saurabh Mishra",
+      "phone": "9988776655",
+      "property": "ATS Pristine 3BHK",
+      "date": "27 Nov 2026",
+      "time": "05:00 PM",
+      "status": "New"
+    }
   ],
   "complaints": [
     {

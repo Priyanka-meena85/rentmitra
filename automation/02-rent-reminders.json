@@ -1,0 +1,142 @@
+{
+  "name": "RentMitraa — Rent Reminders (Cron)",
+  "meta": {
+    "description": "Roz subah 10 baje chalta hai. Due se 3 din pehle, due date par aur overdue par tenants ko WhatsApp reminder bhejta hai — naam, amount aur UPI link ke saath.",
+    "setup": [
+      "1. Schedule Trigger ka time apne hisaab se badlo (default 10:00 AM).",
+      "2. 'Reminders Lao' node ka URL apne server ka daalo.",
+      "3. Server par UPI_VPA aur UPI_NAME env set karo, warna default placeholder UPI aayega.",
+      "4. Starter plan par din me 10 se zyada mat bhejo — Loop node ka limit dekh lo."
+    ],
+    "important": "Ye messages tabhi apne aap jaate hain jab WhatsApp Business API juda ho. Warna reminders list nikaal ke manually bhejni padti hai."
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "cronExpression", "expression": "0 10 * * *" }] }
+      },
+      "id": "cron",
+      "name": "Roz Subah 10 Baje",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:4000/api/automation/rent-reminders?window=3",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Automation-Token", "value": "={{ $env.AUTOMATION_TOKEN || '' }}" }
+          ]
+        },
+        "options": { "timeout": 15000 }
+      },
+      "id": "fetch",
+      "name": "Reminders Lao",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": { "fieldToSplitOut": "reminders", "options": {} },
+      "id": "split",
+      "name": "Ek Ek Karke",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "version": 2 },
+          "conditions": [
+            {
+              "id": "has-phone",
+              "leftValue": "={{ $json.phone }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "has-phone",
+      "name": "Number Hai?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [860, 300]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $json.phone }}",
+        "textBody": "={{ $json.message }}\n\nUPI se bharna ho to: {{ $json.upiLink }}"
+      },
+      "id": "send",
+      "name": "Reminder Bhejo",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [1090, 220]
+    },
+    {
+      "parameters": { "amount": 3, "unit": "seconds" },
+      "id": "throttle",
+      "name": "3 Second Ruko",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1300, 220],
+      "webhookId": "rentmitraa-reminder-throttle"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/api/automation/delivery-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-Automation-Token", "value": "={{ $env.AUTOMATION_TOKEN || '' }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('Ek Ek Karke').item.json.phone, kind: 'rent-' + $('Ek Ek Karke').item.json.kind, status: 'sent', workflow: 'rent-reminders' }) }}"
+      },
+      "id": "log",
+      "name": "Delivery Log",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1510, 220]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $env.AGENT_WHATSAPP_NUMBER }}",
+        "textBody": "=⚠️ {{ $json.tenant }} ({{ $json.property }}) ka number record me nahi hai — ₹{{ $json.pending }} pending hai. Manually dekh lijiye."
+      },
+      "id": "no-phone-alert",
+      "name": "Number Nahi — Agent Ko Batao",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [1090, 400]
+    }
+  ],
+  "connections": {
+    "Roz Subah 10 Baje": { "main": [[{ "node": "Reminders Lao", "type": "main", "index": 0 }]] },
+    "Reminders Lao": { "main": [[{ "node": "Ek Ek Karke", "type": "main", "index": 0 }]] },
+    "Ek Ek Karke": { "main": [[{ "node": "Number Hai?", "type": "main", "index": 0 }]] },
+    "Number Hai?": {
+      "main": [
+        [{ "node": "Reminder Bhejo", "type": "main", "index": 0 }],
+        [{ "node": "Number Nahi — Agent Ko Batao", "type": "main", "index": 0 }]
+      ]
+    },
+    "Reminder Bhejo": { "main": [[{ "node": "3 Second Ruko", "type": "main", "index": 0 }]] },
+    "3 Second Ruko": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

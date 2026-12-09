@@ -1,0 +1,128 @@
+{
+  "name": "RentMitraa — Lead Auto-Responder",
+  "meta": {
+    "description": "Client WhatsApp par message kare -> Mitraa 10 second me reply kare, lead CRM me jaaye, aur mushkil sawaal par Sharma Ji ko alert jaaye.",
+    "setup": [
+      "1. WhatsApp Trigger node me apna WhatsApp Business API credential lagao.",
+      "2. 'Ask Mitraa' node ka URL apne server ka daalo (default http://localhost:4000).",
+      "3. Agar AUTOMATION_TOKEN set kiya hai to header me wahi token daalo.",
+      "4. Workflow Active karo."
+    ]
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "updates": ["messages"]
+      },
+      "id": "wa-trigger",
+      "name": "WhatsApp Message Aaya",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [220, 300],
+      "webhookId": "rentmitraa-lead-inbound"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/api/automation/whatsapp/inbound",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-Automation-Token", "value": "={{ $env.AUTOMATION_TOKEN || '' }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: $json.messages[0].from, name: $json.contacts?.[0]?.profile?.name || '', message: $json.messages[0].text?.body || '' }) }}",
+        "options": { "timeout": 10000 }
+      },
+      "id": "ask-mitraa",
+      "name": "Ask Mitraa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $('WhatsApp Message Aaya').item.json.messages[0].from }}",
+        "textBody": "={{ $json.reply }}"
+      },
+      "id": "send-reply",
+      "name": "Client Ko Reply Bhejo",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [720, 220]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "version": 2 },
+          "conditions": [
+            {
+              "id": "needs-human",
+              "leftValue": "={{ $json.notifyAgent }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "needs-human",
+      "name": "Insaan Chahiye?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [720, 400]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
+        "recipientPhoneNumber": "={{ $env.AGENT_WHATSAPP_NUMBER }}",
+        "textBody": "=🔔 Naya lead chahiye attention\n\n{{ $json.agentNotice }}\n\nConfidence: {{ $json.confidence }}\nIntent: {{ $json.intent }}"
+      },
+      "id": "alert-agent",
+      "name": "Sharma Ji Ko Alert",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [960, 400]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4000/api/automation/delivery-log",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" },
+            { "name": "X-Automation-Token", "value": "={{ $env.AUTOMATION_TOKEN || '' }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $('WhatsApp Message Aaya').item.json.messages[0].from, kind: 'lead-autoreply', status: 'sent', workflow: 'lead-autoresponder' }) }}"
+      },
+      "id": "log-delivery",
+      "name": "Delivery Log",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 220]
+    }
+  ],
+  "connections": {
+    "WhatsApp Message Aaya": { "main": [[{ "node": "Ask Mitraa", "type": "main", "index": 0 }]] },
+    "Ask Mitraa": {
+      "main": [[
+        { "node": "Client Ko Reply Bhejo", "type": "main", "index": 0 },
+        { "node": "Insaan Chahiye?", "type": "main", "index": 0 }
+      ]]
+    },
+    "Client Ko Reply Bhejo": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] },
+    "Insaan Chahiye?": { "main": [[{ "node": "Sharma Ji Ko Alert", "type": "main", "index": 0 }], []] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}

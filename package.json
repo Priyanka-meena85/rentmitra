@@ -1,12 +1,26 @@
 {
-  "name": "rentwala-sharma-rentals",
-  "version": "2.0.0",
-  "description": "Full-Stack Real Estate Rental Agent Platform - Sharma Rentals",
+  "name": "rentmitraa",
+  "version": "3.0.0",
+  "description": "RentMitraa - Property platform for rental brokers, PG owners, landlords and resale dealers. Verified listings, transparent pricing, rent collection, WhatsApp automation and a trained assistant.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node build/build-pages.js",
+    "test": "node tests/assistant.test.js && node tests/site.test.js && node tests/shell.test.js",
+    "check": "npm run build && npm test && node --check server.js",
+    "dev": "node build/build-pages.js && node server.js"
   },
-  "keywords": ["real-estate", "rental-agent", "full-stack", "rentwala"],
+  "keywords": [
+    "real-estate",
+    "rental",
+    "pg-management",
+    "property",
+    "whatsapp-automation",
+    "n8n"
+  ],
   "author": "Sharma Rentals",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
 }

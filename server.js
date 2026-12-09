@@ -18,6 +18,8 @@ const handleToken = require('./src/routes/token');
 const handleRent = require('./src/routes/rent');
 const handleCommission = require('./src/routes/commission');
 const handleMaintenance = require('./src/routes/maintenance');
+const handleAssistant = require('./src/routes/assistant');
+const handleAutomation = require('./src/routes/automation');
 
 const PORT = process.env.PORT || 4000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -63,7 +65,11 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
+  '.woff2': 'font/woff2'
 };
 
 const server = http.createServer(async (req, res) => {
@@ -143,20 +149,106 @@ const server = http.createServer(async (req, res) => {
       if (handled !== false) return;
     }
 
+    // Mitraa assistant
+    if (pathname.startsWith('/api/assistant')) {
+      const handled = await handleAssistant(req, res, pathname, method, parseBody, sendJson);
+      if (handled !== false) return;
+    }
+
+    // n8n automation webhooks
+    if (pathname.startsWith('/api/automation')) {
+      const handled = await handleAutomation(req, res, pathname, method, parseBody, sendJson);
+      if (handled !== false) return;
+    }
+
     return sendJson(res, 404, { error: 'API endpoint not found' });
   }
 
   // ================= 2. STATIC ASSET SERVING =================
+  // Resolution order: project root (index.html, features/, assets/, solutions.html)
+  // then public/ for legacy assets. The project root is the real site now —
+  // public/index.html used to shadow it and serve a stale copy of the homepage.
+  const ROOTS = [__dirname, PUBLIC_DIR];
+
+  // The project root holds the site AND the source, database, build scripts and
+  // .git. Serving it wholesale would publish data/db.json (tenant names, phone
+  // numbers, ID references) and .git/config to anyone who asks. Only these
+  // paths are web-reachable from the root; everything else is denied.
+  // public/ stays fully served — it contains nothing but assets.
+  const ROOT_DIRS = ['assets', 'features'];
+  const ROOT_FILES = [
+    'index.html', 'solutions.html', 'pricing.html',
+    'sitemap.xml', 'robots.txt', 'manifest.json', 'sw.js',
+    'logo.png', 'logo.jpg', 'logo_cropped.jpg', 'favicon.ico'
+  ];
+
+  function allowedFromRoot(relPath) {
+    const p = relPath.split(path.sep).join('/').replace(/^\/+/, '');
+    if (!p) return false;
+    if (ROOT_FILES.includes(p)) return true;
+    return ROOT_DIRS.some(d => p === d || p.startsWith(d + '/'));
+  }
+
+  function resolveStatic(urlPath) {
+    let decoded;
+    try {
+      decoded = decodeURIComponent(urlPath);
+    } catch (_) {
+      return null;                        // malformed percent-encoding
+    }
+    if (decoded.indexOf('\0') !== -1) return null;
+
+    // Normalise and refuse anything that climbs out of the served roots.
+    // Without this, a request for /../../ can read files outside the project.
+    const safe = path.normalize(decoded).replace(/^(\.\.[/\\])+/, '');
+
+    for (const root of ROOTS) {
+      const candidate = path.resolve(root, '.' + path.sep + safe);
+      const rootResolved = path.resolve(root);
+      if (candidate !== rootResolved && !candidate.startsWith(rootResolved + path.sep)) {
+        continue;                         // escaped the root — skip this one
+      }
+      if (root === __dirname && !allowedFromRoot(path.relative(rootResolved, candidate))) {
+        continue;                         // not a public path in the project root
+      }
+      try {
+        const st = fs.statSync(candidate);
+        if (st.isFile()) return candidate;
+        if (st.isDirectory()) {
+          const idx = path.join(candidate, 'index.html');
+          if (fs.existsSync(idx)) return idx;
+        }
+      } catch (_) { /* not here, try next root */ }
+    }
+    return null;
+  }
+
   let filePath;
   if (pathname === '/' || pathname === '/index.html') {
-    // Check public/index.html first, fallback to root index.html
-    const publicIndex = path.join(PUBLIC_DIR, 'index.html');
-    filePath = fs.existsSync(publicIndex) ? publicIndex : ROOT_INDEX;
+    filePath = ROOT_INDEX;
   } else {
-    filePath = path.join(PUBLIC_DIR, pathname);
-    if (!fs.existsSync(filePath)) {
-      filePath = path.join(__dirname, pathname);
+    filePath = resolveStatic(pathname);
+    // Pretty URLs: /solutions and /features/token-lock -> .html
+    if (!filePath && !path.extname(pathname)) {
+      filePath = resolveStatic(pathname.replace(/\/$/, '') + '.html');
     }
+  }
+
+  if (!filePath) {
+    res.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    return res.end(
+      '<!DOCTYPE html><meta charset="utf-8"><title>404</title>' +
+      '<body style="font-family:system-ui;background:#FFFBF5;color:#1C1917;' +
+      'display:grid;place-items:center;height:100vh;margin:0;text-align:center">' +
+      '<div><h1 style="font-size:3rem;margin:0">404</h1>' +
+      '<p>Ye page nahi mila.</p>' +
+      '<p><a href="/" style="color:#C2410C;font-weight:700">Home</a> &middot; ' +
+      '<a href="/features/" style="color:#C2410C;font-weight:700">Features</a> &middot; ' +
+      '<a href="/solutions.html" style="color:#C2410C;font-weight:700">Solutions</a></p></div>'
+    );
   }
 
   fs.stat(filePath, (err, stats) => {
@@ -168,21 +260,37 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
+    // HTML must revalidate or users keep seeing yesterday's build.
+    // Fingerprint-free assets get a short cache; images get a long one.
+    const cache = ext === '.html'
+      ? 'no-cache'
+      : (ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.svg' || ext === '.ico')
+        ? 'public, max-age=604800'
+        : 'public, max-age=3600';
+
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': 'public, max-age=3600'
+      'Cache-Control': cache,
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Last-Modified': stats.mtime.toUTCString()
     });
 
     const stream = fs.createReadStream(filePath);
+    stream.on('error', () => { if (!res.headersSent) res.writeHead(500); res.end(); });
     stream.pipe(res);
   });
 });
 
 server.listen(PORT, () => {
   console.log('================================================================');
-  console.log('  🏛️  RentWala - Sharma Rentals Full-Stack Platform Active  ');
+  console.log('  RentMitraa - Sharma Rentals  |  Full-Stack Property Platform');
   console.log(`  🔗  Web App:  http://localhost:${PORT}                      `);
   console.log(`  📡  REST API: http://localhost:${PORT}/api/health           `);
-  console.log('  💾  Database: data/db.json (Live Persistence)                 ');
+  console.log('  DB:       data/db.json');
+  console.log(`  Pages:    ${require('./build/features').FEATURES.length} feature pages + solutions + pricing`);
+  console.log(`  Mitraa:   http://localhost:${PORT}/api/assistant/health`);
+  console.log(`  n8n:      http://localhost:${PORT}/api/automation/health`);
   console.log('================================================================');
 });

@@ -1,5 +1,5 @@
 {
-  "name": "RentMitraa - Sharma Rentals",
+  "name": "RentMitraa — Sharma Rentals",
   "short_name": "RentMitraa",
   "description": "Delhi-NCR Ka Sabse Bharosemand Rental Agent Platform",
   "start_url": "/",
@@ -8,14 +8,39 @@
   "theme_color": "#C2410C",
   "icons": [
     {
-      "src": "/logo.jpg",
+      "src": "/logo.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "/logo.jpg",
+      "src": "/logo.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "/",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Ghar Dhoondo",
+      "url": "/index.html#properties-section"
+    },
+    {
+      "name": "Features",
+      "url": "/features/"
+    },
+    {
+      "name": "Solutions",
+      "url": "/solutions.html"
+    },
+    {
+      "name": "Pricing",
+      "url": "/pricing.html"
     }
   ]
 }
