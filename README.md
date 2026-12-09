@@ -116,6 +116,9 @@ add entries to `CUSTOM_QA` in `src/assistant/knowledge.js`, rebuild.
 | `GET /api/health` | server status |
 | `POST /api/auth/login` | agent login — `{ password }` → `{ token }` |
 | `GET /api/auth/check` | is this `Authorization: Bearer <token>` still valid |
+| `POST /api/account/signup` | tenant sign-up — `{ email, password, name? }` → `{ token, account }` |
+| `POST /api/account/login` | tenant login — `{ email, password }` → `{ token, account }` |
+| `GET /api/account/check` | is this tenant `Authorization: Bearer <token>` still valid |
 | `GET /api/stats` 🔒 | dashboard numbers |
 | `GET /api/properties` | public listings |
 | `POST/PUT/DELETE /api/properties` 🔒 | add/edit/remove a listing |
@@ -132,7 +135,9 @@ add entries to `CUSTOM_QA` in `src/assistant/knowledge.js`, rebuild.
 | `GET /api/assistant/training` 🔒 | questions it couldn't answer |
 
 🔒 = requires an Agent Portal session (`Authorization: Bearer <token>` from `/api/auth/login`).
-See `src/auth.js` for the full list of which routes are gated and why.
+See `src/auth.js` for the full list of which routes are gated and why. The `/api/account/*`
+routes are a separate, always-public tenant account system (see `src/accounts.js`) — a tenant's
+token from `/api/account/login` cannot be used on an Agent Portal route, and vice versa.
 | `POST /api/automation/whatsapp/inbound` | n8n: inbound message → reply + lead |
 | `GET /api/automation/rent-reminders?window=3` | n8n: who to remind, with UPI links |
 | `GET /api/automation/leads` | n8n: pipeline snapshot |
@@ -147,6 +152,10 @@ See [automation/README.md](automation/README.md) for the n8n setup.
 - [x] **Agent Portal authentication.** Done — `/api/tenants`, `/leads`, `/rent`, `/commissions`,
       `/maintenance` (reads) and all property writes now require a login (see `src/auth.js`).
       The browser no longer fetches or renders this data until that login succeeds.
+- [x] **Tenant accounts.** Done — the Tenant Portal is real email+password sign-up/login
+      (`src/accounts.js`, scrypt-hashed passwords, HMAC-signed session tokens), not a demo
+      OTP gate. It does not yet link an account to a specific tenant/property record — the
+      dashboard content a signed-in tenant sees is still sample data.
 - [ ] **`AGENT_PASSWORD` set.** Without it the server generates a random one every restart and
       prints it to the console — fine for trying things out, not for a real deployment.
 - [ ] `AUTOMATION_TOKEN` set — without it the automation endpoints are **open to anyone**

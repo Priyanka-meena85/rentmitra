@@ -146,7 +146,7 @@
           '<div class="rm-mega__spark"><i class="fa-solid fa-comments"></i></div>' +
           '<div class="rm-mega__title">' + esc(t('mega.justAsk')) + '</div>' +
           '<h4>' + esc(t('mega.talkTitle')) + '</h4>' +
-          '<p>Apni dikkat apne shabdon me likhiye. Mitraa bata dega ki kaunsa feature usko theek karta hai — ya seedha ' + esc(B.agentName) + ' se baat karwa dega.</p>' +
+          '<p>' + esc(t('mega.talkBody')) + '</p>' +
           '<a class="rm-promo-cta" href="javascript:void(0)" onclick="RM.openAssistant()">' + esc(t('mega.talkCta')) + ' <i class="fa-solid fa-arrow-right"></i></a>' +
         '</div>' +
       '</div></div>';
@@ -225,8 +225,8 @@
           (window.RM_EXTRA_NAV || []).join('') +
           langToggle() +
           '<a class="rm-iconbtn rm-only-wide" href="tel:' + B.phone + '" aria-label="' + esc(t('nav.call')) + '"><i class="fa-solid fa-phone"></i></a>' +
-          '<a class="rm-btn rm-btn--dark rm-btn--sm" href="' + waLink('Hello! I would like to know more about ' + B.name + '.') + '" target="_blank" rel="noopener">' +
-            '<i class="fa-brands fa-whatsapp" style="color:#25D366"></i><span class="rm-only-wide">' + esc(t('nav.whatsapp')) + '</span></a>' +
+          '<a class="rm-btn rm-btn--wa rm-btn--sm" href="' + waLink('Hello! I would like to know more about ' + B.name + '.') + '" target="_blank" rel="noopener">' +
+            '<i class="fa-brands fa-whatsapp"></i><span class="rm-only-wide">' + esc(t('nav.whatsapp')) + '</span></a>' +
           '<button class="rm-iconbtn rm-burger" id="rmBurger" aria-label="' + esc(t('nav.openMenu')) + '" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>' +
         '</div>' +
         featuresMega() + solutionsMega() +

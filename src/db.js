@@ -16,7 +16,8 @@ class Database {
         rentCollections: [],
         commissions: [],
         leads: [],
-        complaints: []
+        complaints: [],
+        accounts: []
       };
     }
   }

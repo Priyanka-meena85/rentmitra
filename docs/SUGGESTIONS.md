@@ -179,16 +179,23 @@ phone number, already-masked Aadhaar — kept so the Agent Portal still demos
 with the server down) is a smaller version of the "demo data in production"
 row above, not the auth gap.
 
-**The tenant-portal "OTP login" has been removed, not left in.** It used to
-show a phone number, a "Send OTP" button, and a fixed demo code (1234) —
-pretend security that a real tenant would reasonably mistake for a working
-login. Both tenant-portal entry points (the full-page one and the modal one)
-now go straight to "View Portal Preview", labelled as a preview, with no fake
-verification step. Real tenant-level sign-in — the kind where a tenant who
-knows another tenant's unit number still can't see that unit's bill — needs
-an actual account system. That's a bigger, separate piece of work from the
-Agent Portal gate above, to be built when tenant accounts are actually wired
-up end to end, not simulated with a hardcoded code.
+**The tenant-portal "OTP login" has been replaced with real accounts, not
+just hidden.** It used to show a phone number, a "Send OTP" button, and a
+fixed demo code (1234) — pretend security that a real tenant would
+reasonably mistake for a working login. The one reachable tenant-portal
+entry point (the full-page one; the unreachable modal duplicate has been
+deleted outright) now has an actual email+password sign-up/log-in form,
+backed by `src/accounts.js`: scrypt-hashed passwords (per-account salt),
+an HMAC-signed session token in its own namespace (separate from the Agent
+Portal's tokens — one can't be used as the other), and real `POST
+/api/account/signup` / `POST /api/account/login` / `GET /api/account/check`
+endpoints. What this does *not* yet do: link a signed-in account to a
+specific tenant or property record. There's no `tenantId` on a lease or
+rent row yet, so the dashboard content a signed-in tenant sees (rent
+history, agreement, visits) is still the same sample data for everyone —
+the login is real, the per-tenant data behind it isn't. Wiring an account
+to "this is the tenant of unit 204, and only unit 204" is the next piece
+of this, not yet started.
 
 ---
 

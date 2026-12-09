@@ -599,7 +599,7 @@
                   <span class="text-[11px] sm:text-xs font-bold text-charcoal-900 font-serif">Flat 302</span>
                   <span class="text-[9px] sm:text-[10px] font-semibold text-olive-700 bg-olive-100 px-1.5 py-0.2 rounded-full">Available</span>
                 </div>
-                <p class="text-xs sm:text-sm font-extrabold text-terracotta-700 font-serif">₹12,000 <span class="text-[9px] sm:text-[10px] font-normal text-stone-500">/ Mahina</span></p>
+                <p class="text-xs sm:text-sm font-extrabold text-terracotta-700 font-serif">₹12,000 <span class="text-[9px] sm:text-[10px] font-normal text-stone-500">/ month</span></p>
                 <p class="text-[9px] sm:text-[10px] text-stone-500 font-medium truncate">Ready to move in</p>
               </div>
             </div>
@@ -1076,23 +1076,43 @@
           </button>
         </div>
 
-        <!-- Tenant Login Card -->
+        <!-- Tenant Sign Up / Log In Card -->
         <div id="tenantPageLoginCard" class="max-w-md mx-auto py-8">
           <div class="p-6 rounded-3xl bg-cream-50 border border-amber-200 shadow-sm space-y-4">
             <div class="text-center">
-              <h3 class="font-serif text-lg font-bold text-charcoal-900">Tenant Portal</h3>
-              <p class="text-xs text-stone-600 mt-1">Preview of what a tenant sees once this is connected to real sign-in</p>
+              <h3 id="tenantAuthTitle" class="font-serif text-lg font-bold text-charcoal-900">Log In</h3>
+              <p class="text-xs text-stone-600 mt-1">Your rent receipts, visits and agreement, in one place</p>
+            </div>
+
+            <div id="tenantAuthNameField" class="hidden">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Full Name</label>
+              <input id="tenantAuthName" type="text" placeholder="Your name" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Registered Mobile Number</label>
-              <input id="tenantPageLoginPhone" type="tel" value="9811122334" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Email</label>
+              <input id="tenantAuthEmail" type="email" placeholder="you@example.com" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
             </div>
 
-            <button id="tenantPageLoginBtn" onclick="openTenantPagePortal()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-pill">
-              View Portal Preview
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Password</label>
+              <input id="tenantAuthPassword" type="password" placeholder="At least 8 characters" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
+            </div>
+
+            <div id="tenantAuthConfirmField" class="hidden">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Confirm Password</label>
+              <input id="tenantAuthConfirm" type="password" placeholder="Re-enter your password" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
+            </div>
+
+            <p id="tenantAuthError" class="hidden text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+            <button id="tenantAuthSubmitBtn" onclick="submitTenantAuth()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-pill">
+              Log In
             </button>
-            <p class="text-[11px] text-stone-500 text-center">Demo only — no code is actually sent.</p>
+            <p class="text-[11px] text-stone-500 text-center">
+              <span id="tenantAuthSwitchPrompt">New here?</span>
+              <button type="button" onclick="toggleTenantAuthMode()" class="font-bold text-terracotta-700 hover:underline"><span id="tenantAuthSwitchLabel">Create an account</span></button>
+            </p>
           </div>
         </div>
 
@@ -1104,7 +1124,7 @@
                 <i class="fa-solid fa-user-check"></i>
               </div>
               <div>
-                <p class="text-sm font-bold text-charcoal-900">Welcome, R. Verma</p>
+                <p id="tenantPageWelcomeName" class="text-sm font-bold text-charcoal-900">Welcome</p>
                 <p class="text-xs text-stone-600">Flat 204, Maple Heights • Allotted Tenant</p>
               </div>
             </div>
@@ -2075,7 +2095,7 @@
           </h4>
           <div class="space-y-1.5 text-xs">
             <div class="flex justify-between text-stone-600">
-              <span>Mahina Rent:</span>
+              <span>Monthly Rent:</span>
               <span id="drawerRentBreakdown" class="font-bold text-charcoal-900">₹14,500</span>
             </div>
             <div class="flex justify-between text-stone-600">
@@ -2232,7 +2252,7 @@
       <div class="p-4 sm:p-5 border-t border-amber-200 bg-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
         <div>
           <p class="text-[10px] uppercase font-bold text-stone-500">Total Rent</p>
-          <p id="drawerRentBottom" class="font-serif text-2xl font-black text-terracotta-700">₹14,500 <span class="text-xs font-normal text-stone-500">/ Mahina</span></p>
+          <p id="drawerRentBottom" class="font-serif text-2xl font-black text-terracotta-700">₹14,500 <span class="text-xs font-normal text-stone-500">/ month</span></p>
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto">
@@ -2436,221 +2456,6 @@
   </div>
 
 
-  <!-- ==================== MODAL 3: TENANT PORTAL (PREVIEW, NOT YET AUTHENTICATED) ==================== -->
-  <div id="tenantPortalModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div onclick="closeTenantPortalModal()" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"></div>
-    <div class="relative bg-white rounded-3xl max-w-xl w-full p-6 border border-amber-200 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
-      
-      <div class="flex items-center justify-between mb-4 pb-3 border-b border-amber-100">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-full bg-terracotta-100 text-terracotta-700 flex items-center justify-center font-bold">
-            <i class="fa-solid fa-user-shield"></i>
-          </div>
-          <div>
-            <h3 class="font-serif text-lg font-bold text-charcoal-900">Tenant Self-Service Portal</h3>
-            <p class="text-xs text-stone-500">Rent history, agreement download & complaint submission</p>
-          </div>
-        </div>
-        <button onclick="closeTenantPortalModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
-          <i class="fa-solid fa-xmark text-xs"></i>
-        </button>
-      </div>
-
-      <!-- Login View (preview only — no real sign-in wired up yet) -->
-      <div id="tenantLoginSection" class="space-y-4">
-        <div class="text-center py-4">
-          <p class="text-xs text-stone-600 max-w-xs mx-auto">
-            Preview of what a tenant sees once this is connected to real sign-in.
-          </p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Mobile Number</label>
-          <input id="tenantLoginPhone" type="tel" value="9811122334" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none">
-        </div>
-
-        <button id="tenantLoginBtn" onclick="openTenantPortal()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors">
-          View Portal Preview
-        </button>
-        <p class="text-[11px] text-stone-500 text-center">Demo only — no code is actually sent.</p>
-      </div>
-
-      <!-- Logged-in Tenant Dashboard Tabs -->
-      <div id="tenantDashboardSection" class="hidden space-y-4">
-        
-        <div class="flex items-center justify-between bg-cream-100 p-3 rounded-2xl border border-amber-200">
-          <div>
-            <p class="text-xs font-bold text-charcoal-900"><i class="fa-solid fa-user-check text-olive-700 mr-1"></i> Welcome, R. Verma</p>
-            <p class="text-[11px] text-stone-500">Flat 204, Maple Heights • Allotted</p>
-          </div>
-          <button onclick="logoutTenant()" class="text-[11px] font-bold text-maroon-700 hover:underline">
-            Logout
-          </button>
-        </div>
-
-        <!-- Tenant Portal Sub-tabs -->
-        <div class="flex gap-1.5 border-b border-amber-100 pb-2 overflow-x-auto no-scrollbar text-xs">
-          <button onclick="switchTenantTab('myVisits')" class="tenant-subtab font-bold text-terracotta-700 border-b-2 border-terracotta-700 px-3 py-1">My Visits</button>
-          <button onclick="switchTenantTab('myAgreement')" class="tenant-subtab text-stone-600 px-3 py-1 hover:text-terracotta-700">My Agreement</button>
-          <button onclick="switchTenantTab('myRentHistory')" class="tenant-subtab text-stone-600 px-3 py-1 hover:text-terracotta-700">Rent History</button>
-          <button onclick="switchTenantTab('myReceipts')" class="tenant-subtab text-stone-600 px-3 py-1 hover:text-terracotta-700">My Receipts</button>
-          <button onclick="switchTenantTab('maintenanceRequest')" class="tenant-subtab text-stone-600 px-3 py-1 hover:text-terracotta-700">Maintenance</button>
-          <button onclick="switchTenantTab('moveOutTab')" class="tenant-subtab text-stone-600 px-3 py-1 hover:text-terracotta-700">Move-Out</button>
-        </div>
-
-        <!-- Tab 1: My Visits (Upcoming & Done) -->
-        <div id="tenantTabMyVisits" class="tenant-tab-pane block space-y-3 text-xs">
-          <div class="space-y-2">
-            <p class="font-bold text-stone-600 uppercase text-[10px]">Upcoming Visits</p>
-            <div id="tenantUpcomingVisitsList" class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
-              <div>
-                <p class="font-bold text-charcoal-900" id="tenantVisitProp">Flat 204 - Maple Heights</p>
-                <p class="text-stone-500 text-[11px]" id="tenantVisitSlot">Date: 26 Nov 2026 at 11:00 AM • VISIT-1024</p>
-                <span class="inline-block px-2 py-0.5 mt-1 rounded-full text-[10px] font-bold bg-olive-100 text-olive-800" id="tenantVisitStatus">Confirmed</span>
-              </div>
-              <div class="flex gap-1">
-                <button onclick="openRescheduleModal('VISIT-1024')" class="px-2.5 py-1 rounded-full bg-cream-200 text-charcoal-900 text-[10px] font-bold hover:bg-cream-300">Reschedule</button>
-                <button onclick="openCancelModal('VISIT-1024')" class="px-2.5 py-1 rounded-full bg-red-100 text-red-800 text-[10px] font-bold hover:bg-red-200">Cancel</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-amber-100">
-            <p class="font-bold text-stone-600 uppercase text-[10px]">Completed Visits (Done)</p>
-            <div class="p-3 bg-stone-50 border border-stone-200 rounded-2xl flex items-center justify-between text-stone-600">
-              <div>
-                <p class="font-bold text-stone-800">Unit 302 — Riverside Court</p>
-                <p class="text-[11px] text-stone-500">Visited on 18 Nov at 02:00 PM • VISIT-9901</p>
-              </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-200 text-stone-700">Visit Done</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: My Agreement -->
-        <div id="tenantTabMyAgreement" class="tenant-tab-pane hidden space-y-3 text-xs">
-          <div class="p-4 bg-cream-50 border border-amber-200 rounded-2xl">
-            <h4 class="font-serif font-bold text-sm text-charcoal-900 mb-1">11-Month Registered Lease Agreement</h4>
-            <p class="text-stone-600 text-[11px]">Valid from 01 Dec 2026 to 30 Oct 2027 • Verified by our agent</p>
-            <div class="mt-3 flex gap-2">
-              <button onclick="printOrSaveAgreement()" class="px-4 py-2 rounded-full bg-charcoal-900 text-white font-bold text-xs flex items-center gap-1.5">
-                <i class="fa-solid fa-download"></i> Download Agreement PDF
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: My Rent History -->
-        <div id="tenantTabMyRentHistory" class="tenant-tab-pane hidden space-y-2 text-xs">
-          <div class="divide-y divide-amber-100 border border-amber-200 rounded-2xl bg-white overflow-hidden">
-            <div class="p-3 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-charcoal-900">January 2026 Rent</p>
-                <p class="text-[11px] text-stone-500">Paid on 03 Jan via UPI</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-olive-100 text-olive-800">₹14,000 Paid</span>
-            </div>
-            <div class="p-3 flex items-center justify-between">
-              <div>
-                <p class="font-bold text-charcoal-900">February 2026 Rent</p>
-                <p class="text-[11px] text-stone-500">Paid on 04 Feb via UPI</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-olive-100 text-olive-800">₹14,000 Paid</span>
-            </div>
-            <div class="p-3 flex items-center justify-between bg-red-50/50">
-              <div>
-                <p class="font-bold text-maroon-900">March 2026 Rent (Overdue)</p>
-                <p class="text-[11px] text-maroon-700">Due date 5th March • ₹200 Auto Late Fee</p>
-              </div>
-              <button onclick="payRentOnline()" class="px-3 py-1 rounded-full bg-maroon-700 text-white font-bold text-[11px] shadow-sm">
-                Pay ₹14,200 Now
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 4: My Receipts (PDF Download) -->
-        <div id="tenantTabMyReceipts" class="tenant-tab-pane hidden space-y-2 text-xs">
-          <div class="space-y-2">
-            <div class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
-              <div>
-                <span class="font-bold font-serif text-charcoal-900 block">Token Payment Receipt (₹2,000)</span>
-                <p class="text-[10px] text-stone-500 font-mono">ID: TOK-8942 • Maple Heights 204 • UPI Verified</p>
-              </div>
-              <button onclick="viewOfficialReceipt('TOK-8942', 'Token Advance Payment', 2000, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
-                <i class="fa-solid fa-download mr-1"></i> Receipt
-              </button>
-            </div>
-            <div class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
-              <div>
-                <span class="font-bold font-serif text-charcoal-900 block">Security Deposit Receipt (₹29,000)</span>
-                <p class="text-[10px] text-stone-500 font-mono">ID: DEP-204 • 100% Refundable Guarantee</p>
-              </div>
-              <button onclick="viewOfficialReceipt('DEP-204', 'Refundable Security Deposit', 29000, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
-                <i class="fa-solid fa-download mr-1"></i> Receipt
-              </button>
-            </div>
-            <div class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
-              <div>
-                <span class="font-bold font-serif text-charcoal-900 block">February 2026 Monthly Rent Receipt</span>
-                <p class="text-[10px] text-stone-500 font-mono">ID: RCP-FEB26 • ₹14,500 Paid via UPI</p>
-              </div>
-              <button onclick="viewOfficialReceipt('RCP-FEB26', 'February 2026 Rent', 14500, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
-                <i class="fa-solid fa-download mr-1"></i> Receipt
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 4: Maintenance Request ("Nal Kharab Hai") -->
-        <div id="tenantTabMaintenance" class="tenant-tab-pane hidden space-y-3 text-xs">
-          <form onsubmit="handleTenantComplaintSubmit(event)" class="space-y-3 bg-cream-50 p-4 rounded-2xl border border-amber-200">
-            <div>
-              <label class="block text-stone-700 font-bold mb-1">Samasya (Issue Type)</label>
-              <select id="complaintCategory" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white">
-                <option value="Plumbing">Nal / Pipe Leakage (Plumber)</option>
-                <option value="Electricity">Bijli / Switchboard (Electrician)</option>
-                <option value="Carpentry">Darwaza / Lock / Almirah (Carpenter)</option>
-                <option value="Appliance">AC / Geyser Issue</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-stone-700 font-bold mb-1">Describe the problem ("the bathroom tap is leaking")</label>
-              <textarea id="complaintDetails" rows="2" required placeholder="What is wrong, and since when..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white focus:outline-none"></textarea>
-            </div>
-            <div>
-              <label class="block text-stone-700 font-bold mb-1">Photo Upload (Kharab chiz ki photo)</label>
-              <input type="file" accept="image/*" class="w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:bg-terracotta-100 file:text-terracotta-700">
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-full bg-terracotta-700 text-white font-bold text-xs hover:bg-terracotta-800 transition-colors">
-              Submit Complaint
-            </button>
-          </form>
-        </div>
-
-        <!-- Tab 5: Move-Out Request -->
-        <div id="tenantTabMoveOut" class="tenant-tab-pane hidden space-y-3 text-xs">
-          <div class="p-4 bg-cream-50 border border-amber-200 rounded-2xl space-y-2">
-            <h4 class="font-serif font-bold text-sm text-charcoal-900">Notice to vacate (one month)</h4>
-            <p class="text-stone-600 text-[11px]">The agreement requires 30 days’ notice so the deposit can be settled cleanly.</p>
-            <div>
-              <label class="block font-bold text-stone-700 mb-1">Expected Move-out Date</label>
-              <input type="date" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white">
-            </div>
-            <div>
-              <label class="block font-bold text-stone-700 mb-1">Reason for Move-out</label>
-              <input type="text" placeholder="Job transfer / buying own home..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white">
-            </div>
-            <button type="button" onclick="submitMoveOutAlert()" class="w-full py-2.5 rounded-full bg-charcoal-900 text-white font-bold text-xs hover:bg-terracotta-700">
-              Submit Move-Out Notice
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
 
 
   <!-- ==================== MODAL 4: ADD NEW PROPERTY (ADMIN) ==================== -->
@@ -3443,6 +3248,35 @@
       return h;
     }
 
+    // Tenant account session — separate token namespace from the Agent
+    // Portal above, so the two can never be used interchangeably. See
+    // src/accounts.js.
+    let tenantToken = null;
+    try { tenantToken = sessionStorage.getItem('rm.tenantToken'); } catch (_) {}
+    let tenantAccount = null;
+    let tenantAuthMode = 'login'; // 'login' | 'signup'
+
+    function tenantAuthHeaders() {
+      const h = {};
+      if (tenantToken) h['Authorization'] = 'Bearer ' + tenantToken;
+      return h;
+    }
+
+    async function restoreTenantSession() {
+      if (!tenantToken) return;
+      try {
+        const res = await fetch('/api/account/check', { headers: tenantAuthHeaders() });
+        const data = await res.json();
+        if (data.valid) {
+          tenantAccount = data.account;
+          showTenantDashboard();
+        } else {
+          tenantToken = null;
+          try { sessionStorage.removeItem('rm.tenantToken'); } catch (_) {}
+        }
+      } catch (_) { /* offline / no backend — stay logged out */ }
+    }
+
     // Initialize Data from Server REST API (with LocalStorage fallback)
     async function initData() {
       // 1. Immediately load local data so UI renders in 0ms without waiting.
@@ -3750,18 +3584,87 @@
       }
     }
 
-    function openTenantPagePortal() {
-      // No real sign-in exists yet for tenants — this is a preview of the
-      // portal only, not an authenticated view. See docs/SUGGESTIONS.md.
+    function showTenantDashboard() {
       document.getElementById('tenantPageLoginCard').classList.add('hidden');
       document.getElementById('tenantPageDashboardSection').classList.remove('hidden');
-      showToast("Portal preview opened.", "success");
+      const nameEl = document.getElementById('tenantPageWelcomeName');
+      if (nameEl && tenantAccount) {
+        nameEl.textContent = 'Welcome, ' + (tenantAccount.name || tenantAccount.email);
+      }
+    }
+
+    function toggleTenantAuthMode() {
+      tenantAuthMode = tenantAuthMode === 'login' ? 'signup' : 'login';
+      const isSignup = tenantAuthMode === 'signup';
+      document.getElementById('tenantAuthTitle').textContent = isSignup ? 'Create Your Account' : 'Log In';
+      document.getElementById('tenantAuthNameField').classList.toggle('hidden', !isSignup);
+      document.getElementById('tenantAuthConfirmField').classList.toggle('hidden', !isSignup);
+      document.getElementById('tenantAuthSubmitBtn').textContent = isSignup ? 'Sign Up' : 'Log In';
+      document.getElementById('tenantAuthSwitchPrompt').textContent = isSignup ? 'Already have an account?' : 'New here?';
+      document.getElementById('tenantAuthSwitchLabel').textContent = isSignup ? 'Log in instead' : 'Create an account';
+      document.getElementById('tenantAuthError').classList.add('hidden');
+    }
+
+    function showTenantAuthError(message) {
+      const el = document.getElementById('tenantAuthError');
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+
+    async function submitTenantAuth() {
+      const email = document.getElementById('tenantAuthEmail').value.trim();
+      const password = document.getElementById('tenantAuthPassword').value;
+      const isSignup = tenantAuthMode === 'signup';
+      const errEl = document.getElementById('tenantAuthError');
+      errEl.classList.add('hidden');
+
+      if (!email || !password) {
+        return showTenantAuthError('Enter your email and password.');
+      }
+      if (isSignup) {
+        const confirm = document.getElementById('tenantAuthConfirm').value;
+        if (password !== confirm) {
+          return showTenantAuthError('Passwords do not match.');
+        }
+      }
+
+      const btn = document.getElementById('tenantAuthSubmitBtn');
+      btn.disabled = true;
+      try {
+        const endpoint = isSignup ? '/api/account/signup' : '/api/account/login';
+        const payload = isSignup
+          ? { email, password, name: document.getElementById('tenantAuthName').value.trim() }
+          : { email, password };
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.success) {
+          return showTenantAuthError(data.error || 'Something went wrong. Try again.');
+        }
+        tenantToken = data.token;
+        tenantAccount = data.account;
+        try { sessionStorage.setItem('rm.tenantToken', tenantToken); } catch (_) {}
+        showTenantDashboard();
+        showToast(isSignup ? 'Account created — welcome!' : 'Logged in.', 'success');
+      } catch (_) {
+        showTenantAuthError('Could not reach the server. Try again.');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function logoutTenantPage() {
+      tenantToken = null;
+      tenantAccount = null;
+      try { sessionStorage.removeItem('rm.tenantToken'); } catch (_) {}
       document.getElementById('tenantPageDashboardSection').classList.add('hidden');
       document.getElementById('tenantPageLoginCard').classList.remove('hidden');
-      showToast("Closed.", "info");
+      document.getElementById('tenantAuthEmail').value = '';
+      document.getElementById('tenantAuthPassword').value = '';
+      showToast("Logged out.", "info");
     }
 
     function switchTenantPageTab(tabKey) {
@@ -3862,7 +3765,7 @@
               <!-- Floating Price Badge Overlapping Photo (Dark Charcoal with Terracotta Accent) -->
               <div class="absolute top-3 left-3 bg-charcoal-900/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-white shadow-lg flex items-center gap-1.5">
                 <span class="font-serif font-extrabold text-sm sm:text-base text-amber-300">₹${prop.rent.toLocaleString('en-IN')}</span>
-                <span class="text-[10px] text-stone-300 font-medium">/ Mahina</span>
+                <span class="text-[10px] text-stone-300 font-medium">/ month</span>
               </div>
 
               <!-- Deposit & Ready To Move Tag -->
@@ -4144,7 +4047,7 @@
       
       document.getElementById('drawerRentBreakdown').innerText = `₹${prop.rent.toLocaleString('en-IN')}`;
       document.getElementById('drawerDepositBreakdown').innerText = `₹${prop.deposit.toLocaleString('en-IN')}`;
-      document.getElementById('drawerRentBottom').innerHTML = `₹${prop.rent.toLocaleString('en-IN')} <span class="text-xs font-normal text-stone-500">/ Mahina</span>`;
+      document.getElementById('drawerRentBottom').innerHTML = `₹${prop.rent.toLocaleString('en-IN')} <span class="text-xs font-normal text-stone-500">/ month</span>`;
 
       // Status badge in drawer
       const statusBadge = document.getElementById('drawerStatusBadge');
@@ -4548,100 +4451,6 @@
 
     function downloadTokenReceipt() {
       window.print();
-    }
-
-    // ================= MODAL 3: TENANT PORTAL =================
-    function openTenantPortalModal() {
-      document.getElementById('tenantPortalModal').classList.remove('hidden');
-    }
-
-    function closeTenantPortalModal() {
-      document.getElementById('tenantPortalModal').classList.add('hidden');
-    }
-
-    function openTenantPortal() {
-      // No real sign-in exists yet for tenants — this is a preview of the
-      // portal only, not an authenticated view. See docs/SUGGESTIONS.md.
-      document.getElementById('tenantLoginSection').classList.add('hidden');
-      document.getElementById('tenantDashboardSection').classList.remove('hidden');
-      showToast("Portal preview opened.", "success");
-    }
-
-    function logoutTenant() {
-      document.getElementById('tenantLoginSection').classList.remove('hidden');
-      document.getElementById('tenantDashboardSection').classList.add('hidden');
-    }
-
-    function switchTenantTab(tabKey) {
-      document.querySelectorAll('.tenant-tab-pane').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.tenant-subtab').forEach(b => {
-        b.classList.remove('text-terracotta-700', 'border-b-2', 'border-terracotta-700', 'font-bold');
-        b.classList.add('text-stone-600');
-      });
-
-      if (tabKey === 'myVisits') {
-        document.getElementById('tenantTabMyVisits').classList.remove('hidden');
-      } else if (tabKey === 'myAgreement') {
-        document.getElementById('tenantTabMyAgreement').classList.remove('hidden');
-      } else if (tabKey === 'myRentHistory') {
-        document.getElementById('tenantTabMyRentHistory').classList.remove('hidden');
-      } else if (tabKey === 'myReceipts') {
-        document.getElementById('tenantTabMyReceipts').classList.remove('hidden');
-      } else if (tabKey === 'maintenanceRequest') {
-        document.getElementById('tenantTabMaintenance').classList.remove('hidden');
-      } else if (tabKey === 'moveOutTab') {
-        document.getElementById('tenantTabMoveOut').classList.remove('hidden');
-      }
-
-      const activeTenantBtn = (window.event && window.event.currentTarget) || document.querySelector(`[onclick*="${tabKey}"]`);
-      if (activeTenantBtn) {
-        activeTenantBtn.classList.add('text-terracotta-700', 'border-b-2', 'border-terracotta-700', 'font-bold');
-        activeTenantBtn.classList.remove('text-stone-600');
-      }
-    }
-
-    function rescheduleVisitAlert() {
-      alert("Your reschedule request has been sent to the team. They will call you shortly.");
-    }
-
-    function cancelVisitAlert() {
-      if (confirm("Are you sure you want to cancel this viewing?")) {
-        showToast("Site visit cancelled.", "info");
-      }
-    }
-
-    function payRentOnline() {
-      alert("UPI Payment Gateway Opening for ₹14,200 (Includes ₹200 late fee)...");
-      showToast("Rent Paid Successfully! Receipt generated.", "success");
-    }
-
-    function handleTenantComplaintSubmit(e) {
-      e.preventDefault();
-      const category = document.getElementById('complaintCategory').value;
-      const details = document.getElementById('complaintDetails').value;
-
-      const newTkt = {
-        id: "TKT-" + Math.floor(100 + Math.random() * 900),
-        date: "Today",
-        tenant: "R. Verma",
-        property: "Flat 204",
-        issue: details,
-        category: category,
-        photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80",
-        mistri: category === 'Plumbing' ? "Raju Mistri (Plumber)" : "Sonu Wireman",
-        status: "Pending"
-      };
-
-      complaints.unshift(newTkt);
-      saveState();
-      renderAdminMaintenanceTable();
-
-      alert(`Complaint registered. Ticket ID: ${newTkt.id}\nThe assigned tradesperson has been notified.`);
-      document.getElementById('complaintDetails').value = "";
-    }
-
-    function submitMoveOutAlert() {
-      alert("Move-out notice submitted. The deposit will be settled in full after the inspection.");
     }
 
     // ================= ADMIN DASHBOARD: BENTO STATS =================
@@ -5904,8 +5713,10 @@
     // Bulletproof initialization on DOM ready or immediate if already interactive
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initData);
+      document.addEventListener('DOMContentLoaded', restoreTenantSession);
     } else {
       initData();
+      restoreTenantSession();
     }
   </script>
   <!-- ==================== RENTMITRAA SHARED SHELL ==================== -->

@@ -21,6 +21,7 @@ const handleMaintenance = require('./src/routes/maintenance');
 const handleAssistant = require('./src/routes/assistant');
 const handleAutomation = require('./src/routes/automation');
 const Auth = require('./src/auth');
+const Accounts = require('./src/accounts');
 
 const PORT = process.env.PORT || 4000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -157,6 +158,36 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/auth/check' && method === 'GET') {
       return sendJson(res, 200, { valid: Auth.requireAuth(req) });
+    }
+
+    // ---- Tenant accounts (real sign-up/sign-in, separate from the Agent
+    // Portal above) — always public, since a visitor has no token yet when
+    // signing up or logging in.
+    if (pathname === '/api/account/signup' && method === 'POST') {
+      const body = await parseBody(req);
+      const result = Accounts.signUp(body);
+      if (!result.ok) return sendJson(res, 400, { success: false, error: result.error });
+      return sendJson(res, 201, {
+        success: true,
+        token: Accounts.createToken(result.account.id),
+        account: Accounts.publicAccount(result.account)
+      });
+    }
+    if (pathname === '/api/account/login' && method === 'POST') {
+      const body = await parseBody(req);
+      const result = Accounts.logIn(body);
+      if (!result.ok) return sendJson(res, 401, { success: false, error: result.error });
+      return sendJson(res, 200, {
+        success: true,
+        token: Accounts.createToken(result.account.id),
+        account: Accounts.publicAccount(result.account)
+      });
+    }
+    if (pathname === '/api/account/check' && method === 'GET') {
+      const accountId = Accounts.verifyToken(Accounts.tokenFromHeader(req));
+      const account = accountId ? Accounts.accountById(accountId) : null;
+      if (!account) return sendJson(res, 401, { valid: false });
+      return sendJson(res, 200, { valid: true, account: Accounts.publicAccount(account) });
     }
 
     // ---- Routes that carry tenant/owner data or agent-only actions -----

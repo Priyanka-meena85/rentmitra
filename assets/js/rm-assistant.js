@@ -44,8 +44,8 @@
       '<div class="rm-ai-log" id="rmAiLog"></div>' +
       '<div class="rm-ai-sug" id="rmAiSug"></div>' +
       '<form class="rm-ai-in" id="rmAiForm">' +
-        '<input id="rmAiInput" type="text" placeholder="Apni dikkat likhiye..." autocomplete="off" aria-label="Message">' +
-        '<button type="submit" id="rmAiSend" aria-label="Bhejein"><i class="fa-solid fa-paper-plane"></i></button>' +
+        '<input id="rmAiInput" type="text" placeholder="Describe your problem..." autocomplete="off" aria-label="Message">' +
+        '<button type="submit" id="rmAiSend" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>' +
       '</form>';
 
     document.body.appendChild(fab);
@@ -124,7 +124,7 @@
   function chips(list) {
     var box = document.getElementById('rmAiSug');
     var items = list || (window.RMEngine ? RMEngine.suggestions() : [
-      'Shift karne me total kitna lagega?', 'Token refund hota hai?', 'Plan kitne ka hai?'
+      "What's the total cost to move in?", 'Is the token refundable?', 'How much do the plans cost?'
     ]);
     box.innerHTML = '';
     items.slice(0, 4).forEach(function (q) {
