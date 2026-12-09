@@ -156,18 +156,39 @@ A ban takes your main channel down with no warning.
 
 ## Part 4 — Technical debt worth clearing
 
-| Issue | Why it matters | Effort |
-|---|---|---|
-| `index.html` is 5,900 lines | Every change risks the whole homepage; it has no tests | 2-3 days to split into modules like the new pages |
-| Tailwind via CDN on the homepage | ~300KB, console warning, no purge. New pages already avoid it | half a day |
-| `data/db.json` as the database | No concurrency control — two simultaneous writes lose data | 1 day to SQLite |
-| No auth anywhere | Agent Portal opens for anyone who clicks it | 2 days |
-| Demo data in production | Sample tenants with fake Aadhaar numbers | 1 hour |
+| Issue | Why it matters | Effort | Status |
+|---|---|---|---|
+| `index.html` is 5,900 lines | Every change risks the whole homepage; it has no tests | 2-3 days to split into modules like the new pages | Open |
+| Tailwind via CDN on the homepage | ~300KB, console warning, no purge. New pages already avoid it | half a day | Open |
+| `data/db.json` as the database | No concurrency control — two simultaneous writes lose data | 1 day to SQLite | Open |
+| No auth anywhere | Agent Portal opened for anyone who clicked it | 2 days | **Fixed** |
+| Demo data in production | Sample tenants with fake Aadhaar numbers | 1 hour | Masked, not removed |
 
-**The auth one is not optional before launch.** The Agent Portal currently
-exposes every tenant's name, phone and ID reference to anyone who finds the
-page. I fixed the file-serving hole that exposed `data/db.json` directly, but
-the dashboard itself still has no login.
+**The auth item is done.** `src/auth.js` + the gate in `server.js` now require
+an Agent Portal login (`AGENT_PASSWORD`, `POST /api/auth/login`) before any
+request for tenant names, phone numbers, ID references, rent collections,
+commissions or maintenance tickets is answered — public actions (viewing
+listings, booking a visit, filing a complaint, placing a token) stay open.
+`index.html` no longer fetches or renders that data until the login succeeds.
+One password for the whole agent side, not per-person accounts — the
+straightforward thing to replace later if logins ever need to be per-person.
+
+One thing this did **not** touch, on purpose: the bundled `DEFAULT_TENANTS`
+etc. sample data baked into `index.html` (fake name, repeated placeholder
+phone number, already-masked Aadhaar — kept so the Agent Portal still demos
+with the server down) is a smaller version of the "demo data in production"
+row above, not the auth gap.
+
+**The tenant-portal "OTP login" has been removed, not left in.** It used to
+show a phone number, a "Send OTP" button, and a fixed demo code (1234) —
+pretend security that a real tenant would reasonably mistake for a working
+login. Both tenant-portal entry points (the full-page one and the modal one)
+now go straight to "View Portal Preview", labelled as a preview, with no fake
+verification step. Real tenant-level sign-in — the kind where a tenant who
+knows another tenant's unit number still can't see that unit's bill — needs
+an actual account system. That's a bigger, separate piece of work from the
+Agent Portal gate above, to be built when tenant accounts are actually wired
+up end to end, not simulated with a hardcoded code.
 
 ---
 

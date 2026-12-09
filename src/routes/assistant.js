@@ -40,7 +40,7 @@ async function polish(question, result) {
     ...PERSONA.rules,
     '',
     'You will be given a user question and a VERIFIED answer from the platform database.',
-    'Rewrite the verified answer so it reads naturally in Hinglish and directly answers the question.',
+    'Rewrite the verified answer so it reads naturally in English and directly answers the question.',
     'HARD RULES:',
     '- Do not add any fact, number, price or feature that is not in the verified answer.',
     '- Do not remove any caveat or limitation from the verified answer.',
@@ -100,7 +100,7 @@ module.exports = async function handleAssistant(req, res, pathname, method, pars
     return sendJson(res, 200, {
       totalConversations: LOG.length,
       weakCount: weak.length,
-      note: 'Inko src/assistant/knowledge.js ke CUSTOM_QA me add karo, phir Mitraa inhe seekh jaayega.',
+      note: 'Add these to CUSTOM_QA in src/assistant/knowledge.js, then rebuild — Mitraa will learn them.',
       questions: Object.keys(counts)
         .map(q => ({ question: q, times: counts[q] }))
         .sort((a, b) => b.times - a.times)

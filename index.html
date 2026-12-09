@@ -1072,7 +1072,7 @@
             </div>
           </div>
           <button onclick="navTo('home')" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-700 text-xs font-bold self-start sm:self-auto flex items-center gap-1.5 transition-colors">
-            <i class="fa-solid fa-arrow-left"></i> Wapas Website Par Jayein
+            <i class="fa-solid fa-arrow-left"></i> Back to Website
           </button>
         </div>
 
@@ -1080,8 +1080,8 @@
         <div id="tenantPageLoginCard" class="max-w-md mx-auto py-8">
           <div class="p-6 rounded-3xl bg-cream-50 border border-amber-200 shadow-sm space-y-4">
             <div class="text-center">
-              <h3 class="font-serif text-lg font-bold text-charcoal-900">Tenant Login</h3>
-              <p class="text-xs text-stone-600 mt-1">Enter your registered mobile number and sign in with a one-time code</p>
+              <h3 class="font-serif text-lg font-bold text-charcoal-900">Tenant Portal</h3>
+              <p class="text-xs text-stone-600 mt-1">Preview of what a tenant sees once this is connected to real sign-in</p>
             </div>
 
             <div>
@@ -1089,14 +1089,10 @@
               <input id="tenantPageLoginPhone" type="tel" value="9811122334" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
             </div>
 
-            <div id="tenantPageOtpContainer" class="hidden">
-              <label class="block text-xs font-bold text-stone-700 mb-1">Enter 4-Digit OTP (Demo: 1234)</label>
-              <input id="tenantPageLoginOtp" type="text" maxlength="4" value="1234" class="w-full text-center tracking-widest text-base font-bold p-3 rounded-2xl border border-amber-200 bg-white focus:outline-none focus:border-terracotta-600">
-            </div>
-
-            <button id="tenantPageLoginBtn" onclick="sendTenantPageOtp()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-pill">
-              Send OTP on SMS
+            <button id="tenantPageLoginBtn" onclick="openTenantPagePortal()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-pill">
+              View Portal Preview
             </button>
+            <p class="text-[11px] text-stone-500 text-center">Demo only — no code is actually sent.</p>
           </div>
         </div>
 
@@ -1290,6 +1286,9 @@
         </button>
         <button onclick="resetDemoData()" class="px-3 py-2 rounded-full bg-white border border-stone-300 text-stone-700 hover:bg-red-50 hover:text-red-700 text-xs font-semibold transition-all">
           <i class="fa-solid fa-rotate-left mr-1"></i> Reset Data
+        </button>
+        <button onclick="agentLogout()" class="px-3 py-2 rounded-full bg-white border border-stone-300 text-stone-700 hover:bg-maroon-50 hover:text-maroon-800 text-xs font-semibold transition-all">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Log out
         </button>
       </div>
     </div>
@@ -2437,7 +2436,7 @@
   </div>
 
 
-  <!-- ==================== MODAL 3: TENANT PORTAL (LOGIN WITH OTP & DASHBOARD) ==================== -->
+  <!-- ==================== MODAL 3: TENANT PORTAL (PREVIEW, NOT YET AUTHENTICATED) ==================== -->
   <div id="tenantPortalModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeTenantPortalModal()" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"></div>
     <div class="relative bg-white rounded-3xl max-w-xl w-full p-6 border border-amber-200 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
@@ -2457,11 +2456,11 @@
         </button>
       </div>
 
-      <!-- Login View (Phone + OTP) -->
+      <!-- Login View (preview only — no real sign-in wired up yet) -->
       <div id="tenantLoginSection" class="space-y-4">
         <div class="text-center py-4">
           <p class="text-xs text-stone-600 max-w-xs mx-auto">
-            Enter your registered mobile number. A one-time code will be sent.
+            Preview of what a tenant sees once this is connected to real sign-in.
           </p>
         </div>
 
@@ -2470,14 +2469,10 @@
           <input id="tenantLoginPhone" type="tel" value="9811122334" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none">
         </div>
 
-        <div id="otpInputContainer" class="hidden">
-          <label class="block text-xs font-bold text-stone-700 mb-1">Enter 4-Digit OTP (Demo: 1234)</label>
-          <input id="tenantLoginOtp" type="text" maxlength="4" value="1234" class="w-full text-center tracking-widest text-base font-bold p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none">
-        </div>
-
-        <button id="tenantLoginBtn" onclick="sendTenantOtp()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors">
-          Send OTP on SMS
+        <button id="tenantLoginBtn" onclick="openTenantPortal()" class="w-full py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider transition-colors">
+          View Portal Preview
         </button>
+        <p class="text-[11px] text-stone-500 text-center">Demo only — no code is actually sent.</p>
       </div>
 
       <!-- Logged-in Tenant Dashboard Tabs -->
@@ -2659,6 +2654,30 @@
 
 
   <!-- ==================== MODAL 4: ADD NEW PROPERTY (ADMIN) ==================== -->
+  <div id="agentLoginModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAgentLogin()" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 border border-amber-200 shadow-2xl z-10">
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-100">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Agent Portal Login</h3>
+          <p class="text-xs text-stone-500">For agents and owners only</p>
+        </div>
+        <button onclick="closeAgentLogin()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+      <form onsubmit="submitAgentLogin(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-stone-700 mb-1">Password</label>
+          <input id="agentLoginPassword" type="password" required autocomplete="current-password" placeholder="Enter the agent password" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
+        </div>
+        <p id="agentLoginError" class="hidden text-[11px] font-bold text-maroon-700"></p>
+        <button id="agentLoginSubmitBtn" type="submit" class="rm-btn rm-btn--primary rm-btn--block w-full py-2.5 rounded-xl bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold">Log in</button>
+        <p class="text-[11px] text-stone-500 text-center">Tenant or visitor? You don't need this — close this window and use the site as normal.</p>
+      </form>
+    </div>
+  </div>
+
   <div id="addPropertyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeAddPropertyModal()" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"></div>
     <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 border border-amber-200 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
@@ -2676,7 +2695,7 @@
       <form onsubmit="handleAddPropertySubmit(event)" class="space-y-3 text-xs">
         <div>
           <label class="block font-bold text-stone-700 mb-1">Property Title *</label>
-          <input id="newPropTitle" required placeholder="Jaise: Express Garden 2BHK Park Facing" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
+          <input id="newPropTitle" required placeholder="e.g. Express Garden 2BHK Park Facing" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -3411,28 +3430,32 @@
 
     let isBackendConnected = false;
 
+    // Agent Portal session. Tenant/lead/rent/commission/complaint data is
+    // never loaded — not even the bundled sample data — until this is set,
+    // so a visitor who never logs in never receives it. See src/auth.js.
+    let agentToken = null;
+    try { agentToken = sessionStorage.getItem('rm.agentToken'); } catch (_) {}
+    let agentAuthed = false;
+
+    function authHeaders(extra) {
+      const h = Object.assign({}, extra || {});
+      if (agentToken) h['Authorization'] = 'Bearer ' + agentToken;
+      return h;
+    }
+
     // Initialize Data from Server REST API (with LocalStorage fallback)
     async function initData() {
-      // 1. Immediately load local data so UI renders in 0ms without waiting
+      // 1. Immediately load local data so UI renders in 0ms without waiting.
+      // Only public data (the listings) loads here — see loadAgentData().
       properties = JSON.parse(localStorage.getItem('rentwala_properties')) || DEFAULT_PROPERTIES;
-      tenants = JSON.parse(localStorage.getItem('rentwala_tenants')) || DEFAULT_TENANTS;
-      rentCollections = JSON.parse(localStorage.getItem('rentwala_rentCollections')) || DEFAULT_RENT_COLLECTIONS;
-      commissions = JSON.parse(localStorage.getItem('rentwala_commissions')) || DEFAULT_COMMISSIONS;
-      leads = JSON.parse(localStorage.getItem('rentwala_leads')) || DEFAULT_LEADS;
-      complaints = JSON.parse(localStorage.getItem('rentwala_complaints')) || DEFAULT_COMPLAINTS;
+      tenants = []; rentCollections = []; commissions = []; leads = []; complaints = [];
 
       // Initial instant render
       renderPublicPropertyList();
       updateDashboardBentoStats();
       renderAdminPropertyTable();
-      renderAdminTenantTable();
-      renderAdminRentCollectionTable();
-      renderAdminCommissionTable();
-      renderAdminLeadsTable();
-      renderAdminMaintenanceTable();
       populateAgreementDropdowns();
       initSignatureCanvas();
-      populatePoliceDropdowns();
       updateWishlistUI();
       renderOwnerPayoutTable();
 
@@ -3456,15 +3479,7 @@
               statusText.innerText = "Node.js Server LIVE";
             }
 
-            const [propsRes, tenRes, leadsRes, maintRes, rentRes, commRes] = await Promise.all([
-              fetch('/api/properties'),
-              fetch('/api/tenants'),
-              fetch('/api/leads'),
-              fetch('/api/maintenance'),
-              fetch('/api/rent'),
-              fetch('/api/commissions')
-            ]);
-
+            const propsRes = await fetch('/api/properties');
             if (propsRes.ok) {
               const serverProps = await propsRes.json();
               properties = serverProps.map((sp, idx) => {
@@ -3478,27 +3493,73 @@
                 };
               });
             }
-            if (tenRes.ok) tenants = await tenRes.json();
-            if (leadsRes.ok) leads = await leadsRes.json();
-            if (maintRes.ok) complaints = await maintRes.json();
-            if (rentRes.ok) rentCollections = await rentRes.json();
-            if (commRes.ok) commissions = await commRes.json();
 
             // Re-render with live server data
             renderPublicPropertyList();
             updateDashboardBentoStats();
             renderAdminPropertyTable();
-            renderAdminTenantTable();
-            renderAdminRentCollectionTable();
-            renderAdminCommissionTable();
-            renderAdminLeadsTable();
-            renderAdminMaintenanceTable();
-            if (typeof populatePoliceDropdowns === 'function') populatePoliceDropdowns();
           }
         } catch (err) {
           console.log('Running in local client mode');
         }
       }
+
+      // 3. If a session from earlier this tab is still valid, restore it —
+      // without that, the agent-only data stays empty until login.
+      if (agentToken) {
+        try {
+          const r = await fetch('/api/auth/check', { headers: authHeaders() });
+          const j = r.ok ? await r.json() : { valid: false };
+          if (j.valid) {
+            agentAuthed = true;
+            await loadAgentData();
+          } else {
+            agentToken = null;
+            try { sessionStorage.removeItem('rm.agentToken'); } catch (_) {}
+          }
+        } catch (_) {
+          // Server unreachable — the stored token can't be confirmed, so
+          // treat the session as logged out rather than trusting it blind.
+          agentAuthed = false;
+        }
+      }
+    }
+
+    // Loads tenants/leads/rent/commissions/complaints — only ever called
+    // after a successful Agent Portal login (see submitAgentLogin, initData).
+    async function loadAgentData() {
+      tenants = JSON.parse(localStorage.getItem('rentwala_tenants')) || DEFAULT_TENANTS;
+      rentCollections = JSON.parse(localStorage.getItem('rentwala_rentCollections')) || DEFAULT_RENT_COLLECTIONS;
+      commissions = JSON.parse(localStorage.getItem('rentwala_commissions')) || DEFAULT_COMMISSIONS;
+      leads = JSON.parse(localStorage.getItem('rentwala_leads')) || DEFAULT_LEADS;
+      complaints = JSON.parse(localStorage.getItem('rentwala_complaints')) || DEFAULT_COMPLAINTS;
+
+      if (isBackendConnected && agentToken) {
+        try {
+          const [tenRes, leadsRes, maintRes, rentRes, commRes] = await Promise.all([
+            fetch('/api/tenants', { headers: authHeaders() }),
+            fetch('/api/leads', { headers: authHeaders() }),
+            fetch('/api/maintenance', { headers: authHeaders() }),
+            fetch('/api/rent', { headers: authHeaders() }),
+            fetch('/api/commissions', { headers: authHeaders() })
+          ]);
+          if (tenRes.ok) tenants = await tenRes.json();
+          if (leadsRes.ok) leads = await leadsRes.json();
+          if (maintRes.ok) complaints = await maintRes.json();
+          if (rentRes.ok) rentCollections = await rentRes.json();
+          if (commRes.ok) commissions = await commRes.json();
+        } catch (err) {
+          console.log('Agent data: running on bundled sample data');
+        }
+      }
+
+      renderAdminTenantTable();
+      renderAdminRentCollectionTable();
+      renderAdminCommissionTable();
+      renderAdminLeadsTable();
+      renderAdminMaintenanceTable();
+      updateDashboardBentoStats();
+      if (typeof populatePoliceDropdowns === 'function') populatePoliceDropdowns();
     }
 
     function saveState() {
@@ -3526,20 +3587,95 @@
 
     // ================= VIEW TOGGLING =================
     function toggleAgentPortal() {
-      const publicView = document.getElementById('publicView');
       const agentDashboardView = document.getElementById('agentDashboardView');
-      const agentBtnText = document.getElementById('agentBtnText');
 
       if (agentDashboardView.classList.contains('hidden')) {
-        agentDashboardView.classList.remove('hidden');
-        publicView.classList.add('hidden');
-        agentBtnText.innerHTML = '<span class="hidden sm:inline">Tenant Website</span><span class="sm:hidden">Website</span>';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast("Agent Portal opened.", "info");
+        if (agentAuthed) {
+          openAgentDashboardView();
+        } else {
+          openAgentLogin();
+        }
       } else {
+        const agentBtnText = document.getElementById('agentBtnText');
         agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal</span><span class="sm:hidden">Agent</span>';
         showPublicSite();
       }
+    }
+
+    function openAgentDashboardView() {
+      const publicView = document.getElementById('publicView');
+      const agentDashboardView = document.getElementById('agentDashboardView');
+      const agentBtnText = document.getElementById('agentBtnText');
+      agentDashboardView.classList.remove('hidden');
+      publicView.classList.add('hidden');
+      agentBtnText.innerHTML = '<span class="hidden sm:inline">Tenant Website</span><span class="sm:hidden">Website</span>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast("Agent Portal opened.", "info");
+    }
+
+    // ================= AGENT PORTAL LOGIN =================
+    function openAgentLogin() {
+      const modal = document.getElementById('agentLoginModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      const err = document.getElementById('agentLoginError');
+      if (err) err.classList.add('hidden');
+      const inp = document.getElementById('agentLoginPassword');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 50); }
+    }
+
+    function closeAgentLogin() {
+      const modal = document.getElementById('agentLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function submitAgentLogin(e) {
+      e.preventDefault();
+      const pwInput = document.getElementById('agentLoginPassword');
+      const err = document.getElementById('agentLoginError');
+      const btn = document.getElementById('agentLoginSubmitBtn');
+      const pw = pwInput ? pwInput.value : '';
+
+      if (btn) { btn.disabled = true; btn.innerText = 'Checking…'; }
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pw })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.token) {
+          agentToken = data.token;
+          try { sessionStorage.setItem('rm.agentToken', agentToken); } catch (_) {}
+          agentAuthed = true;
+          closeAgentLogin();
+          await loadAgentData();
+          openAgentDashboardView();
+          showToast('Welcome back.', 'success');
+        } else if (err) {
+          err.textContent = (data && data.error) || 'Incorrect password.';
+          err.classList.remove('hidden');
+        }
+      } catch (_) {
+        if (err) { err.textContent = 'Could not reach the server — try again.'; err.classList.remove('hidden'); }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = 'Log in'; }
+      }
+    }
+
+    function agentLogout() {
+      agentToken = null;
+      agentAuthed = false;
+      try { sessionStorage.removeItem('rm.agentToken'); } catch (_) {}
+      // Drop the in-memory copies too, not just the view — logging out
+      // shouldn't leave tenant data sitting in a JS variable.
+      tenants = []; leads = []; complaints = []; rentCollections = []; commissions = [];
+      const agentDashboardView = document.getElementById('agentDashboardView');
+      if (agentDashboardView) agentDashboardView.classList.add('hidden');
+      const agentBtnText = document.getElementById('agentBtnText');
+      if (agentBtnText) agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal</span><span class="sm:hidden">Agent</span>';
+      showPublicSite();
+      showToast('Logged out of the Agent Portal.', 'info');
     }
 
     // ================= CENTRAL SPA NAVIGATION ROUTER =================
@@ -3614,31 +3750,18 @@
       }
     }
 
-    function sendTenantPageOtp() {
-      const otpContainer = document.getElementById('tenantPageOtpContainer');
-      const btn = document.getElementById('tenantPageLoginBtn');
-      if (otpContainer.classList.contains('hidden')) {
-        otpContainer.classList.remove('hidden');
-        btn.innerText = "Verify OTP & Open Portal";
-        showToast("Demo code sent: 1234", "info");
-      } else {
-        const otpVal = document.getElementById('tenantPageLoginOtp').value;
-        if (otpVal === "1234") {
-          document.getElementById('tenantPageLoginCard').classList.add('hidden');
-          document.getElementById('tenantPageDashboardSection').classList.remove('hidden');
-          showToast("Tenant Portal me Login Ho Gaye!", "success");
-        } else {
-          showToast("Incorrect code. The demo code is 1234.", "error");
-        }
-      }
+    function openTenantPagePortal() {
+      // No real sign-in exists yet for tenants — this is a preview of the
+      // portal only, not an authenticated view. See docs/SUGGESTIONS.md.
+      document.getElementById('tenantPageLoginCard').classList.add('hidden');
+      document.getElementById('tenantPageDashboardSection').classList.remove('hidden');
+      showToast("Portal preview opened.", "success");
     }
 
     function logoutTenantPage() {
       document.getElementById('tenantPageDashboardSection').classList.add('hidden');
       document.getElementById('tenantPageLoginCard').classList.remove('hidden');
-      document.getElementById('tenantPageOtpContainer').classList.add('hidden');
-      document.getElementById('tenantPageLoginBtn').innerText = "Send OTP on SMS";
-      showToast("Logged out successfully", "info");
+      showToast("Closed.", "info");
     }
 
     function switchTenantPageTab(tabKey) {
@@ -4436,31 +4559,17 @@
       document.getElementById('tenantPortalModal').classList.add('hidden');
     }
 
-    function sendTenantOtp() {
-      const btn = document.getElementById('tenantLoginBtn');
-      const otpContainer = document.getElementById('otpInputContainer');
-
-      if (otpContainer.classList.contains('hidden')) {
-        otpContainer.classList.remove('hidden');
-        btn.innerText = "Verify OTP & Open Portal";
-        showToast("Demo OTP sent: 1234", "info");
-      } else {
-        const otp = document.getElementById('tenantLoginOtp').value;
-        if (otp === "1234") {
-          document.getElementById('tenantLoginSection').classList.add('hidden');
-          document.getElementById('tenantDashboardSection').classList.remove('hidden');
-          showToast("Welcome R. Verma Ji!", "success");
-        } else {
-          showToast("Incorrect code. Please enter 1234.", "error");
-        }
-      }
+    function openTenantPortal() {
+      // No real sign-in exists yet for tenants — this is a preview of the
+      // portal only, not an authenticated view. See docs/SUGGESTIONS.md.
+      document.getElementById('tenantLoginSection').classList.add('hidden');
+      document.getElementById('tenantDashboardSection').classList.remove('hidden');
+      showToast("Portal preview opened.", "success");
     }
 
     function logoutTenant() {
       document.getElementById('tenantLoginSection').classList.remove('hidden');
       document.getElementById('tenantDashboardSection').classList.add('hidden');
-      document.getElementById('otpInputContainer').classList.add('hidden');
-      document.getElementById('tenantLoginBtn').innerText = "Send OTP on SMS";
     }
 
     function switchTenantTab(tabKey) {
@@ -4638,7 +4747,7 @@
         if (isBackendConnected) {
           fetch('/api/properties/' + id, {
             method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ status: newStatus, vacantDays: prop.vacantDays })
           }).catch(() => {});
         }
@@ -4653,7 +4762,7 @@
         renderPublicPropertyList();
         renderAdminPropertyTable();
         if (isBackendConnected) {
-          fetch('/api/properties/' + id, { method: 'DELETE' }).catch(() => {});
+          fetch('/api/properties/' + id, { method: 'DELETE', headers: authHeaders() }).catch(() => {});
         }
         showToast("Property deleted.", "info");
       }
@@ -4708,7 +4817,7 @@
       if (isBackendConnected) {
         fetch('/api/properties', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify(newP)
         }).catch(() => {});
       }
@@ -4901,7 +5010,7 @@
         saveState();
         renderAdminRentCollectionTable();
         if (isBackendConnected) {
-          fetch('/api/rent/' + id + '/pay', { method: 'POST' }).catch(() => {});
+          fetch('/api/rent/' + id + '/pay', { method: 'POST', headers: authHeaders() }).catch(() => {});
         }
         showToast(`Rent marked as PAID for ${item.tenant}!`, "success");
       }
@@ -4943,7 +5052,7 @@
         saveState();
         renderAdminCommissionTable();
         if (isBackendConnected) {
-          fetch('/api/commissions/' + id + '/receive', { method: 'POST' }).catch(() => {});
+          fetch('/api/commissions/' + id + '/receive', { method: 'POST', headers: authHeaders() }).catch(() => {});
         }
         showToast("Commission marked as RECEIVED!", "success");
       }

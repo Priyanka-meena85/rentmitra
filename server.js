@@ -20,6 +20,7 @@ const handleCommission = require('./src/routes/commission');
 const handleMaintenance = require('./src/routes/maintenance');
 const handleAssistant = require('./src/routes/assistant');
 const handleAutomation = require('./src/routes/automation');
+const Auth = require('./src/auth');
 
 const PORT = process.env.PORT || 4000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -42,6 +43,43 @@ function parseBody(req) {
     });
     req.on('error', err => reject(err));
   });
+}
+
+// Which API routes carry tenant/owner data or are agent-only actions, and so
+// require an Agent Portal session. Public-facing actions — viewing listings,
+// booking a visit, placing a token, filing a complaint — are deliberately
+// left out: a visitor who has never logged in still needs those to work.
+function isAgentOnlyRoute(pathname, method) {
+  // Properties: public read (the listings page), agent-only write.
+  if (pathname === '/api/properties' && method !== 'GET') return true;
+  if (/^\/api\/properties\/[^/]+$/.test(pathname) && (method === 'PUT' || method === 'DELETE')) return true;
+
+  // Tenants: names, phone numbers, ID references — agent-only, every method.
+  if (pathname.startsWith('/api/tenants')) return true;
+
+  // Visits/leads: public to create (booking a visit), agent-only to list,
+  // update or remove — the list view carries the visitor's phone number.
+  if ((pathname === '/api/visits' || pathname === '/api/leads') && method === 'GET') return true;
+  if (/^\/api\/(visits|leads)\/[^/]+$/.test(pathname) && (method === 'PUT' || method === 'DELETE')) return true;
+
+  // Token lock: a visitor placing a token stays public.
+
+  // Rent collections: agent-only throughout (who owes what, by name).
+  if (pathname.startsWith('/api/rent')) return true;
+
+  // Commissions: agent-only throughout (the agent's own revenue).
+  if (pathname.startsWith('/api/commissions')) return true;
+
+  // Maintenance: public to file a complaint, agent-only to list, assign or
+  // update status.
+  if (pathname === '/api/maintenance' && method === 'GET') return true;
+  if (pathname.startsWith('/api/maintenance/')) return true;
+
+  // Assistant training log: real visitor questions, for the owner to review
+  // — not meant to be public, unlike the chat endpoint itself.
+  if (pathname === '/api/assistant/training') return true;
+
+  return false;
 }
 
 // Send standard JSON response with CORS headers
@@ -104,7 +142,29 @@ const server = http.createServer(async (req, res) => {
 
     // Stats (Bento Grid)
     if (pathname === '/api/stats' && method === 'GET') {
+      if (!Auth.requireAuth(req)) return sendJson(res, 401, { error: 'Agent login required' });
       return handleStats(req, res, sendJson);
+    }
+
+    // ---- Agent Portal authentication -----------------------------------
+    // One shared password for the agent/owner side (see src/auth.js for why).
+    if (pathname === '/api/auth/login' && method === 'POST') {
+      const body = await parseBody(req);
+      if (Auth.checkPassword(body.password)) {
+        return sendJson(res, 200, { success: true, token: Auth.createToken(), expiresInMs: Auth.SESSION_TTL_MS });
+      }
+      return sendJson(res, 401, { success: false, error: 'Incorrect password' });
+    }
+    if (pathname === '/api/auth/check' && method === 'GET') {
+      return sendJson(res, 200, { valid: Auth.requireAuth(req) });
+    }
+
+    // ---- Routes that carry tenant/owner data or agent-only actions -----
+    // Gated behind the Agent Portal login. Public-facing actions (viewing
+    // listings, booking a visit, placing a token, filing a complaint) stay
+    // open — only the agent-side read/manage endpoints require a session.
+    if (isAgentOnlyRoute(pathname, method) && !Auth.requireAuth(req)) {
+      return sendJson(res, 401, { error: 'Agent login required' });
     }
 
     // Properties API
@@ -244,7 +304,7 @@ const server = http.createServer(async (req, res) => {
       '<body style="font-family:system-ui;background:#FFFBF5;color:#1C1917;' +
       'display:grid;place-items:center;height:100vh;margin:0;text-align:center">' +
       '<div><h1 style="font-size:3rem;margin:0">404</h1>' +
-      '<p>Ye page nahi mila.</p>' +
+      '<p>This page could not be found.</p>' +
       '<p><a href="/" style="color:#C2410C;font-weight:700">Home</a> &middot; ' +
       '<a href="/features/" style="color:#C2410C;font-weight:700">Features</a> &middot; ' +
       '<a href="/solutions.html" style="color:#C2410C;font-weight:700">Solutions</a></p></div>'
@@ -284,6 +344,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
+  Auth.printBootNotice();
   console.log('================================================================');
   console.log('  RentMitraa  |  Full-Stack Property Platform');
   console.log(`  🔗  Web App:  http://localhost:${PORT}                      `);

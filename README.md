@@ -114,11 +114,25 @@ add entries to `CUSTOM_QA` in `src/assistant/knowledge.js`, rebuild.
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/health` | server status |
-| `GET /api/stats` | dashboard numbers |
-| `GET/POST /api/properties` `/tenants` `/leads` `/rent` `/commissions` `/maintenance` | core CRUD |
+| `POST /api/auth/login` | agent login — `{ password }` → `{ token }` |
+| `GET /api/auth/check` | is this `Authorization: Bearer <token>` still valid |
+| `GET /api/stats` 🔒 | dashboard numbers |
+| `GET /api/properties` | public listings |
+| `POST/PUT/DELETE /api/properties` 🔒 | add/edit/remove a listing |
+| `GET/POST/PUT/DELETE /api/tenants` 🔒 | tenant records — name, phone, ID reference |
+| `POST /api/visits` `/leads` | book a visit (public) |
+| `GET /api/visits` `/leads` 🔒, `PUT/DELETE .../:id` 🔒 | pipeline, lead updates |
+| `POST /api/maintenance` | file a complaint (public) |
+| `GET /api/maintenance` 🔒, `PUT .../:id/assign` `/status` 🔒 | ticket list, assign, update |
+| `GET /api/rent` 🔒, `POST .../:id/pay` 🔒 | rent collections |
+| `GET /api/commissions` 🔒, `POST .../:id/receive` 🔒 | commission tracker |
+| `POST /api/token` | place a token / holding payment (public) |
 | `POST /api/assistant` | ask Mitraa |
 | `GET /api/assistant/health` | KB size, confidence floor, LLM status |
-| `GET /api/assistant/training` | questions it couldn't answer |
+| `GET /api/assistant/training` 🔒 | questions it couldn't answer |
+
+🔒 = requires an Agent Portal session (`Authorization: Bearer <token>` from `/api/auth/login`).
+See `src/auth.js` for the full list of which routes are gated and why.
 | `POST /api/automation/whatsapp/inbound` | n8n: inbound message → reply + lead |
 | `GET /api/automation/rent-reminders?window=3` | n8n: who to remind, with UPI links |
 | `GET /api/automation/leads` | n8n: pipeline snapshot |
@@ -130,8 +144,11 @@ See [automation/README.md](automation/README.md) for the n8n setup.
 
 ## Before you deploy
 
-- [ ] **Agent Portal authentication.** The dashboard in `index.html` has no login — anyone who
-      finds the page sees every tenant's name, phone and ID reference. Not optional before launch.
+- [x] **Agent Portal authentication.** Done — `/api/tenants`, `/leads`, `/rent`, `/commissions`,
+      `/maintenance` (reads) and all property writes now require a login (see `src/auth.js`).
+      The browser no longer fetches or renders this data until that login succeeds.
+- [ ] **`AGENT_PASSWORD` set.** Without it the server generates a random one every restart and
+      prints it to the console — fine for trying things out, not for a real deployment.
 - [ ] `AUTOMATION_TOKEN` set — without it the automation endpoints are **open to anyone**
 - [ ] `UPI_VPA` and `UPI_NAME` set, or reminders carry a placeholder UPI id
 - [ ] `npm run check` passes

@@ -574,8 +574,8 @@
       '<div style="display:flex;align-items:center;gap:11px;padding:14px;background:var(--rm-char-900);' +
       'border-radius:14px;color:#fff;margin-bottom:16px">' +
         '<div style="width:38px;height:38px;border-radius:50%;background:var(--rm-terra-700);display:grid;place-items:center;font-weight:800">R</div>' +
-        '<div><div style="font-weight:700;font-size:.9rem">Rahul Verma</div>' +
-        '<div style="font-size:.72rem;color:#94A3B8">Flat 204 &middot; Logged in via OTP</div></div>' +
+        '<div><div style="font-weight:700;font-size:.9rem">R. Verma</div>' +
+        '<div style="font-size:.72rem;color:#94A3B8">Flat 204 &middot; Tenant Portal</div></div>' +
         '<span class="rm-badge rm-badge--dark" style="margin-left:auto">Dec 2026</span>' +
       '</div>' +
       row("This month's bill", '<strong>' + inr(7000) + '</strong>') +

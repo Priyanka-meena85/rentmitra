@@ -15,10 +15,10 @@ async function handleMaintenance(req, res, pathname, method, parseBody, sendJson
         date: 'Today',
         tenant: body.tenant || 'Rahul Verma',
         property: body.property || 'Flat 204',
-        issue: body.issue || 'Nal tapak raha hai',
+        issue: body.issue || 'Tap is leaking',
         category: body.category || 'Plumbing',
         photo: body.photo || 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80',
-        mistri: body.mistri || 'Raju Mistri (Plumber)',
+        mistri: body.mistri || 'Raju (Plumber)',
         status: 'Pending'
       };
       db.complaints.unshift(newComplaint);
@@ -39,7 +39,7 @@ async function handleMaintenance(req, res, pathname, method, parseBody, sendJson
 
     if (action === 'assign' && method === 'PUT') {
       const body = await parseBody(req);
-      c.mistri = body.mistri || 'Raju Mistri (Plumber)';
+      c.mistri = body.mistri || 'Raju (Plumber)';
       c.status = 'In Progress';
       Database.save(db);
       return sendJson(res, 200, { success: true, complaint: c });

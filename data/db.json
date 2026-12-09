@@ -282,6 +282,15 @@
   ],
   "leads": [
     {
+      "id": "VISIT-7274",
+      "tenant": "Test",
+      "phone": "9999999999",
+      "property": "Flat 204",
+      "date": "2026-12-10",
+      "time": "10:00 AM",
+      "status": "New"
+    },
+    {
       "id": "VISIT-1024",
       "tenant": "Amit Kumar",
       "phone": "9876501234",
@@ -310,6 +319,17 @@
     }
   ],
   "complaints": [
+    {
+      "id": "TKT-714",
+      "date": "Today",
+      "tenant": "Test",
+      "property": "Flat 204",
+      "issue": "Leak",
+      "category": "Plumbing",
+      "photo": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80",
+      "mistri": "Raju (Plumber)",
+      "status": "Pending"
+    },
     {
       "id": "TKT-401",
       "date": "24 Nov",
