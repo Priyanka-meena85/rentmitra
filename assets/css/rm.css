@@ -670,6 +670,30 @@ body.rm-mega-open .rm-ai-fab{opacity:0;pointer-events:none;transform:translateY(
 }
 .rm-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--rm-ease),transform .6s var(--rm-ease)}
 .rm-reveal.is-in{opacity:1;transform:none}
+.rm-reveal-stagger > *{opacity:0}
+.rm-reveal-stagger.is-in > *{animation:rmFadeUp .6s var(--rm-ease) both}
+.rm-reveal-stagger.is-in > *:nth-child(1){animation-delay:0ms}
+.rm-reveal-stagger.is-in > *:nth-child(2){animation-delay:90ms}
+.rm-reveal-stagger.is-in > *:nth-child(3){animation-delay:180ms}
+.rm-reveal-stagger.is-in > *:nth-child(4){animation-delay:270ms}
+.rm-reveal-stagger.is-in > *:nth-child(5){animation-delay:360ms}
+.rm-reveal-stagger.is-in > *:nth-child(6){animation-delay:450ms}
+.rm-reveal-stagger.is-in > *:nth-child(7){animation-delay:540ms}
+.rm-reveal-stagger.is-in > *:nth-child(8){animation-delay:630ms}
+@keyframes rmFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Homepage property cards are injected by JS (filters, sort, search all
+   re-render the list), so they can't rely on the IntersectionObserver-driven
+   .rm-reveal above — it only scans the DOM once, at page mount. A plain CSS
+   animation plays itself the instant the card exists, with no JS needed. */
+@keyframes rmCardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.rm-card-in{animation:rmCardIn .5s var(--rm-ease) both}
+
+/* Gentle continuous drift for the two floating stat cards over the hero
+   photo — idle motion that reads as "alive" without being distracting. */
+@keyframes rmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rm-float{animation:rmFloat 4.5s ease-in-out infinite}
+.rm-float-alt{animation:rmFloat 4.5s ease-in-out infinite;animation-delay:-2.25s}
 .rm-divider{height:1px;background:var(--rm-line);margin:52px 0}
 .rm-toast-wrap{position:fixed;top:92px;right:20px;z-index:980;display:flex;flex-direction:column;gap:9px;pointer-events:none}
 .rm-toast{
@@ -760,7 +784,8 @@ body.rm-mega-open .rm-ai-fab{opacity:0;pointer-events:none;transform:translateY(
 /* ---------- 23. A11Y / MOTION / PRINT ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .rm-reveal{opacity:1;transform:none}
+  .rm-reveal,.rm-reveal-stagger > *{opacity:1;transform:none}
+  .rm-float,.rm-float-alt{animation:none}
 }
 @media print{
   .rm-header,.rm-mobile,.rm-ai-fab,.rm-ai-panel,.rm-scrim,.rm-toast-wrap,.rm-cta,.rm-pillarnav{display:none!important}

@@ -367,7 +367,7 @@
     });
 
     // scroll reveal
-    var items = document.querySelectorAll('.rm-reveal');
+    var items = document.querySelectorAll('.rm-reveal, .rm-reveal-stagger');
     if (items.length) {
       if (!('IntersectionObserver' in window)) {
         items.forEach(function (i) { i.classList.add('is-in'); });
