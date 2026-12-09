@@ -43,12 +43,32 @@ const CASES = [
   ['demo dikhao', 'demo'],
   ['nobroker se better kaise ho', 'competitor'],
 
+  // --- English is now the site's source language, so the same questions
+  //     must resolve in English as well as Hinglish. Both sets of match
+  //     terms live in knowledge.js; this is what stops one being dropped. ---
+  ['what will it cost me to move in', 'movein'],
+  ['total move in cost', 'movein'],
+  ['do you collect rent automatically', 'no-auto-collect'],
+  ['how much is the basic plan', 'cost'],
+  ['my water heater is broken', 'complaint'],
+  ['can i have a dog in the flat', 'pet'],
+  ['i want to sell a plot', 'sale'],
+  ['how do i get my deposit back', 'deposit-refund'],
+  ['how is electricity billed', 'electricity'],
+  ['who is allowed to live there', 'bachelor'],
+  ['what do you charge as a fee', 'brokerage'],
+  ['can i book a demo', 'demo'],
+  ['hello', 'greeting'],
+
   // --- off-topic MUST hand over, never bluff ---
   ['aaj mausam kaisa hai', HANDOVER],
   ['cricket match ka score batao', HANDOVER],
   ['xyzzy qwerty', HANDOVER],
   ['mujhe biryani ki recipe batao', HANDOVER],
-  ['python me for loop kaise likhte hain', HANDOVER]
+  ['python me for loop kaise likhte hain', HANDOVER],
+  ['what is the weather today', HANDOVER],
+  ['who won the football match', HANDOVER],
+  ['write me a poem about the sea', HANDOVER]
 ];
 
 let pass = 0;

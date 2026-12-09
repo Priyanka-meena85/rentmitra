@@ -34,40 +34,40 @@
     n.innerHTML =
       '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">' +
         '<div style="position:relative;width:170px;height:122px;border-radius:14px;flex-shrink:0;' +
-        'background:linear-gradient(135deg,#FED7AA,#FDE68A);display:grid;place-items:center;border:1px solid var(--rm-line)">' +
+        'background:linear-gradient(135deg,var(--rm-p-200),#FDE68A);display:grid;place-items:center;border:1px solid var(--rm-line)">' +
           '<i class="fa-solid fa-camera" style="font-size:1.7rem;color:var(--rm-terra-700);opacity:.45"></i>' +
-          '<span style="position:absolute;bottom:7px;left:7px;right:7px;background:rgba(28,25,23,.84);color:#FDE68A;' +
+          '<span style="position:absolute;bottom:7px;left:7px;right:7px;background:rgba(15,23,42,.84);color:#FDE68A;' +
           'font-size:.6rem;font-weight:800;padding:4px 7px;border-radius:6px;letter-spacing:.04em">' +
-          '04 DEC 2026 &middot; 11:24 AM &middot; INDIRAPURAM</span>' +
+          '04 DEC 2026 &middot; 11:24 AM &middot; VERIFIED ON SITE</span>' +
         '</div>' +
         '<div style="flex:1;min-width:210px">' +
           '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">' +
-            '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-circle-check"></i>Verified 5 din pehle</span>' +
+            '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-circle-check"></i>Verified 5 days ago</span>' +
             '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-id-card"></i>Owner ID Verified</span>' +
           '</div>' +
-          row('<i class="fa-solid fa-user-check" style="color:var(--rm-olive-700)"></i> Verify kiya', '<strong>Sharma Ji</strong>') +
-          row('<i class="fa-solid fa-location-dot" style="color:var(--rm-olive-700)"></i> GPS match', 'Haan') +
-          row('<i class="fa-solid fa-hourglass-half" style="color:var(--rm-terra-700)"></i> Badge expire', '2 din me') +
+          row('<i class="fa-solid fa-user-check" style="color:var(--rm-olive-700)"></i> Verified by', '<strong>R. Mehta</strong>') +
+          row('<i class="fa-solid fa-location-dot" style="color:var(--rm-olive-700)"></i> GPS match', 'Yes') +
+          row('<i class="fa-solid fa-hourglass-half" style="color:var(--rm-terra-700)"></i> Badge expires', 'in 2 days') +
         '</div>' +
-      '</div>' + note('Badge 7 din baad apne aap grey ho jaata hai aur re-verify ka reminder agent ko chala jaata hai.');
+      '</div>' + note('The badge greys out by itself after seven days and the agent is reminded to re-verify.');
   };
 
   D.tour = function (n) {
     var rooms = ['Hall', 'Bedroom 1', 'Kitchen', 'Bathroom', 'Balcony'], i = 0;
     n.innerHTML =
-      '<div id="tourStage" style="height:170px;border-radius:14px;background:linear-gradient(135deg,#1C1917,#44403C);' +
+      '<div id="tourStage" style="height:170px;border-radius:14px;background:linear-gradient(135deg,#0F172A,#334155);' +
       'display:grid;place-items:center;color:#FDE68A;position:relative;overflow:hidden">' +
         '<div style="text-align:center"><i class="fa-solid fa-panorama" style="font-size:2rem;opacity:.6"></i>' +
         '<div id="tourRoom" style="font-weight:800;margin-top:9px;font-size:1.05rem">Hall</div>' +
-        '<div style="font-size:.7rem;color:#A8A29E;margin-top:3px">360&deg; &mdash; drag karke ghumaiye</div></div>' +
+        '<div style="font-size:.7rem;color:#94A3B8;margin-top:3px">360&deg; &mdash; drag to look around</div></div>' +
         '<span style="position:absolute;top:10px;right:10px;font-size:.62rem;background:rgba(255,255,255,.12);' +
-        'padding:4px 9px;border-radius:99px;color:#FDE68A">Subah 10:40 me shoot</span>' +
+        'padding:4px 9px;border-radius:99px;color:#FDE68A">Shot at 10:40 in the morning</span>' +
       '</div>' +
       '<div class="rm-chips" id="tourChips" style="margin-top:14px">' +
         rooms.map(function (r, k) { return '<button class="rm-chip' + (k === 0 ? ' is-on' : '') + '" data-r="' + r + '">' + r + '</button>'; }).join('') +
       '</div>' +
       '<button class="rm-btn rm-btn--primary rm-btn--block" style="margin-top:14px" id="tourLive">' +
-      '<i class="fa-solid fa-video"></i> Live Video Tour maangein</button>';
+      '<i class="fa-solid fa-video"></i> Request a live video tour</button>';
     n.querySelectorAll('#tourChips .rm-chip').forEach(function (c) {
       c.addEventListener('click', function () {
         n.querySelectorAll('#tourChips .rm-chip').forEach(function (x) { x.classList.remove('is-on'); });
@@ -76,7 +76,7 @@
       });
     });
     n.querySelector('#tourLive').addEventListener('click', function () {
-      RM.toast('Live tour request bheji gayi — Sharma Ji confirm karenge.');
+      RM.toast('Live tour requested — the agent will confirm a slot.');
     });
   };
 
@@ -97,19 +97,19 @@
     }
     n.innerHTML = '<div style="display:flex;gap:26px;flex-wrap:wrap">' +
       ring('Rahul Verma &mdash; Tenant', 4.8, 'var(--rm-olive-600)', [
-        ['Time pe rent', '11/12 mahine'], ['Flat ki halat', 'Achhi'], ['Notice diya', 'Haan, 30 din']
+        ['Paid on time', '11 of 12 months'], ['Property condition', 'Good'], ['Notice given', 'Yes, 30 days']
       ]) +
       ring('Sunil Gupta &mdash; Owner', 4.2, 'var(--rm-terra-600)', [
-        ['Deposit refund', '18 din average'], ['Repair response', '2.4 din'], ['Agreement honesty', 'Clean']
+        ['Deposit returned', '18 days average'], ['Repair response', '2.4 days'], ['Agreement honesty', 'Clean']
       ]) +
-      '</div>' + note('Score sirf recorded events se banta hai — payment dates, complaint logs, refund timestamps. Koi apni marzi se star nahi de sakta.');
+      '</div>' + note('Scores are built only from recorded events — payment dates, complaint logs, refund timestamps. Nobody can award a star at will.');
   };
 
   D.reviews = function (n) {
     var rs = [
-      { nm: 'Priya S.', st: 5, fl: 'Gaur City 1BHK', mo: 'Feb 2026', tx: 'Bachelor ke liye bola tha, bachelor ke liye hi mila. Owner ne deposit 16 din me wapas kiya.' },
-      { nm: 'Anonymous', st: 3, fl: 'Indirapuram 2BHK', mo: 'Nov 2025', tx: 'Flat theek hai, par paani ka pressure upar wale floor pe kam aata hai. Ye listing me likha hona chahiye tha.' },
-      { nm: 'Mohit K.', st: 5, fl: 'Sector 62 Studio', mo: 'Jan 2026', tx: 'Token receipt usi waqt WhatsApp pe aa gayi thi. Pehli baar aisa hua.' }
+      { nm: 'Priya S.', st: 5, fl: 'Riverside Court, 1 bed', mo: 'Feb 2026', tx: 'The listing said sharers were welcome and that is exactly what I got. Deposit came back in 16 days.' },
+      { nm: 'Anonymous', st: 3, fl: 'Maple Heights, 2 bed', mo: 'Nov 2025', tx: 'The flat is fine, but water pressure is poor on the upper floors. That should have been on the listing.' },
+      { nm: 'Mohit K.', st: 5, fl: 'Oak Street Studio', mo: 'Jan 2026', tx: 'The receipt arrived the moment I paid. First time that has ever happened.' }
     ];
     n.innerHTML = rs.map(function (r) {
       return '<div style="padding:15px 0;border-bottom:1px dashed var(--rm-line)">' +
@@ -130,10 +130,10 @@
   /* ---------------- DISCOVER ---------------- */
   D.search = function (n) {
     var all = [
-      { t: '1BHK Gaur City, Sector 16', r: 12000, a: 'Bachelor Allowed', nv: true, pet: false },
-      { t: '2BHK Royal Palm, Indirapuram', r: 14500, a: 'Family / Bachelor Both', nv: true, pet: true },
+      { t: '1 bed, Riverside Court', r: 12000, a: 'Bachelor Allowed', nv: true, pet: false },
+      { t: '2 bed, Maple Heights', r: 14500, a: 'Family / Bachelor Both', nv: true, pet: true },
       { t: '2BHK Shipra Suncity', r: 16000, a: 'Family Only', nv: false, pet: false },
-      { t: 'Girls PG Bed, Sector 62', r: 7500, a: 'Girls Only', nv: false, pet: false },
+      { t: 'Women-only shared room, Oak Street', r: 7500, a: 'Women Only', nv: false, pet: false },
       { t: '3BHK ATS Pristine', r: 24000, a: 'Family Only', nv: true, pet: true }
     ];
     var filters = { a: null, nv: false, pet: false, max: 30000 };
@@ -189,8 +189,8 @@
   };
 
   D.compare = function (n) {
-    var a = { nm: 'Gaur City 1BHK', rent: 12000, dep: 24000, maint: 1000, brok: 0, metro: 6 };
-    var b = { nm: 'Royal Palm 2BHK', rent: 14500, dep: 29000, maint: 2000, brok: 14500, metro: 14 };
+    var a = { nm: 'Riverside Court, 1 bed', rent: 12000, dep: 24000, maint: 1000, brok: 0, metro: 6 };
+    var b = { nm: 'Maple Heights, 2 bed', rent: 14500, dep: 29000, maint: 2000, brok: 14500, metro: 14 };
     function tot(x) { return x.rent + x.dep + x.maint + x.brok; }
     function cmp(l, va, vb, lower) {
       var aw = lower ? va < vb : va > vb;
@@ -212,7 +212,7 @@
       cmp('Metro walk', v(-a.metro, a.metro + ' min'), v(-b.metro, b.metro + ' min'), false) +
       '<tr style="background:var(--rm-char-900);color:#fff"><td style="padding:14px 8px;font-size:.76rem;' +
       'letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--rm-cream-400)">Total move-in</td>' +
-      '<td style="padding:14px 8px;text-align:right;font-weight:800;font-family:var(--rm-serif);font-size:1.1rem;color:#86EFAC">' + inr(tot(a)) + '</td>' +
+      '<td style="padding:14px 8px;text-align:right;font-weight:800;font-family:var(--rm-serif);font-size:1.1rem;color:var(--rm-h-300)">' + inr(tot(a)) + '</td>' +
       '<td style="padding:14px 8px;text-align:right;font-weight:800;font-family:var(--rm-serif);font-size:1.1rem">' + inr(tot(b)) + '</td></tr>' +
       '</tbody></table></div>' +
       note('Rent me sirf ₹2,500 ka farak tha — shift karne ke kharche me ' + inr(tot(b) - tot(a)) + ' ka nikla.');
@@ -221,7 +221,7 @@
   D.map = function (n) {
     var pts = [
       ['fa-train-subway', 'Vaishali Metro', '6 min walk'],
-      ['fa-school', 'DPS Indirapuram', '11 min'],
+      ['fa-school', 'St. Andrews School', '11 min'],
       ['fa-cart-shopping', 'Shipra Mall', '8 min'],
       ['fa-hospital', 'Yashoda Hospital', '14 min'],
       ['fa-building-columns', 'ATM / Bank', '4 min'],
@@ -229,12 +229,12 @@
     ];
     n.innerHTML =
       '<div style="height:140px;border-radius:14px;background:' +
-      'repeating-linear-gradient(45deg,#FEF3C7,#FEF3C7 11px,#FFF7ED 11px,#FFF7ED 22px);' +
+      'repeating-linear-gradient(45deg,#FEF3C7,#FEF3C7 11px,var(--rm-cream-200) 11px,var(--rm-cream-200) 22px);' +
       'border:1px solid var(--rm-line);display:grid;place-items:center;position:relative;margin-bottom:18px">' +
         '<div style="width:44px;height:44px;border-radius:50%;background:var(--rm-terra-700);color:#fff;' +
-        'display:grid;place-items:center;box-shadow:0 0 0 10px rgba(194,65,12,.16)"><i class="fa-solid fa-house"></i></div>' +
+        'display:grid;place-items:center;box-shadow:0 0 0 10px rgba(55,48,163,.16)"><i class="fa-solid fa-house"></i></div>' +
         '<span style="position:absolute;bottom:9px;left:11px;font-size:.68rem;color:var(--rm-stone-600);' +
-        'background:rgba(255,253,249,.9);padding:3px 9px;border-radius:99px">Approx location — exact address visit confirm hone par</span>' +
+        'background:rgba(255,255,255,.9);padding:3px 9px;border-radius:99px">Approx location — exact address visit confirm hone par</span>' +
       '</div>' +
       pts.map(function (p) {
         return row('<i class="fa-solid ' + p[0] + '" style="color:var(--rm-terra-700);width:16px"></i> ' + p[1], p[2]);
@@ -252,7 +252,7 @@
       { l: 'Ye flat', v: 12000, t: inr(12000) + ' ↓ 11%', c: 'rm-bar__fill--olive' },
       { l: 'Sabse mehenga is society me', v: 16500, t: inr(16500), c: 'rm-bar__fill--maroon' }
     ]) +
-    '<div style="margin-top:18px;padding:16px;background:var(--rm-olive-50);border:1px solid rgba(77,124,15,.24);' +
+    '<div style="margin-top:18px;padding:16px;background:var(--rm-olive-50);border:1px solid rgba(67,56,202,.24);' +
     'border-radius:14px;display:flex;gap:12px;align-items:flex-start">' +
       '<i class="fa-solid fa-tag" style="color:var(--rm-olive-700);margin-top:3px"></i>' +
       '<div><strong style="font-size:.88rem;color:var(--rm-olive-700)">Below Market</strong>' +
@@ -329,17 +329,17 @@
     n.querySelector('#slGo').addEventListener('click', function () {
       var id = 'VISIT-' + (1020 + Math.floor(Math.random() * 60));
       n.querySelector('#slOut').innerHTML =
-        '<div style="padding:18px;background:var(--rm-olive-50);border:1px solid rgba(77,124,15,.26);border-radius:14px;margin-bottom:14px">' +
+        '<div style="padding:18px;background:var(--rm-olive-50);border:1px solid rgba(67,56,202,.26);border-radius:14px;margin-bottom:14px">' +
           '<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">' +
           '<i class="fa-solid fa-circle-check" style="color:var(--rm-olive-700)"></i>' +
           '<strong style="font-size:.9rem">' + id + ' confirm</strong></div>' +
           row('Kab', days[dsel] + ', ' + picked) +
-          row('Agent', '<strong>Rohit Sharma</strong> ★ 4.8') +
+          row('Agent', '<strong>R. Mehta</strong> ★ 4.8') +
           row('Number', '98765 43210') +
           '<div style="font-size:.76rem;color:var(--rm-stone-600);margin-top:11px">' +
           '<i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Confirmation WhatsApp pe gaya. Reminder 2 ghante pehle.</div>' +
         '</div>';
-      RM.toast(id + ' book ho gaya!');
+      RM.toast(id + ' booked.');
     });
   };
 
@@ -350,15 +350,15 @@
         '<div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rm-cream-400);font-weight:800">' +
         'Ye flat aapke liye locked hai</div>' +
         '<div id="cdT" style="font-family:var(--rm-serif);font-size:2.5rem;font-weight:800;margin:9px 0;font-variant-numeric:tabular-nums">--:--:--</div>' +
-        '<div style="font-size:.76rem;color:#A8A29E">Is dauraan koi aur token nahi de sakta</div>' +
+        '<div style="font-size:.76rem;color:#94A3B8">Is dauraan koi aur token nahi de sakta</div>' +
       '</div>' +
       '<div style="border:1px dashed var(--rm-line);border-radius:14px;padding:18px;background:#fff">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
         '<strong style="font-family:var(--rm-serif);font-size:1rem">Token Receipt</strong>' +
         '<span class="rm-badge rm-badge--olive">TKN-2048</span></div>' +
-        row('Flat', 'Gaur City 1BHK, Sector 16') +
+        row('Flat', 'Riverside Court, 1 bed') +
         row('Token amount', '<strong>' + inr(2000) + '</strong>') +
-        row('Rent me adjust hoga', 'Haan') +
+        row('Set against first month', 'Haan') +
         row('Refund policy', '<span style="color:var(--rm-olive-700)">24h me 100%</span>') +
         '<button class="rm-btn rm-btn--wa rm-btn--block" style="margin-top:14px" id="cdSend">' +
         '<i class="fa-brands fa-whatsapp"></i> Receipt WhatsApp pe bhejein</button>' +
@@ -371,16 +371,16 @@
     }
     tick(); var iv = setInterval(tick, 1000);
     window.addEventListener('beforeunload', function () { clearInterval(iv); });
-    n.querySelector('#cdSend').addEventListener('click', function () { RM.toast('Receipt PDF WhatsApp pe bhej di gayi.'); });
+    n.querySelector('#cdSend').addEventListener('click', function () { RM.toast('Receipt PDF sent.'); });
   };
 
   D.agreement = function (n) {
     var steps = [
-      ['fa-wand-magic-sparkles', 'Auto-fill', 'Listing ka rent, deposit aur policy agreement me', 'done'],
+      ['fa-wand-magic-sparkles', 'Auto-fill', 'Rent, deposit and policy flow from the listing', 'done'],
       ['fa-stamp', 'E-stamp', '₹100 ka e-stamp — IN-DL98237465', 'done'],
       ['fa-fingerprint', 'Owner e-Sign', 'Sunil Gupta — Aadhaar OTP verified', 'done'],
       ['fa-fingerprint', 'Tenant e-Sign', 'Rahul Verma — OTP ka intezaar', 'wait'],
-      ['fa-user-check', 'Witness e-Sign', 'Link bheja gaya', 'pending']
+      ['fa-user-check', 'Witness e-Sign', 'Link sent', 'pending']
     ];
     n.innerHTML = steps.map(function (s) {
       var c = s[3] === 'done' ? 'var(--rm-olive-700)' : s[3] === 'wait' ? 'var(--rm-terra-700)' : 'var(--rm-stone-400)';
@@ -400,11 +400,11 @@
   D.form = function (n) {
     var f = [['Tenant ka naam', 'Rahul Verma'], ['Pita ka naam', 'Suresh Verma'], ['Permanent address', 'Village Rampur, Dist. Sitapur, UP'],
       ['ID type', 'Aadhaar'], ['ID number', 'XXXX XXXX 4821'], ['Mobile', '98111 22334'],
-      ['Rented property', 'Flat 204, Royal Palm, Indirapuram'], ['Owner', 'Sunil Gupta'], ['Move-in date', '01 Dec 2026']];
+      ['Rented property', 'Unit 204, Maple Heights'], ['Owner', 'Sunil Gupta'], ['Move-in date', '01 Dec 2026']];
     n.innerHTML =
       '<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">' +
       '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-wand-magic-sparkles"></i>9 of 30 fields dikha rahe hain</span>' +
-      '<span class="rm-badge rm-badge--terra">Delhi / UP format</span></div>' +
+      '<span class="rm-badge rm-badge--terra">Region-specific format</span></div>' +
       f.map(function (x) { return row(x[0], '<span style="color:var(--rm-olive-700)">' + x[1] + '</span>'); }).join('') +
       '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
       '<button class="rm-btn rm-btn--ghost rm-btn--sm"><i class="fa-solid fa-print"></i> Print PDF</button>' +
@@ -418,7 +418,7 @@
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin-bottom:18px">' +
       items.map(function (i) {
         var warn = i[1] === 'note';
-        return '<div style="border:1px solid ' + (warn ? 'rgba(159,18,57,.3)' : 'var(--rm-line)') + ';border-radius:12px;' +
+        return '<div style="border:1px solid ' + (warn ? 'rgba(100,116,139,.3)' : 'var(--rm-line)') + ';border-radius:12px;' +
           'padding:12px 9px;text-align:center;background:' + (warn ? 'var(--rm-maroon-50)' : 'var(--rm-cream-50)') + '">' +
           '<i class="fa-solid fa-camera" style="color:var(--rm-stone-400);font-size:1.1rem"></i>' +
           '<div style="font-size:.75rem;font-weight:700;margin-top:7px">' + i[0] + '</div>' +
@@ -428,7 +428,7 @@
       row('Bijli meter reading', '<strong>4,281 units</strong>') +
       row('Inventory items', 'AC 1, Geyser 1, Fan 4, Almari 2') +
       row('Dono ke sign', '<span style="color:var(--rm-olive-700)">Ho gaye</span>') +
-      note('Move-out pe yahi checklist side-by-side khulti hai. Deduction sirf us cheez pe jo sach me badli ho.');
+      note('The same checklist opens side by side at move-out. Deductions apply only to what genuinely changed.');
   };
 
   /* ---------------- MONEY ---------------- */
@@ -451,7 +451,7 @@
         }).join('') + '</div>' +
       ts.map(function (t) {
         var rem = t.bill - t.paid;
-        var st = rem === 0 ? ['Paid', 'var(--rm-olive-700)'] : t.over ? [t.over + ' din overdue', 'var(--rm-maroon-800)'] : ['Partial', 'var(--rm-terra-700)'];
+        var st = rem === 0 ? ['Paid', 'var(--rm-olive-700)'] : t.over ? [t.over + ' days overdue', 'var(--rm-maroon-800)'] : ['Partial', 'var(--rm-terra-700)'];
         return row('<span style="width:7px;height:7px;border-radius:50%;background:' + st[1] + ';display:inline-block"></span> ' +
           t.nm + ' <span style="font-size:.73rem;color:' + st[1] + '">' + st[0] + '</span>',
           inr(t.paid) + ' / ' + inr(t.bill) + (rem ? ' <span style="color:' + st[1] + ';font-size:.78rem">(' + inr(rem) + ' baaki)</span>' : ''));
@@ -575,7 +575,7 @@
       'border-radius:14px;color:#fff;margin-bottom:16px">' +
         '<div style="width:38px;height:38px;border-radius:50%;background:var(--rm-terra-700);display:grid;place-items:center;font-weight:800">R</div>' +
         '<div><div style="font-weight:700;font-size:.9rem">Rahul Verma</div>' +
-        '<div style="font-size:.72rem;color:#A8A29E">Flat 204 &middot; OTP se login</div></div>' +
+        '<div style="font-size:.72rem;color:#94A3B8">Flat 204 &middot; OTP se login</div></div>' +
         '<span class="rm-badge rm-badge--dark" style="margin-left:auto">Dec 2026</span>' +
       '</div>' +
       row('Is mahine ka bill', '<strong>' + inr(7000) + '</strong>') +
@@ -588,13 +588,13 @@
       '</div><div id="pOut"></div>';
     n.querySelector('#pPay').addEventListener('click', function () {
       n.querySelector('#pOut').innerHTML = '<div style="margin-top:14px;padding:15px;background:var(--rm-olive-50);' +
-        'border:1px solid rgba(77,124,15,.26);border-radius:13px;font-size:.84rem">' +
+        'border:1px solid rgba(67,56,202,.26);border-radius:13px;font-size:.84rem">' +
         '<i class="fa-solid fa-circle-check" style="color:var(--rm-olive-700)"></i> UPI app khulega. Payment ke baad owner confirm karega, phir receipt apne aap ban jaayegi.</div>';
     });
     n.querySelector('#pCom').addEventListener('click', function () {
       n.querySelector('#pOut').innerHTML = '<div style="margin-top:14px;padding:15px;background:var(--rm-cream-200);' +
         'border:1px solid var(--rm-line);border-radius:13px;font-size:.84rem">' +
-        '<strong>TKT-403 ban gaya</strong><br><span style="color:var(--rm-stone-600)">"Geyser kharab hai" + photo. Status aapko WhatsApp pe milta rahega.</span></div>';
+        '<strong>TKT-403 created</strong><br><span style="color:var(--rm-stone-600)">"Water heater not working" plus a photo. Status updates are messaged to you.</span></div>';
     });
   };
 
@@ -608,7 +608,7 @@
             '<div style="font-size:.7rem;color:var(--rm-stone-500);letter-spacing:.08em;text-transform:uppercase;font-weight:800">' + x[0] + '</div>' +
             '<div style="font-family:var(--rm-serif);font-size:1.4rem;font-weight:800;color:' + x[2] + ';margin-top:4px">' + x[1] + '</div></div>';
         }).join('') + '</div>' +
-      '<div style="padding:17px;background:var(--rm-maroon-50);border:1px solid rgba(159,18,57,.24);border-radius:14px">' +
+      '<div style="padding:17px;background:var(--rm-maroon-50);border:1px solid rgba(100,116,139,.24);border-radius:14px">' +
         '<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">' +
         '<i class="fa-solid fa-triangle-exclamation" style="color:var(--rm-maroon-800)"></i>' +
         '<strong style="font-size:.89rem;color:var(--rm-maroon-800)">Flat 302 &mdash; 15 din khali</strong></div>' +
@@ -621,7 +621,7 @@
         '<button class="rm-btn rm-btn--primary rm-btn--sm" id="dbFix">Rent ' + inr(13500) + ' karein</button>' +
         '<button class="rm-btn rm-btn--ghost rm-btn--sm">Boost lein — ' + inr(499) + '</button></div>' +
       '</div>';
-    n.querySelector('#dbFix').addEventListener('click', function () { RM.toast('Rent update ho gaya. Listing refresh ho rahi hai.'); });
+    n.querySelector('#dbFix').addEventListener('click', function () { RM.toast('Rent updated. The listing is refreshing.'); });
   };
 
   D.beds = function (n) {
@@ -654,9 +654,9 @@
 
   D.tickets = function (n) {
     var ts = [
-      ['TKT-401', 'Master bathroom ka nal tapak raha hai', 'Plumbing', 'Raju Mistri', 'In Progress', 'var(--rm-terra-700)'],
-      ['TKT-402', 'Balcony light socket spark kar raha hai', 'Electricity', 'Sonu Wireman', 'Done', 'var(--rm-olive-700)'],
-      ['TKT-403', 'Geyser garam nahi kar raha', 'Plumbing', 'Assign pending', 'New', 'var(--rm-maroon-800)']
+      ['TKT-401', 'Dripping tap in the main bathroom', 'Plumbing', 'Raju Mistri', 'In Progress', 'var(--rm-terra-700)'],
+      ['TKT-402', 'Balcony light socket is sparking', 'Electricity', 'Sonu Wireman', 'Done', 'var(--rm-olive-700)'],
+      ['TKT-403', 'Water heater is not heating', 'Plumbing', 'Assign pending', 'New', 'var(--rm-maroon-800)']
     ];
     n.innerHTML = ts.map(function (t) {
       return '<div style="padding:14px;border:1px solid var(--rm-line);border-radius:13px;margin-bottom:10px;background:var(--rm-cream-50)">' +
@@ -672,7 +672,7 @@
   D.vacate = function (n) {
     n.innerHTML =
       row('Notice diya', '12 Nov 2026') +
-      row('Notice period', '30 din') +
+      row('Notice period', '30 days') +
       row('Vacate date', '12 Dec 2026') +
       '<div style="margin-top:18px;padding:17px;background:var(--rm-cream-200);border:1px solid var(--rm-line);border-radius:14px">' +
         '<strong style="font-size:.88rem;display:block;margin-bottom:11px">Final Settlement</strong>' +
@@ -729,7 +729,7 @@
         row('Loan amount', inr(loan)) +
         row('Stamp duty (~6%)', inr(stamp)) +
         row('Registry (~1%)', inr(reg)) +
-        row('<strong>Shuru me dena hoga</strong>', '<strong>' + inr(price * dp / 100 + stamp + reg) + '</strong>');
+        row('<strong>Payable up front</strong>', '<strong>' + inr(price * dp / 100 + stamp + reg) + '</strong>');
       n.querySelector('#emE').textContent = inr(emi);
     }
     n.querySelector('#emPr').addEventListener('input', function (e) {
@@ -756,14 +756,14 @@
           '<div style="font-size:.68rem;color:var(--rm-stone-500);margin-top:3px">' + s[0] + '</div></div>';
       }).join('') + '</div>' +
       row('Conversion (lead → rented)', '<strong>10%</strong>') +
-      row('Is mahine commission', inr(60000)) +
+      row('Commission this month', inr(60000)) +
       row('Pending settlement', '<span style="color:var(--rm-terra-700)">' + inr(22000) + '</span>') +
-      note('Raat 11 baje aaya WhatsApp lead apne aap "New" stage me aa jaata hai — n8n flow se.');
+      note('A message arriving at eleven at night lands in the "New" stage by itself, through the n8n flow.');
   };
 
   D.plans = function (n) {
-    var plans = [['Starter', 1199, '1 property', '10 reminder/din'], ['Basic', 2399, '3 properties', 'Unlimited + Excel'],
-      ['Pro', 4799, '10 properties', 'Sab kuch + multi-owner'], ['Business', 8999, 'Unlimited', 'Team logins + API']];
+    var plans = [['Starter', 1199, '1 property', '10 reminders a day'], ['Basic', 2399, '3 properties', 'Unlimited + Excel'],
+      ['Pro', 4799, '10 properties', 'Everything, plus multi-owner'], ['Business', 8999, 'Unlimited', 'Team logins + API']];
     n.innerHTML = plans.map(function (p, i) {
       var best = i === 1;
       return '<div style="padding:16px;border:' + (best ? '2px solid var(--rm-terra-700)' : '1px solid var(--rm-line)') +
@@ -781,10 +781,10 @@
   /* ---------------- AUTOMATION ---------------- */
   D.flow = function (n) {
     var nodes = [
-      ['fa-brands fa-whatsapp', 'WhatsApp message aaya', '"2BHK Indirapuram kitne ka hai?"', '#25D366'],
+      ['fa-brands fa-whatsapp', 'WhatsApp message aaya', '"How much is a 2 bed near the park?"', '#25D366'],
       ['fa-solid fa-diagram-project', 'n8n Webhook', 'Trigger fire — 0.3s', 'var(--rm-terra-600)'],
       ['fa-solid fa-robot', 'Mitraa Assistant', 'Intent: rent enquiry — confidence 0.91', 'var(--rm-char-900)'],
-      ['fa-solid fa-paper-plane', 'Auto reply bheja', '"Indirapuram me 2BHK ₹14,500..."', 'var(--rm-olive-600)'],
+      ['fa-solid fa-paper-plane', 'Auto reply bheja', '"Two-bed units near the park start at..."', 'var(--rm-olive-600)'],
       ['fa-solid fa-chart-gantt', 'CRM me lead', 'Stage: New &middot; Source: WhatsApp', 'var(--rm-terra-700)']
     ];
     n.innerHTML = nodes.map(function (nd, i) {
@@ -799,17 +799,17 @@
         '<div style="font-size:.79rem;color:var(--rm-stone-500);margin-top:2px">' + nd[2] + '</div></div></div>';
     }).join('') +
     '<div style="margin-top:14px;text-align:center;padding:12px;background:var(--rm-olive-50);' +
-    'border:1px solid rgba(77,124,15,.24);border-radius:13px;font-size:.84rem;font-weight:700;color:var(--rm-olive-700)">' +
+    'border:1px solid rgba(67,56,202,.24);border-radius:13px;font-size:.84rem;font-weight:700;color:var(--rm-olive-700)">' +
     '<i class="fa-solid fa-stopwatch"></i> Total: 10 second &mdash; aap so rahe the</div>' +
     note('Ye 4 workflows automation/ folder me ready hain. n8n me import karo, WhatsApp token daalo, on kar do.');
   };
 
   D.chat = function (n) {
     var script = [
-      ['me', 'bhai 2bhk chahiye indirapuram me, bachelor hun'],
-      ['bot', 'Namaste! Bachelor ke liye Indirapuram me abhi 2 flat hain.\n\nRoyal Palm 2BHK — ₹14,500/mo, deposit ₹29,000, Family/Bachelor dono allowed.\n\nShift karne ka total ₹45,000 ke aas-paas padega. Breakdown bhej doon?'],
-      ['me', 'haan bhejo. aur ye bot hai kya?'],
-      ['bot', 'Main Mitraa hoon — Sharma Ji ka digital assistant. Insaan nahi hoon, par unke saare flats aur rates mere paas hain.\n\nKoi mushkil sawaal ho to main unhe turant bula leta hoon.']
+      ['me', 'looking for a 2 bed near the park, sharers ok?'],
+      ['bot', 'Two places near the park take sharers right now.\n\nMaple Heights, 2 bed — ₹14,500/mo, deposit ₹29,000, families and sharers both welcome.\n\nMoving in works out at around ₹45,000 all in. Want the breakdown?'],
+      ['me', 'yes please. and is this a bot?'],
+      ['bot', 'I am Mitraa — a digital assistant, not a person. But I have every listing and rate in front of me.\n\nAnything tricky and I bring in a human straight away.']
     ];
     n.innerHTML = '<div id="chLog" style="display:flex;flex-direction:column;gap:11px;min-height:270px"></div>';
     var log = n.querySelector('#chLog'), i = 0;
@@ -851,26 +851,26 @@
     '<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap">' +
     '<button class="rm-btn rm-btn--ghost rm-btn--sm"><i class="fa-solid fa-file-excel"></i> Excel export</button>' +
     '<button class="rm-btn rm-btn--ghost rm-btn--sm"><i class="fa-solid fa-file-pdf"></i> PDF report</button></div>' +
-    note('Excel export Basic plan se upar available hai. Starter me PDF aur WhatsApp share chalte hain.');
+    note('Spreadsheet export is available from the Basic plan upwards. Starter includes PDF and sharing.');
   };
 
   D.vacancy = function (n) {
     var days = 15, rent = 12000;
     n.innerHTML =
       '<div style="text-align:center;padding:24px;background:var(--rm-maroon-50);' +
-      'border:1px solid rgba(159,18,57,.24);border-radius:16px;margin-bottom:16px">' +
+      'border:1px solid rgba(100,116,139,.24);border-radius:16px;margin-bottom:16px">' +
         '<div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--rm-maroon-800)">' +
-        'Flat 302 &mdash; ' + days + ' din se khali</div>' +
+        'Flat 302 &mdash; ' + days + ' days empty</div>' +
         '<div style="font-family:var(--rm-serif);font-size:2.4rem;font-weight:800;color:var(--rm-maroon-800);margin:7px 0">' +
         inr(days * rent / 30) + '</div>' +
-        '<div style="font-size:.8rem;color:var(--rm-stone-600)">ab tak ka nuksaan &middot; roz ' + inr(rent / 30) + ' aur</div>' +
+        '<div style="font-size:.8rem;color:var(--rm-stone-600)">ab tak ka nuksaan &middot; roz ' + inr(rent / 30) + ' more</div>' +
       '</div>' +
       bars([
         { l: 'Society average', v: 13500, t: inr(13500) },
         { l: 'Aapka rent', v: 14000, t: inr(14000) + ' ↑ 4%', c: 'rm-bar__fill--maroon' },
         { l: 'Suggested', v: 13500, t: inr(13500), c: 'rm-bar__fill--olive' }
       ]) +
-      '<div style="margin-top:16px;padding:15px;background:var(--rm-olive-50);border:1px solid rgba(77,124,15,.24);border-radius:13px">' +
+      '<div style="margin-top:16px;padding:15px;background:var(--rm-olive-50);border:1px solid rgba(67,56,202,.24);border-radius:13px">' +
       '<i class="fa-solid fa-lightbulb" style="color:var(--rm-olive-700)"></i> ' +
       '<strong style="font-size:.87rem">Rent ' + inr(500) + ' kam karo</strong>' +
       '<p style="font-size:.82rem;color:var(--rm-stone-600);margin-top:4px">Is area me ' + inr(13500) +
@@ -886,7 +886,7 @@
         try { fn(n); }
         catch (e) { console.error('[rm-demos] ' + t, e); n.innerHTML = '<p class="rm-muted">Demo load nahi hua.</p>'; }
       } else {
-        n.innerHTML = '<p class="rm-muted">Is feature ka live demo Sharma Ji ke saath walkthrough me dikhaya jaata hai.</p>';
+        n.innerHTML = '<p class="rm-muted">A live demo of this feature is shown during the walkthrough with the team.</p>';
       }
     });
   }

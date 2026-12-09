@@ -1,145 +1,148 @@
-/** Group: sales — Resale, Plots & Deals */
+/** Group: sales — Sales, Land & Deals */
 module.exports = [
 
 {
   slug: 'resale-plots',
-  name: 'Resale, Plots & Buildings',
+  name: 'Resale, Land & Buildings',
   group: 'sales',
   icon: 'fa-signs-post',
-  tagline: 'Plot, kothi, builder floor aur apartment ki sale — rate/sqft, EMI aur registry cost.',
-  personas: ['resale-dealer', 'rental-broker', 'builder'],
+  tagline: 'Land, houses, floors and apartments for sale — rate per unit area, finance and closing costs.',
+  hi: { name: 'रीसेल, प्लॉट और बिल्डिंग', tagline: 'ज़मीन, मकान, फ्लोर और अपार्टमेंट की बिक्री — रेट, ईएमआई और रजिस्ट्री खर्च।' },
+  personas: ['buyer-seller', 'sales-agent', 'rental-broker', 'builder'],
   problem: {
-    title: 'Sale ka business rental tools me fit nahi hota',
-    body: 'Jo broker rent bhi karta hai aur sale bhi, uske paas sale ke liye kuch hai hi nahi. Plot ka rate per sqft, buyer ka loan, registry aur stamp duty ka kharcha, site visit — sab WhatsApp aur diary pe chalta hai.',
+    title: 'Sales work does not fit inside rental tools',
+    body: 'An agent who handles both lettings and sales has nothing built for the sales half. Rate per unit area, the buyer\'s financing, registration and duty costs, site visits — all of it runs through messages and a notebook.',
     bullets: [
-      'Sale listing me rent ke field bekaar hain',
-      'Buyer ka sabse bada sawaal — EMI kitni banegi — ka jawab nahi',
-      'Registry, stamp duty aur brokerage ka total kabhi pehle nahi milta'
+      'Rental fields are meaningless on a sale listing',
+      'The buyer\'s first question — what will the monthly payment be — has no answer',
+      'Registration, duty and fees are never totalled up in advance'
     ]
   },
   solution: {
-    title: 'Sale ke liye alag listing type',
-    body: 'Sale listings me rate per sqft, total area, plot facing, road width, khasra/registry details aur possession status. Buyer ke liye built-in EMI calculator — down payment aur interest rate ghumao, monthly EMI turant. Aur "Total Buying Cost" — price plus stamp duty plus registry plus brokerage.'
+    title: 'A listing type built for sales',
+    body: 'Sale listings carry rate per unit area, total area, aspect, road width, title and registration details and possession status. Buyers get a built-in finance calculator: move the deposit and the interest rate and see the monthly payment immediately. And a "Total Buying Cost" that includes duty, registration and fees alongside the price.'
   },
   outcomes: [
-    { metric: '4 type', label: 'Plot, kothi, builder floor, apartment' },
-    { metric: 'EMI', label: 'Buyer ko turant monthly number' },
-    { metric: 'Total cost', label: 'Stamp duty aur registry ke saath' }
+    { metric: '4 types', label: 'Land, houses, floors and apartments' },
+    { metric: 'Finance', label: 'An instant monthly figure for the buyer' },
+    { metric: 'Total cost', label: 'Duty and registration included' }
   ],
   steps: [
-    { title: 'Sale listing banao', body: 'Property type chuno — plot, kothi, floor ya apartment. Fields apne aap badal jaate hain.' },
-    { title: 'Rate aur area', body: 'Rate per sqft aur total area. Price auto-calculate, ya direct price daalo.' },
-    { title: 'Buyer EMI dekhe', body: 'Down payment aur interest slider. EMI aur total interest turant.' },
-    { title: 'Site visit aur deal', body: 'Wahi visit booking system. Deal close pe commission tracker me entry.' }
+    { title: 'Create the sale listing', body: 'Choose the property type and the fields change to match it.' },
+    { title: 'Set rate and area', body: 'Rate per unit area and total area, or enter the price directly.' },
+    { title: 'Let the buyer model it', body: 'Deposit and interest sliders show the monthly payment and total interest live.' },
+    { title: 'Visit and close', body: 'The same visit booking system. Closing the deal creates a commission entry.' }
   ],
   capabilities: [
-    { icon: 'fa-ruler-combined', title: 'Rate per sqft', body: 'Area × rate, ya direct price. Dono chalega.' },
-    { icon: 'fa-calculator', title: 'EMI calculator', body: 'Down payment, tenure, interest — live EMI.' },
-    { icon: 'fa-stamp', title: 'Registry & stamp duty', body: 'State-wise estimate, total buying cost me jodta hai.' },
-    { icon: 'fa-compass', title: 'Plot details', body: 'Facing, road width, corner plot, khasra number.' },
-    { icon: 'fa-key', title: 'Possession status', body: 'Ready, under-construction ya plot — saaf.' },
-    { icon: 'fa-chart-simple', title: 'Area benchmark', body: 'Is sector ka average rate/sqft.' }
+    { icon: 'fa-ruler-combined', title: 'Rate per unit area', body: 'Area times rate, or a direct price. Either works.' },
+    { icon: 'fa-calculator', title: 'Finance calculator', body: 'Deposit, term and interest, with a live monthly figure.' },
+    { icon: 'fa-stamp', title: 'Duty and registration', body: 'A regional estimate folded into total buying cost.' },
+    { icon: 'fa-compass', title: 'Land details', body: 'Aspect, road width, corner position and title reference.' },
+    { icon: 'fa-key', title: 'Possession status', body: 'Ready, under construction or bare land — stated plainly.' },
+    { icon: 'fa-chart-simple', title: 'Area benchmark', body: 'The average rate per unit area nearby.' }
   ],
   demo: { type: 'emi' },
   faqs: [
-    { q: 'Rent aur sale listing ek hi jagah?', a: 'Haan, ek hi dashboard me — par type se filter ho jaati hain. Sale listing me rent ke fields dikhte hi nahi.' },
-    { q: 'Stamp duty ka number exact hota hai?', a: 'Estimate hota hai, state ke current rate se. Final number registry office pe hi confirm hota hai — isliye page pe clearly "estimated" likha rehta hai.' },
-    { q: 'Loan apply bhi ho sakta hai?', a: 'Abhi nahi. EMI calculator aur lender ka contact share hota hai. Direct loan application roadmap me hai.' }
+    { q: 'Do rental and sale listings live together?', a: 'In one dashboard, filtered by type. Rental fields do not appear on a sale listing at all.' },
+    { q: 'Is the duty figure exact?', a: 'It is an estimate at current regional rates, and the page says "estimated" clearly. The final figure is confirmed at the registration office.' },
+    { q: 'Can a buyer apply for finance here?', a: 'Not yet. The calculator and the lender\'s contact are shared. Direct applications are on the roadmap.' }
   ],
   related: ['broker-crm', 'price-intelligence', 'visit-booking']
 },
 
 {
   slug: 'broker-crm',
-  name: 'Broker CRM & Commission',
+  name: 'Agent CRM & Commission',
   group: 'sales',
   icon: 'fa-chart-gantt',
-  tagline: 'Lead se deal tak pipeline, aur har deal ka commission ka hisaab.',
-  personas: ['rental-broker', 'resale-dealer', 'builder'],
+  tagline: 'A pipeline from first enquiry to closed deal, and the commission ledger that follows it.',
+  hi: { name: 'एजेंट सीआरएम और कमीशन', tagline: 'लीड से डील तक पाइपलाइन, और हर डील का कमीशन हिसाब।' },
+  personas: ['rental-broker', 'sales-agent', 'builder'],
   problem: {
-    title: 'Lead WhatsApp me hai, commission diary me, follow-up kahin nahi',
-    body: 'Din me 20 enquiry aati hain. Teen din baad broker ko yaad hi nahi ki kisne kya poocha tha. Jo deal ho jaati hai uska commission kab aaya, kitna pending hai — ye bhi diary me, aur diary hamesha adhoori hoti hai.',
+    title: 'Leads live in chat, commission lives in a notebook, follow-up lives nowhere',
+    body: 'Twenty enquiries a day. Three days later nobody remembers who asked what. When a deal does close, whether the commission arrived and how much is still owed sits in a notebook — and the notebook is always incomplete.',
     bullets: [
-      'Lead follow-up sirf yaad pe, isliye 60% lead marr jaati hai',
-      'Kaunsa lead kis stage pe hai, pata nahi',
-      'Commission pending hai ya mil gaya — har mahine confusion'
+      'Follow-up depends on memory, which is why most leads simply die',
+      'Nobody can say what stage any given lead is at',
+      'Whether commission is received or pending is a monthly puzzle'
     ]
   },
   solution: {
-    title: 'Pipeline aur ledger, dono ek jagah',
-    body: 'Har enquiry ek lead banti hai aur pipeline me stage ke hisaab se move hoti hai — New → Visit Done → Token Done → Agreement Done → Rented/Sold. Har stage pe auto follow-up reminder. Deal close hote hi commission entry apne aap, received aur pending ke saath.'
+    title: 'The pipeline and the ledger in one place',
+    body: 'Every enquiry becomes a lead and moves through stages — new, visited, booked, agreed, closed. Each stage carries its own follow-up reminder. When the deal closes, the commission entry is created automatically with received and pending tracked separately.'
   },
   outcomes: [
-    { metric: '5 stage', label: 'New se Rented/Sold tak' },
-    { metric: 'Auto', label: 'Follow-up reminder har stage pe' },
-    { metric: 'Ledger', label: 'Commission received vs pending' }
+    { metric: '5 stages', label: 'From new enquiry through to closed' },
+    { metric: 'Automatic', label: 'A follow-up reminder at every stage' },
+    { metric: 'Ledger', label: 'Commission received against pending' }
   ],
   steps: [
-    { title: 'Lead capture', body: 'Website form, WhatsApp message ya manual entry — sab lead ban jaati hai.' },
-    { title: 'Pipeline move', body: 'Drag karke stage badlo. Har stage ka apna follow-up reminder.' },
-    { title: 'Deal close', body: 'Agreement ya sale complete hote hi deal close.' },
-    { title: 'Commission track', body: 'Brokerage amount, kitna mila, kitna pending — ledger me.' }
+    { title: 'Capture the lead', body: 'Website form, incoming message or manual entry — all become leads.' },
+    { title: 'Move it along', body: 'Drag between stages. Each one sets its own follow-up reminder.' },
+    { title: 'Close the deal', body: 'Completing an agreement or a sale closes the lead.' },
+    { title: 'Track the commission', body: 'Amount, what has been received and what is still owed.' }
   ],
   capabilities: [
-    { icon: 'fa-diagram-project', title: 'Visual pipeline', body: 'Kanban board, har stage ka count.' },
-    { icon: 'fa-inbox', title: 'Auto lead capture', body: 'Website aur WhatsApp se seedha pipeline me.' },
-    { icon: 'fa-bell', title: 'Follow-up reminders', body: 'Stage ke hisaab se, apne aap.' },
-    { icon: 'fa-indian-rupee-sign', title: 'Commission ledger', body: 'Deal date, amount, received, pending.' },
-    { icon: 'fa-user-tag', title: 'Lead source', body: 'Kahan se aaya — website, WhatsApp, reference.' },
-    { icon: 'fa-chart-line', title: 'Conversion rate', body: 'Kitne lead se kitni deal, stage-wise.' }
+    { icon: 'fa-diagram-project', title: 'Visual pipeline', body: 'A board with a count against every stage.' },
+    { icon: 'fa-inbox', title: 'Automatic capture', body: 'Website and messaging enquiries land in the pipeline directly.' },
+    { icon: 'fa-bell', title: 'Follow-up reminders', body: 'Set automatically by stage.' },
+    { icon: 'fa-book', title: 'Commission ledger', body: 'Deal date, amount, received and pending.' },
+    { icon: 'fa-user-tag', title: 'Lead source', body: 'Where it came from — website, messaging or referral.' },
+    { icon: 'fa-chart-line', title: 'Conversion rate', body: 'How many leads become deals, stage by stage.' }
   ],
   demo: { type: 'pipeline' },
   faqs: [
-    { q: 'WhatsApp se lead apne aap aa jaati hai?', a: 'Haan, n8n automation ke zariye. Koi WhatsApp pe message kare to lead apne aap pipeline me New stage pe aa jaati hai.' },
-    { q: 'Team ke saath share ho sakta hai?', a: 'Business plan me multiple agent logins hain, har lead ka owner assign hota hai.' }
+    { q: 'Do messaging leads arrive automatically?', a: 'Yes, through the automation flows. An incoming message creates a lead at the new stage by itself.' },
+    { q: 'Can a team share this?', a: 'The Business plan supports multiple agent logins, with an owner assigned to each lead.' }
   ],
   related: ['whatsapp-automation', 'visit-booking', 'resale-plots']
 },
 
 {
   slug: 'subscription-plans',
-  name: 'Owner Subscriptions & Boost',
+  name: 'Owner Subscriptions & Promotion',
   group: 'sales',
   icon: 'fa-crown',
-  tagline: 'Owner ₹599/saal me apna rent manage kare. Listing boost ₹499 me 7 din top pe.',
+  tagline: 'Owners pay yearly to manage their own properties. Promotion puts a listing at the top for a week.',
+  hi: { name: 'ओनर सब्सक्रिप्शन और बूस्ट', tagline: 'मालिक सालाना प्लान लेकर खुद मैनेज करें। लिस्टिंग बूस्ट से 7 दिन टॉप पर।' },
   personas: ['rental-broker', 'landlord', 'pg-owner', 'builder'],
   problem: {
-    title: 'Broker ki kamai sirf deal pe hai',
-    body: 'Commission tabhi aata hai jab deal hoti hai. Deal nahi to income zero. Mahine ka kharcha fix hai, par income har mahine alag — aur isi wajah se broker ka business kabhi scale nahi karta.',
+    title: 'An agent only earns when a deal closes',
+    body: 'Commission arrives with the deal and not otherwise. Costs are fixed; income is not. That mismatch is the single reason most agencies never scale.',
     bullets: [
-      'Income purely transaction pe, koi recurring nahi',
-      'Jo owner deal nahi karwa raha, usse koi kamai nahi',
-      'Khali mahino me cash flow ka problem'
+      'Income is purely transactional, with nothing recurring',
+      'An owner who is not transacting generates nothing at all',
+      'Quiet months become cash-flow problems'
     ]
   },
   solution: {
-    title: 'Recurring revenue add karo',
-    body: 'Owner ko ₹599/saal ka subscription do jisme woh apne flats ka rent, bills aur tenants khud manage kare. Aur jo owner jaldi tenant chahta hai, usse ₹499 me 7-din ka listing boost becho. Deal ka commission waise ka waisa — ye upar se hai.'
+    title: 'Add revenue that recurs',
+    body: 'Sell owners a yearly subscription to manage their own rent, bills and tenants. Sell owners who need a tenant quickly a week of promoted placement. Deal commission continues exactly as before — this sits on top of it. Sell the subscription to owners who already have a tenant through you; they have seen you work, which makes it a far easier conversation than cold-selling software.'
   },
   outcomes: [
-    { metric: '₹599', label: 'Per owner, per saal — recurring' },
-    { metric: '₹499', label: 'Per boost, 7 din top placement' },
-    { metric: '4 plan', label: 'Starter se Business tak' }
+    { metric: 'Yearly', label: 'Recurring revenue per owner' },
+    { metric: '7 days', label: 'Of top placement per promotion' },
+    { metric: '4 plans', label: 'Starter through to Business' }
   ],
   steps: [
-    { title: 'Plan chuno', body: 'Starter, Basic, Pro ya Business — properties aur features ke hisaab se.' },
-    { title: 'Owner onboard', body: 'Owner khud sign up kare ya aap uske liye account banao.' },
-    { title: 'Boost bechо', body: 'Khali flat wale owner ko boost suggest — dashboard se hi.' },
-    { title: 'Renewal track', body: 'Expiry se 30 din pehle reminder, renewal apne aap suggest.' }
+    { title: 'Pick a plan', body: 'Starter, Basic, Pro or Business, by property count and features.' },
+    { title: 'Onboard the owner', body: 'They sign up themselves, or you create the account for them.' },
+    { title: 'Sell promotion', body: 'The dashboard already identifies which owners have empty properties losing money daily — that is your sales list.' },
+    { title: 'Track renewals', body: 'A reminder 30 days before expiry, with renewal suggested automatically.' }
   ],
   capabilities: [
-    { icon: 'fa-layer-group', title: '4 plans', body: 'Starter, Basic, Pro, Business — sab 1 saal validity.' },
-    { icon: 'fa-rocket', title: 'Listing boost', body: '₹499 me 7 din top placement.' },
-    { icon: 'fa-gift', title: 'Free listing', body: 'Basic listing hamesha free, boost optional.' },
-    { icon: 'fa-bell', title: 'Renewal reminder', body: '30 din pehle, apne aap.' },
-    { icon: 'fa-chart-line', title: 'MRR tracking', body: 'Kitna recurring revenue, kitna pending.' },
-    { icon: 'fa-users-gear', title: 'Plan limits', body: 'Properties, reminders aur export plan ke hisaab se.' }
+    { icon: 'fa-layer-group', title: 'Four plans', body: 'Starter, Basic, Pro and Business, all annual.' },
+    { icon: 'fa-rocket', title: 'Listing promotion', body: 'Seven days of top placement.' },
+    { icon: 'fa-gift', title: 'Free basic listing', body: 'Listing is always free; promotion is optional.' },
+    { icon: 'fa-bell', title: 'Renewal reminders', body: 'Thirty days ahead, automatically.' },
+    { icon: 'fa-chart-line', title: 'Recurring revenue tracking', body: 'How much recurs, and how much is outstanding.' },
+    { icon: 'fa-users-gear', title: 'Plan limits', body: 'Properties, reminders and exports scale with the plan.' }
   ],
   demo: { type: 'plans' },
   faqs: [
-    { q: 'Plan ki validity kitni hai?', a: 'Saare plans 1 saal ke hain. Monthly option abhi nahi hai — saal bhar ka lena hi sasta padta hai.' },
-    { q: 'Plan upgrade beech saal me?', a: 'Haan. Bacha hua amount adjust ho jaata hai, sirf difference dena hota hai.' },
-    { q: 'Boost ka asar kitna hota hai?', a: 'Boosted listings top pe dikhti hain aur average 3x zyada views milte hain. Guarantee nahi di jaati — ye placement hai, result nahi.' }
+    { q: 'How long do plans run?', a: 'All plans are annual. There is no monthly option — the yearly price is deliberately the better deal.' },
+    { q: 'Can a plan be upgraded mid-year?', a: 'Yes. The unused balance is credited and only the difference is payable.' },
+    { q: 'How much difference does promotion make?', a: 'Promoted listings appear at the top and typically see around three times the views. No outcome is guaranteed — this buys placement, not a result, and the page says so.' }
   ],
   related: ['owner-self-listing', 'vacancy-intelligence', 'owner-dashboard']
 }

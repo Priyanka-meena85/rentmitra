@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RentMitraa - Sharma Rentals | 100% Verified Ghar on Rent</title>
+  <title>RentMitraa | Rent, Buy, Sell and Manage Property</title>
   
-  <!-- Google Fonts: Fraunces (Headings) & Outfit (Body) -->
+  <!-- Google Fonts: Outfit. Fraunces is no longer requested — headings
+       now use Outfit at tight tracking for a cleaner, more professional
+       read. That also drops one font download from every page load. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -23,57 +25,103 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
+    /* ------------------------------------------------------------------
+       THREE-COLOUR SYSTEM — kept in step with assets/css/rm.css.
+
+         PRIMARY    #3730A3  Indigo  — buttons, links, icons, active states
+         SECONDARY  #1E293B  Slate   — headings, dark panels, footer
+         HIGHLIGHT  #F59E0B  Amber   — prices, badges, the one thing that
+                                       must be noticed on a screen
+
+       The palette NAMES below (terracotta / cream / charcoal / olive /
+       maroon) are legacy aliases. Thousands of utility classes across this
+       page use them, so remapping the values here recolours the whole page
+       without touching a single class. They no longer name their own
+       colours: terracotta -> primary, cream -> neutral surfaces,
+       charcoal -> secondary, olive -> primary, maroon -> neutral slate.
+       ------------------------------------------------------------------ */
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            /* real names — prefer these for any new markup */
+            primary: {
+              50: '#EEF2FF', 100: '#E0E7FF', 200: '#C7D2FE', 300: '#A5B4FC',
+              500: '#6366F1', 600: '#4F46E5', 700: '#4338CA', 800: '#3730A3', 900: '#312E81',
+            },
+            highlight: {
+              50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D',
+              500: '#F59E0B', 600: '#D97706', 700: '#B45309',
+            },
+            /* Tailwind built-ins used heavily on this page, overridden so
+               they follow the three-colour system too.
+
+               amber-100/200/300 were used as BORDERS and surfaces across the
+               page (342 occurrences), not as an accent — so they map to
+               neutral slate. amber-500/600/700 are genuine accents and stay
+               as the real highlight colour. */
+            amber: {
+              100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1',
+              400: '#FCD34D', 500: '#F59E0B', 600: '#D97706',
+              700: '#B45309', 800: '#92400E', 900: '#78350F',
+            },
+            /* stone is Tailwind's WARM grey; body text should read cool. */
+            stone: {
+              50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1',
+              400: '#94A3B8', 500: '#64748B', 600: '#475569', 700: '#334155',
+              800: '#1E293B', 900: '#0F172A', 950: '#020617',
+            },
+
+            /* ---- legacy aliases ---- */
             cream: {
-              50: '#FFFDF9',
-              100: '#FFF7ED',
-              200: '#FEF3C7',
-              300: '#FDE68A',
+              50: '#FFFFFF',
+              100: '#F8FAFC',
+              200: '#F1F5F9',
+              300: '#E8EDF5',
             },
             terracotta: {
-              50: '#FFF7ED',
-              100: '#FFEDD5',
-              200: '#FED7AA',
-              500: '#F97316',
-              600: '#EA580C',
-              700: '#C2410C',
-              800: '#9A3412',
-              900: '#7C2D12',
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              200: '#C7D2FE',
+              500: '#6366F1',
+              600: '#4F46E5',
+              700: '#4338CA',
+              800: '#3730A3',
+              900: '#312E81',
             },
             charcoal: {
-              700: '#3F3B37',
-              800: '#292524',
-              900: '#1C1917',
-              950: '#0C0A09',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#020617',
             },
             olive: {
-              50: '#F7FEE7',
-              100: '#ECFCCB',
-              600: '#65A30D',
-              700: '#4D7C0F',
-              800: '#3F6212',
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              600: '#4F46E5',
+              700: '#4338CA',
+              800: '#3730A3',
             },
             maroon: {
-              50: '#FFF1F2',
-              100: '#FFE4E6',
-              600: '#E11D48',
-              700: '#BE123C',
-              800: '#9F1239',
-              900: '#881337',
+              50: '#F8FAFC',
+              100: '#E2E8F0',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
             }
           },
           fontFamily: {
-            serif: ['Fraunces', 'serif'],
-            sans: ['Outfit', 'sans-serif'],
+            /* Headings use the sans at tight tracking — reads more
+               professional for a global product than a display serif. */
+            serif: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            'warm-soft': '0 20px 40px -15px rgba(194, 65, 12, 0.08), 0 0 20px 0 rgba(28, 25, 23, 0.04)',
-            'warm-card': '0 24px 48px -12px rgba(120, 53, 15, 0.12), 0 10px 20px -5px rgba(28, 25, 23, 0.06)',
-            'arch': '0 30px 60px -15px rgba(194, 65, 12, 0.28)',
-            'pill': '0 8px 24px -6px rgba(194, 65, 12, 0.35)',
+            'warm-soft': '0 20px 40px -15px rgba(55, 48, 163, 0.08), 0 0 20px 0 rgba(15, 23, 42, 0.04)',
+            'warm-card': '0 24px 48px -12px rgba(30, 41, 59, 0.12), 0 10px 20px -5px rgba(15, 23, 42, 0.06)',
+            'arch': '0 30px 60px -15px rgba(55, 48, 163, 0.28)',
+            'pill': '0 8px 24px -6px rgba(55, 48, 163, 0.35)',
           }
         }
       }
@@ -83,12 +131,14 @@
   <style>
     /* Unique Design System Specifics */
     :root {
-      --bg-cream: #FFF7ED;
-      --bg-beige: #FEF3C7;
-      --primary-terracotta: #C2410C;
-      --dark-charcoal: #1C1917;
-      --accent-olive: #4D7C0F;
-      --accent-maroon: #9F1239;
+      /* Legacy names, three-colour values. See the tailwind.config
+         comment above — terracotta is now the indigo primary. */
+      --bg-cream: #F8FAFC;
+      --bg-beige: #F1F5F9;
+      --primary-terracotta: #4338CA;
+      --dark-charcoal: #0F172A;
+      --accent-olive: #4338CA;
+      --accent-maroon: #334155;
     }
 
     html, body {
@@ -97,8 +147,8 @@
     }
 
     body {
-      background-color: #FFFBF5;
-      color: #1C1917;
+      background-color: #F8FAFC;
+      color: #0F172A;
       font-family: 'Outfit', sans-serif;
       letter-spacing: -0.01em;
     }
@@ -111,9 +161,9 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 15% 15%, rgba(254, 243, 199, 0.45) 0%, transparent 40%),
-                  radial-gradient(circle at 85% 25%, rgba(255, 237, 213, 0.4) 0%, transparent 45%),
-                  radial-gradient(circle at 50% 85%, rgba(254, 243, 199, 0.3) 0%, transparent 50%);
+      background: radial-gradient(circle at 15% 15%, rgba(224, 231, 255, 0.45) 0%, transparent 40%),
+                  radial-gradient(circle at 85% 25%, rgba(241, 245, 249, 0.4) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(224, 231, 255, 0.3) 0%, transparent 50%);
       pointer-events: none;
       z-index: -10;
     }
@@ -121,8 +171,8 @@
     /* Smooth focus rings & transitions */
     input:focus, select:focus, textarea:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.18);
-      border-color: #C2410C !important;
+      box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.18);
+      border-color: #4338CA !important;
     }
 
     /* Button active tactile feel */
@@ -134,7 +184,7 @@
     }
 
     h1, h2, h3, h4, .font-heading {
-      font-family: 'Fraunces', serif;
+      font-family: 'Outfit', system-ui, sans-serif;
     }
 
     /* Signature Mughal / Mandir Arch for Hero Section */
@@ -197,12 +247,12 @@
       background-color: #FEF3C740;
     }
     .table-cream-row:hover {
-      background-color: #FED7AA35;
+      background-color: #C7D2FE35;
     }
 
     /* Indian Legal Stamp Paper Aesthetic */
     .stamp-paper {
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 2px solid #D97706;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
       position: relative;
@@ -230,14 +280,14 @@
   
     /* Leaflet Price Pin Badge */
     .leaflet-price-pin {
-      background: #1C1917;
+      background: #0F172A;
       color: #FDE68A;
-      font-family: 'Fraunces', serif;
+      font-family: 'Outfit', system-ui, sans-serif;
       font-weight: 800;
       font-size: 11px;
       padding: 5px 12px;
       border-radius: 9999px;
-      border: 1.5px solid #C2410C;
+      border: 1.5px solid #4338CA;
       box-shadow: 0 4px 14px rgba(0,0,0,0.3);
       white-space: nowrap;
       display: flex;
@@ -247,15 +297,15 @@
       transition: all 0.2s ease;
     }
     .leaflet-price-pin:hover {
-      background: #C2410C;
+      background: #4338CA;
       color: #FFFFFF;
       transform: scale(1.1);
     }
     .leaflet-popup-content-wrapper {
-      background: #FFFBF5 !important;
+      background: #FFFFFF !important;
       border-radius: 20px !important;
       border: 1px solid #FDE68A !important;
-      box-shadow: 0 10px 25px rgba(28,25,23,0.15) !important;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.15) !important;
       font-family: 'Outfit', sans-serif !important;
       padding: 0 !important;
       overflow: hidden;
@@ -274,7 +324,7 @@
     }
     /* Police Verification Form Official Paper Style */
     .police-stamp-paper {
-      background: #FFFDF9;
+      background: #FFFFFF;
       border: 2px solid #78350F;
       box-shadow: inset 0 0 20px rgba(180, 83, 9, 0.05);
     }
@@ -286,7 +336,7 @@
   <link rel="manifest" href="/manifest.json" />
 
 </head>
-<body class="bg-[#FFFBF5] text-charcoal-900 antialiased selection:bg-terracotta-200 selection:text-terracotta-900">
+<body class="bg-[#FFFFFF] text-charcoal-900 antialiased selection:bg-terracotta-200 selection:text-terracotta-900">
 
   <!-- ==================== TOP FLOATING PILL NAVBAR ==================== -->
   <!-- Shared mega-menu header (assets/js/rm-shell.js) -->
@@ -294,14 +344,14 @@
 
   
   <!-- ==================== FLOATING PROPERTY COMPARE BAR ==================== -->
-  <div id="floatingCompareBar" class="hidden fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[94%] glass-pill bg-[#FFFBF5]/95 backdrop-blur-md rounded-full px-3 sm:px-6 py-2.5 sm:py-3 border-2 border-terracotta-700 shadow-2xl flex items-center justify-between gap-2 sm:gap-3 compare-bar-enter">
+  <div id="floatingCompareBar" class="hidden fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-xl w-[94%] glass-pill bg-[#FFFFFF]/95 backdrop-blur-md rounded-full px-3 sm:px-6 py-2.5 sm:py-3 border-2 border-terracotta-700 shadow-2xl flex items-center justify-between gap-2 sm:gap-3 compare-bar-enter">
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
       <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-terracotta-700 text-white flex items-center justify-center font-bold text-xs shadow-md flex-shrink-0">
         <i class="fa-solid fa-code-compare"></i>
       </div>
       <div class="min-w-0">
         <p class="text-[11px] sm:text-xs font-bold text-charcoal-900 truncate"><span id="compareCount">2</span> Selected</p>
-        <p class="hidden sm:block text-[10px] text-stone-500">Side-by-side rent, deposit aur scorecard dekhein</p>
+        <p class="hidden sm:block text-[10px] text-stone-500">Compare rent, deposit and scorecard side by side</p>
       </div>
     </div>
     <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -317,7 +367,7 @@
 
   <!-- ==================== PROPERTY COMPARISON MODAL ==================== -->
   <div id="comparePropertiesModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#FFFBF5] rounded-3xl border border-amber-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+    <div class="bg-[#FFFFFF] rounded-3xl border border-amber-200 shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
       
       <!-- Modal Header -->
       <div class="p-5 border-b border-amber-200 flex items-center justify-between bg-cream-100">
@@ -327,7 +377,7 @@
           </div>
           <div>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal-900">Side-by-Side Property Comparison</h3>
-            <p class="text-xs text-stone-500">Rent, deposit, amenities aur Delhi-NCR scorecard ka aamne-samne muqabla</p>
+            <p class="text-xs text-stone-500">Rent, deposit, amenities and neighbourhood scorecard, compared head to head</p>
           </div>
         </div>
         <button onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-amber-200/80 hover:bg-amber-300 text-charcoal-900 flex items-center justify-center transition-colors">
@@ -342,9 +392,9 @@
 
       <!-- Modal Footer -->
       <div class="p-4 border-t border-amber-200 bg-cream-50 flex items-center justify-between text-xs text-stone-600">
-        <span>Sharma Ji Verified Rates • No Hidden Charges</span>
+        <span>Verified Rates • No Hidden Charges</span>
         <button onclick="closeCompareModal()" class="px-4 py-2 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold transition-colors">
-          Band Karein
+          Close
         </button>
       </div>
 
@@ -354,15 +404,15 @@
   
   <!-- ==================== WISHLIST / SAVED FLATS MODAL ==================== -->
   <div id="wishlistModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-[#FFFBF5] rounded-3xl border border-amber-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+    <div class="bg-[#FFFFFF] rounded-3xl border border-amber-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-amber-200 flex items-center justify-between bg-cream-100">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-full bg-terracotta-700 text-white flex items-center justify-center">
             <i class="fa-solid fa-heart text-sm"></i>
           </div>
           <div>
-            <h3 class="font-serif text-lg font-bold text-charcoal-900">Aapki Saved Properties</h3>
-            <p class="text-xs text-stone-500">Shortlisted flats jinhe aapne pasand kiya hai</p>
+            <h3 class="font-serif text-lg font-bold text-charcoal-900">Your saved properties</h3>
+            <p class="text-xs text-stone-500">The listings you shortlisted</p>
           </div>
         </div>
         <button onclick="closeWishlistModal()" class="w-8 h-8 rounded-full bg-amber-200/80 hover:bg-amber-300 text-charcoal-900 flex items-center justify-center transition-colors">
@@ -375,9 +425,9 @@
       </div>
 
       <div class="p-4 border-t border-amber-200 bg-cream-50 flex items-center justify-between text-xs text-stone-600">
-        <span>Direct Visit Book Karein ya Token Lock Karein</span>
+        <span>Book a visit or place a holding payment</span>
         <button onclick="closeWishlistModal()" class="px-4 py-2 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold transition-colors">
-          Band Karein
+          Close
         </button>
       </div>
     </div>
@@ -403,19 +453,19 @@
           <!-- Trust Pill Badge -->
           <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-cream-200 border border-amber-300/60 text-terracotta-800 text-[11px] sm:text-xs font-semibold w-fit max-w-full shadow-sm">
             <i class="fa-solid fa-award text-amber-600 flex-shrink-0"></i>
-            <span class="truncate sm:whitespace-normal">Delhi-NCR Ka Sabse Bharosemand Rental Agent • 50+ Verified Flats</span>
+            <span class="truncate sm:whitespace-normal">Verified listings • Transparent pricing • Support after you move in</span>
           </div>
 
-          <!-- Hero Heading (Fraunces Serif) -->
+          <!-- Hero heading -->
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-charcoal-900 leading-[1.15]">
-            Ghar Rent Pe Lena,<br />
-            <span class="text-terracotta-700 italic underline decoration-amber-300 decoration-wavy decoration-2">Ab Bilkul Aasan.</span>
+            Property, without<br />
+            <span class="text-terracotta-700 italic underline decoration-amber-300 decoration-wavy decoration-2">the guesswork.</span>
           </h1>
 
           <!-- Subtext in Outfit -->
           <p class="text-base sm:text-lg text-stone-600 max-w-2xl font-normal leading-relaxed">
-            Na koi fake photo, na koi hidden brokerage ka jhatka. Direct Sharma Ji ki verified properties, 
-            instant visit booking aur 24 ghante me digital agreement ke saath chabi aapke haath me.
+            No stale photos and no fee that appears at the last minute. Verified listings, the full move-in cost shown upfront, 
+            instant visit booking, and a digital agreement signed in a day.
           </p>
 
           <!-- Search Bar in Floating Warm Card with Live Keyword Input + 3 Pill Tabs -->
@@ -429,7 +479,7 @@
                   type="text" 
                   id="heroKeywordInput" 
                   oninput="applyHeroSearch()" 
-                  placeholder="Society, Sector, ya Landmark search karein (e.g. Royal Palm, Sector 62, Indirapuram)..." 
+                  placeholder="Search by building, district or landmark..." 
                   class="w-full bg-transparent text-xs sm:text-sm font-semibold text-charcoal-900 placeholder:text-stone-400 focus:outline-none"
                 />
                 <button type="button" onclick="clearHeroKeyword()" class="text-stone-400 hover:text-stone-700 text-xs px-1" title="Clear">
@@ -447,12 +497,12 @@
                 </label>
                 <select id="heroLocationSelect" class="w-full bg-transparent text-sm font-semibold text-charcoal-900 focus:outline-none cursor-pointer">
                   <option value="">All Localities</option>
-                  <option value="Indirapuram">Indirapuram, Ghaziabad</option>
-                  <option value="Noida Sector 62">Noida Sector 62</option>
-                  <option value="Noida Sector 76">Noida Sector 76</option>
-                  <option value="Gurgaon DLF Phase 5">Gurgaon Phase 5</option>
-                  <option value="Lajpat Nagar">South Delhi (Lajpat Nagar)</option>
-                  <option value="Vaishali">Vaishali, Ghaziabad</option>
+                  <option value="Riverside">Riverside District</option>
+                  <option value="Tech Park District">Tech Park District</option>
+                  <option value="North Quarter">North Quarter</option>
+                  <option value="Business Bay">Business Bay</option>
+                  <option value="City Centre">City Centre</option>
+                  <option value="Parkview">Parkview</option>
                 </select>
               </div>
 
@@ -488,7 +538,7 @@
 
             <!-- Big Orange Search Button with Arrow -->
             <button onclick="applyHeroSearch()" class="w-full mt-2 py-3.5 px-6 rounded-full bg-gradient-to-r from-terracotta-700 to-terracotta-600 hover:from-terracotta-800 hover:to-terracotta-700 text-white font-bold text-sm tracking-wide shadow-pill flex items-center justify-center gap-3 transition-all hover:scale-[1.01] active:scale-[0.99]">
-              <span>Dhoondo Apna Manpasand Ghar</span>
+              <span>Find the right property</span>
               <div class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center">
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </div>
@@ -533,9 +583,9 @@
               <!-- Arch Bottom Overlay Text -->
               <div class="absolute bottom-4 left-4 right-4 text-white">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 text-[11px] font-medium mb-1">
-                  <i class="fa-solid fa-location-crosshairs text-terracotta-500"></i> Gaur City, Noida Ext.
+                  <i class="fa-solid fa-location-crosshairs text-terracotta-500"></i> Riverside Court
                 </div>
-                <h3 class="font-serif text-lg font-bold">Sharma Ji Exclusive Property</h3>
+                <h3 class="font-serif text-lg font-bold">Exclusive Listing</h3>
               </div>
             </div>
 
@@ -550,7 +600,7 @@
                   <span class="text-[9px] sm:text-[10px] font-semibold text-olive-700 bg-olive-100 px-1.5 py-0.2 rounded-full">Available</span>
                 </div>
                 <p class="text-xs sm:text-sm font-extrabold text-terracotta-700 font-serif">₹12,000 <span class="text-[9px] sm:text-[10px] font-normal text-stone-500">/ Mahina</span></p>
-                <p class="text-[9px] sm:text-[10px] text-stone-500 font-medium truncate">Ready To Move • Indirapuram</p>
+                <p class="text-[9px] sm:text-[10px] text-stone-500 font-medium truncate">Ready to move in</p>
               </div>
             </div>
 
@@ -563,7 +613,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[11px] sm:text-xs font-bold text-maroon-900">Vacant Alert</span>
-                  <span class="text-[9px] font-bold uppercase tracking-wider text-maroon-700 bg-maroon-200 px-1.5 py-0.2 rounded-full">15 Din</span>
+                  <span class="text-[9px] font-bold uppercase tracking-wider text-maroon-700 bg-maroon-200 px-1.5 py-0.2 rounded-full">15 days</span>
                 </div>
                 <p class="text-xs sm:text-sm font-extrabold text-maroon-800 font-serif">₹6,000 <span class="text-[9px] sm:text-[10px] font-normal text-maroon-900">Nuksaan</span></p>
                 <p class="text-[9px] sm:text-[10px] text-stone-600 font-medium truncate">Flat 302 • Urgent Tenant</p>
@@ -591,16 +641,16 @@
         </div>
         <div class="p-2 border-l border-amber-200">
           <p class="font-serif text-3xl md:text-4xl font-extrabold text-olive-700">5+ Saal</p>
-          <p class="text-xs md:text-sm font-semibold text-stone-600 mt-1">Sharma Ji Ka Tajurba</p>
+          <p class="text-xs md:text-sm font-semibold text-stone-600 mt-1">Years of Experience</p>
         </div>
         <div class="p-2 border-l border-amber-200">
           <p class="font-serif text-3xl md:text-4xl font-extrabold text-terracotta-800">24 Ghante</p>
-          <p class="text-xs md:text-sm font-semibold text-stone-600 mt-1">Visit Se Shift Tak</p>
+          <p class="text-xs md:text-sm font-semibold text-stone-600 mt-1">From viewing to moving in</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== EXPLORE POPULAR NEIGHBORHOODS (DELHI-NCR) ==================== -->
+    <!-- ==================== EXPLORE POPULAR NEIGHBORHOODS (CITY CENTRE-NCR) ==================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
         <div>
@@ -608,25 +658,25 @@
             <i class="fa-solid fa-compass"></i> Prime Residential Corridors
           </span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">
-            Delhi-NCR Ke Chahite Neighborhoods
+            Popular neighbourhoods
           </h2>
-          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Sharma Ji ki field-verified properties in top residential & IT corridors</p>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Field-verified listings across our most active districts</p>
         </div>
         <span class="text-xs font-semibold text-stone-500">Tap card to explore</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         
-        <!-- Neighborhood 1: Indirapuram -->
-        <div onclick="filterByLocation('Indirapuram')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
-          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Indirapuram Ghaziabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <!-- Neighborhood 1: Riverside -->
+        <div onclick="filterByLocation('Riverside')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80" alt="Riverside District" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-900/40 to-transparent"></div>
           <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-charcoal-900 border border-amber-200 shadow-sm">
             15+ Flats Available
           </div>
           <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Ghaziabad Prime</span>
-            <h3 class="font-serif text-xl font-bold">Indirapuram</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Riverside</span>
+            <h3 class="font-serif text-xl font-bold">Riverside</h3>
             <p class="text-[11px] text-stone-300">Vaibhav, Ahinsa & Shipra Khand • Direct NH-24</p>
             <div class="pt-2 flex items-center justify-between text-xs border-t border-white/20">
               <span class="font-bold text-amber-300">Starts ₹10,000/mo</span>
@@ -635,16 +685,16 @@
           </div>
         </div>
 
-        <!-- Neighborhood 2: Noida Sector 62 & 76 -->
-        <div onclick="filterByLocation('Noida Sector 62')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
-          <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=600&q=80" alt="Noida Sector 62" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <!-- Neighborhood 2: Tech Park District & 76 -->
+        <div onclick="filterByLocation('Tech Park District')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
+          <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=600&q=80" alt="Tech Park District" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-900/40 to-transparent"></div>
           <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-charcoal-900 border border-amber-200 shadow-sm">
             18+ Flats Available
           </div>
           <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">IT & Metro Belt</span>
-            <h3 class="font-serif text-xl font-bold">Noida Sector 62 & 76</h3>
+            <h3 class="font-serif text-xl font-bold">Tech Park District & 76</h3>
             <p class="text-[11px] text-stone-300">Blue Line Metro Corridor • Gated Societies</p>
             <div class="pt-2 flex items-center justify-between text-xs border-t border-white/20">
               <span class="font-bold text-amber-300">Starts ₹12,000/mo</span>
@@ -653,16 +703,16 @@
           </div>
         </div>
 
-        <!-- Neighborhood 3: Gurgaon DLF Phase 5 -->
-        <div onclick="filterByLocation('Gurgaon DLF Phase 5')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Gurgaon DLF Phase 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <!-- Neighborhood 3: Business Bay -->
+        <div onclick="filterByLocation('Business Bay')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="Business Bay" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-900/40 to-transparent"></div>
           <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-charcoal-900 border border-amber-200 shadow-sm">
             8+ Studios & PGs
           </div>
           <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Cyber City Prime</span>
-            <h3 class="font-serif text-xl font-bold">Gurgaon DLF Phase 5</h3>
+            <h3 class="font-serif text-xl font-bold">Business Bay</h3>
             <p class="text-[11px] text-stone-300">Golf Course Road • Rapid Metro Access</p>
             <div class="pt-2 flex items-center justify-between text-xs border-t border-white/20">
               <span class="font-bold text-amber-300">Starts ₹9,500/mo</span>
@@ -671,16 +721,16 @@
           </div>
         </div>
 
-        <!-- Neighborhood 4: South Delhi Lajpat Nagar -->
-        <div onclick="filterByLocation('Lajpat Nagar')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
-          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" alt="South Delhi Lajpat Nagar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <!-- Neighborhood 4: City Centre -->
+        <div onclick="filterByLocation('City Centre')" class="group relative rounded-3xl overflow-hidden aspect-[4/5] cursor-pointer shadow-warm-soft hover:shadow-warm-card border border-amber-200/80 transition-all duration-300 transform hover:-translate-y-1.5">
+          <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80" alt="City Centre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-900/40 to-transparent"></div>
           <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-charcoal-900 border border-amber-200 shadow-sm">
             6+ Builder Floors
           </div>
           <div class="absolute bottom-4 left-4 right-4 text-white space-y-1">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">South Delhi Central</span>
-            <h3 class="font-serif text-xl font-bold">Lajpat Nagar</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">City Centre</span>
+            <h3 class="font-serif text-xl font-bold">City Centre</h3>
             <p class="text-[11px] text-stone-300">Pink & Violet Line Metro • Central Market</p>
             <div class="pt-2 flex items-center justify-between text-xs border-t border-white/20">
               <span class="font-bold text-amber-300">Starts ₹20,000/mo</span>
@@ -698,9 +748,9 @@
       
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Explore Sharma Rentals</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Explore RentMitraa</span>
           <h2 class="text-3xl font-bold font-serif text-charcoal-900 mt-1">Hamari Verified Properties</h2>
-          <p class="text-sm text-stone-500">Live listings updated directly by Sharma Ji</p>
+          <p class="text-sm text-stone-500">Live listings, updated directly by our agents</p>
         </div>
 
         <!-- Filter Sidebar Trigger + View Toggle + Sort Select Pill -->
@@ -722,9 +772,9 @@
           <div class="flex items-center gap-1.5 bg-white border border-amber-200 rounded-full px-3 py-1 shadow-sm">
             <span class="text-xs font-semibold text-stone-500 whitespace-nowrap"><i class="fa-solid fa-arrow-down-short-wide mr-1 text-terracotta-700"></i>Sort:</span>
             <select id="propertySortSelect" onchange="handleSortChange()" class="bg-transparent text-xs font-bold text-charcoal-900 py-1 focus:outline-none cursor-pointer max-w-[140px] sm:max-w-none">
-              <option value="featured">Sharma Ji Ki Choice</option>
-              <option value="price-asc">Rent: Kam Se Jyada (Low to High)</option>
-              <option value="price-desc">Rent: Jyada Se Kam (High to Low)</option>
+              <option value="featured">Agent's Pick</option>
+              <option value="price-asc">Rent: low to high</option>
+              <option value="price-desc">Rent: high to low</option>
               <option value="newest">Sabse Nayi Property</option>
             </select>
           </div>
@@ -780,8 +830,8 @@
       <!-- No Results Placeholder -->
       <div id="noResultsState" class="hidden text-center py-16 px-4 bg-cream-100 rounded-3xl border border-amber-200">
         <i class="fa-solid fa-magnifying-glass text-4xl text-terracotta-600 mb-3"></i>
-        <h3 class="font-serif text-xl font-bold text-charcoal-900">Koi Property Nahi Mili</h3>
-        <p class="text-sm text-stone-600 mt-1 max-w-md mx-auto">Aapke filter ke hisaab se abhi koi property match nahi hui. Filter reset karein ya direct Sharma Ji ko call karein.</p>
+        <h3 class="font-serif text-xl font-bold text-charcoal-900">No properties found</h3>
+        <p class="text-sm text-stone-600 mt-1 max-w-md mx-auto">Nothing matches those filters right now. Reset them, or call us and we will look for you.</p>
         <button onclick="resetAllFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-terracotta-700 text-white text-xs font-bold shadow-md hover:bg-terracotta-800 transition-colors">
           Sabhi Properties Dekhein
         </button>
@@ -794,8 +844,8 @@
         
         <div class="text-center max-w-2xl mx-auto mb-14">
           <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Simple & Transparent Process</span>
-          <h2 class="text-3xl sm:text-4xl font-bold font-serif text-charcoal-900 mt-1">Kaise Kaam Karta Hai Sharma Rentals?</h2>
-          <p class="text-sm text-stone-600 mt-2">Sirf 3 aasan steps me apne sapno ke naye ghar me shift hoiye.</p>
+          <h2 class="text-3xl sm:text-4xl font-bold font-serif text-charcoal-900 mt-1">How RentMitraa works</h2>
+          <p class="text-sm text-stone-600 mt-2">Three steps from first search to keys in hand.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
@@ -807,7 +857,7 @@
             </div>
             <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">1. Property Dekho</h3>
             <p class="text-sm text-stone-600 leading-relaxed">
-              100% Asli photo, transparent rent, aur verified amenities check karein. Zero confusion, genuine listings.
+              Real photographs, the full cost shown upfront, and verified amenities. No guesswork, genuine listings.
             </p>
             <div class="mt-4 pt-4 border-t border-amber-100 flex items-center gap-2 text-xs font-semibold text-terracotta-700">
               <i class="fa-solid fa-camera"></i> Real Photo Guarantee
@@ -819,9 +869,9 @@
             <div class="w-12 h-12 rounded-2xl bg-amber-200 text-amber-900 font-serif font-black text-xl flex items-center justify-center mb-5 border border-amber-300">
               2
             </div>
-            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">2. Visit Book Karo</h3>
+            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">2. Book a visit</h3>
             <p class="text-sm text-stone-600 leading-relaxed">
-              Apni suvidha ke anusaar 11 AM, 2 PM ya 5 PM ka slot chunein. Sharma Ji ka agent aapko physically flat dikhayega.
+              Pick a slot that suits you. One of our agents meets you there and shows you round in person.
             </p>
             <div class="mt-4 pt-4 border-t border-amber-100 flex items-center gap-2 text-xs font-semibold text-amber-800">
               <i class="fa-solid fa-calendar-check"></i> Instant VISIT-ID Confirmation
@@ -835,7 +885,7 @@
             </div>
             <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">3. Shift Ho Jao</h3>
             <p class="text-sm text-stone-600 leading-relaxed">
-              Sirf ₹2,000 token dekar flat lock karein, digital stamp paper agreement sign karein aur chabi lekar shift ho jayein!
+              Place the holding payment to lock the property, sign the digital agreement, and collect the keys.
             </p>
             <div class="mt-4 pt-4 border-t border-amber-100 flex items-center gap-2 text-xs font-semibold text-olive-700">
               <i class="fa-solid fa-key"></i> Same Day Key Handover
@@ -852,7 +902,7 @@
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">Hamare Tenants Ki Aawaz</span>
         <h2 class="text-3xl font-bold font-serif text-charcoal-900 mt-1">200+ Happy Families & Bachelors</h2>
-        <p class="text-sm text-stone-500">Sharma Ji se ghar lene ke baad tenants ka review</p>
+        <p class="text-sm text-stone-500">Reviews from tenants after they moved in</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -864,7 +914,7 @@
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </div>
             <p class="text-sm text-stone-700 italic leading-relaxed">
-              "Indirapuram me bachelor ladko ko koi ghar nahi deta tha. Sharma Ji ne 1 din me 2BHK flat dila diya, koi faltu security deposit ka drama nahi hua. Bahut badhiya service!"
+              "Nobody would rent to a group of single men. RentMitraa found us a two-bed in a day, with no argument about the deposit. The total cost was exactly what the listing said."
             </p>
           </div>
           <div class="flex items-center gap-3 mt-6 pt-4 border-t border-amber-100">
@@ -873,7 +923,7 @@
             </div>
             <div>
               <p class="text-xs font-bold text-charcoal-900">Aman Verma</p>
-              <p class="text-[11px] text-stone-500">Software Engineer, TCS Noida</p>
+              <p class="text-[11px] text-stone-500">Software Engineer</p>
             </div>
           </div>
         </div>
@@ -885,7 +935,7 @@
               <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
             </div>
             <p class="text-sm text-stone-700 italic leading-relaxed">
-              "Hum Kanpur se Noida shift hue the. Sharma Ji ne video tour par pura flat dikhaya aur humne ₹2,000 token se lock kar diya. Noida aate hi seedhe ghar me entry mil gayi."
+              "We were relocating from another city. They walked us through the whole flat on a video call, we placed the holding payment, and we moved straight in the day we arrived."
             </p>
           </div>
           <div class="flex items-center gap-3 mt-6 pt-4 border-t border-amber-100">
@@ -893,7 +943,7 @@
               PS
             </div>
             <div>
-              <p class="text-xs font-bold text-charcoal-900">Priya & Sumit Sharma</p>
+              <p class="text-xs font-bold text-charcoal-900">Priya & Sumit R.</p>
               <p class="text-[11px] text-stone-500">Family Tenant, Sector 62</p>
             </div>
           </div>
@@ -915,7 +965,7 @@
             </div>
             <div>
               <p class="text-xs font-bold text-charcoal-900">Rohit Khandelwal</p>
-              <p class="text-[11px] text-stone-500">Graphic Designer, Gurgaon</p>
+              <p class="text-[11px] text-stone-500">Graphic Designer</p>
             </div>
           </div>
         </div>
@@ -928,12 +978,12 @@
     <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-20">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700 flex items-center justify-center gap-1.5">
-          <i class="fa-solid fa-circle-question"></i> Aapke Sawal, Hamare Jawab
+          <i class="fa-solid fa-circle-question"></i> Your questions, answered
         </span>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mt-1">
           Aam Taur Par Puche Jaane Wale Sawal
         </h2>
-        <p class="text-xs sm:text-sm text-stone-500 mt-1">Rent par ghar lene se pehle tenants ke har sawal ka saaf aur sidha jawab</p>
+        <p class="text-xs sm:text-sm text-stone-500 mt-1">Straight answers to the questions people ask before they rent</p>
       </div>
 
       <div class="space-y-3" id="faqAccordionContainer">
@@ -941,55 +991,55 @@
         <!-- FAQ 1 -->
         <div class="faq-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs">
           <button onclick="toggleFaq(this)" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-sm sm:text-base text-charcoal-900 hover:text-terracotta-700 transition-colors">
-            <span>1. Kya RentMitraa par flat visit karne ke koi charges hain?</span>
+            <span>1. Is there any charge for viewing a property?</span>
             <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 faq-icon"></i>
           </button>
           <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-xs text-stone-600 leading-relaxed border-t border-amber-100 pt-3">
-            Bilkul nahi! Site visit bilkul 100% Free hai. Aap apni pasand ke time slot (11:00 AM, 02:00 PM, ya 05:00 PM) par aakar aaram se flat physically check kar sakte hain.
+            No, viewings are completely free. Pick whichever time slot suits you and take as long as you need to look round the property in person.
           </div>
         </div>
 
         <!-- FAQ 2 -->
         <div class="faq-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs">
           <button onclick="toggleFaq(this)" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-sm sm:text-base text-charcoal-900 hover:text-terracotta-700 transition-colors">
-            <span>2. ₹2,000 Token Payment karne par flat doosre ko toh nahi dikhega?</span>
+            <span>2. Once I place the holding payment, is the property really held for me?</span>
             <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 faq-icon"></i>
           </button>
           <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-xs text-stone-600 leading-relaxed border-t border-amber-100 pt-3">
-            Jaise hi aap UPI se ₹2,000 token pay karte hain, property ka status turant 'BOOKED' ho jata hai aur wo doosre kisi bhi tenant ke liye lock ho jati hai. Sath hi aapko official PDF receipt mil jati hai.
+            The moment the holding payment goes through, the property is marked BOOKED and locked against anyone else reserving it. You get an official PDF receipt at the same time, with the refund policy printed on it.
           </div>
         </div>
 
         <!-- FAQ 3 -->
         <div class="faq-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs">
           <button onclick="toggleFaq(this)" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-sm sm:text-base text-charcoal-900 hover:text-terracotta-700 transition-colors">
-            <span>3. Digital Legal Agreement banne me kitna samay lagta hai?</span>
+            <span>3. How long does the digital agreement take?</span>
             <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 faq-icon"></i>
           </button>
           <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-xs text-stone-600 leading-relaxed border-t border-amber-100 pt-3">
-            Token lene ke baad 24 ghante ke andar 11-month registered stamp paper agreement draft ho jata hai. Owner aur Tenant ke digital signature ke sath PDF aapke portal par download ke liye uplabdh hoti hai.
+            The agreement is drafted within 24 hours of the holding payment. Once the owner and tenant have signed digitally, the PDF is available to download from your portal and stays there permanently.
           </div>
         </div>
 
         <!-- FAQ 4 -->
         <div class="faq-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs">
           <button onclick="toggleFaq(this)" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-sm sm:text-base text-charcoal-900 hover:text-terracotta-700 transition-colors">
-            <span>4. Kya bachelors ya pets allowed hote hain?</span>
+            <span>4. Are sharers and pets allowed?</span>
             <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 faq-icon"></i>
           </button>
           <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-xs text-stone-600 leading-relaxed border-t border-amber-100 pt-3">
-            Hamare har property card par saaf badge laga hota hai — 'Family Only', 'Bachelors Allowed', ya 'Girls Only'. Aap filter sidebar se sirf bachelors ya pet-friendly flats chunte hain.
+            Every listing carries a clear badge — families only, sharers welcome, women only, or open to all — along with its pet policy. Use the filters to see only the listings that actually accept you.
           </div>
         </div>
 
         <!-- FAQ 5 -->
         <div class="faq-item bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs">
           <button onclick="toggleFaq(this)" class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-serif font-bold text-sm sm:text-base text-charcoal-900 hover:text-terracotta-700 transition-colors">
-            <span>5. Shift hone ke baad nal ya bijli kharab ho jaye toh kya karein?</span>
+            <span>5. What happens if something breaks after I move in?</span>
             <i class="fa-solid fa-chevron-down text-xs text-stone-400 transition-transform duration-200 faq-icon"></i>
           </button>
           <div class="faq-content hidden px-4 sm:px-5 pb-4 sm:pb-5 text-xs text-stone-600 leading-relaxed border-t border-amber-100 pt-3">
-            Aap Tenant Portal me jakar 'Maintenance Complaint' tab me photo ke sath request daal sakte hain. Sharma Ji 24 ghante ke andar in-house verified plumber ya electrician assign karte hain.
+            Raise it from the Maintenance tab in your tenant portal with a photo attached. You get a ticket number straight away, and a verified tradesperson is assigned within 24 hours.
           </div>
         </div>
 
@@ -1000,7 +1050,7 @@
     <!-- Shared footer (assets/js/rm-shell.js) -->
     <!-- Backend status pill. Lived in the old footer; initData() still
          updates it to show whether the Node API answered. -->
-    <div id="backendStatusBadge" class="hidden" style="position:fixed;left:16px;bottom:16px;z-index:60;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1C1917;color:#fff;font-size:11px;font-weight:700;box-shadow:0 8px 24px -8px rgba(28,25,23,.5)">
+    <div id="backendStatusBadge" class="hidden" style="position:fixed;left:16px;bottom:16px;z-index:60;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0F172A;color:#fff;font-size:11px;font-weight:700;box-shadow:0 8px 24px -8px rgba(15,23,42,.5)">
       <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block"></span>
       <span id="backendStatusText">Connecting...</span>
     </div>
@@ -1018,7 +1068,7 @@
             </div>
             <div>
               <h2 class="font-serif text-2xl font-bold text-charcoal-900">Tenant Self-Service Portal</h2>
-              <p class="text-xs text-stone-500">Rent Receipts, Live Visits, Digital Agreement aur Complaint Management</p>
+              <p class="text-xs text-stone-500">Rent receipts, visits, your agreement and complaint tracking</p>
             </div>
           </div>
           <button onclick="navTo('home')" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-700 text-xs font-bold self-start sm:self-auto flex items-center gap-1.5 transition-colors">
@@ -1031,7 +1081,7 @@
           <div class="p-6 rounded-3xl bg-cream-50 border border-amber-200 shadow-sm space-y-4">
             <div class="text-center">
               <h3 class="font-serif text-lg font-bold text-charcoal-900">Tenant Login</h3>
-              <p class="text-xs text-stone-600 mt-1">Apna registered mobile number enter karke OTP se login karein</p>
+              <p class="text-xs text-stone-600 mt-1">Enter your registered mobile number and sign in with a one-time code</p>
             </div>
 
             <div>
@@ -1058,8 +1108,8 @@
                 <i class="fa-solid fa-user-check"></i>
               </div>
               <div>
-                <p class="text-sm font-bold text-charcoal-900">Namaste, Rahul Verma Ji</p>
-                <p class="text-xs text-stone-600">Flat 204, Royal Palm Residency • Allotted Tenant</p>
+                <p class="text-sm font-bold text-charcoal-900">Namaste, R. Verma Ji</p>
+                <p class="text-xs text-stone-600">Flat 204, Maple Heights • Allotted Tenant</p>
               </div>
             </div>
             <button onclick="logoutTenantPage()" class="text-xs font-bold text-maroon-700 hover:underline px-3 py-1.5 rounded-full bg-white border border-maroon-200 shadow-sm self-start sm:self-auto">
@@ -1101,8 +1151,8 @@
             <div class="p-4 bg-cream-50 rounded-2xl border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-olive-100 text-olive-800">Confirmed Visit</span>
-                <h4 class="font-bold text-charcoal-900 text-sm mt-1">Flat 204 - Royal Palm Residency</h4>
-                <p class="text-xs text-stone-500">Tomorrow • 11:00 AM • Assigned Agent: Raju Sharma (98765 43210)</p>
+                <h4 class="font-bold text-charcoal-900 text-sm mt-1">Flat 204 - Maple Heights</h4>
+                <p class="text-xs text-stone-500">Tomorrow • 11:00 AM • Assigned Agent: R. Mehta (+91 98765 43210)</p>
               </div>
               <div class="flex gap-2">
                 <button onclick="openRescheduleModal('VISIT-1024')" class="px-3 py-1.5 rounded-full bg-cream-200 text-charcoal-900 text-xs font-bold hover:bg-cream-300">Reschedule</button>
@@ -1124,7 +1174,7 @@
                 </button>
               </div>
               <div class="p-3 bg-white rounded-xl text-xs text-stone-600 border border-amber-200">
-                Aadhaar verified digital agreement duly executed between Owner and Rahul Verma under Sharma Rentals supervision.
+                Aadhaar verified digital agreement duly executed between Owner and R. Verma under RentMitraa supervision.
               </div>
             </div>
           </div>
@@ -1178,7 +1228,7 @@
           <!-- Page Subtab 5: Maintenance -->
           <div id="tenantPagePane-maintenance" class="tenant-page-pane hidden space-y-4">
             <div class="p-4 bg-cream-50 rounded-2xl border border-amber-200 space-y-3">
-              <h4 class="font-bold text-charcoal-900 text-xs">Nayi Complaint Darj Karein</h4>
+              <h4 class="font-bold text-charcoal-900 text-xs">Raise a new complaint</h4>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
                   <label class="block font-bold text-stone-700 mb-1">Issue Category</label>
@@ -1200,10 +1250,10 @@
               </div>
               <div>
                 <label class="block font-bold text-stone-700 mb-1 text-xs">Problem Description</label>
-                <textarea id="tenantPageIssueDesc" rows="2" placeholder="Bathroom tap leak ho raha hai..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white text-xs"></textarea>
+                <textarea id="tenantPageIssueDesc" rows="2" placeholder="The bathroom tap is leaking..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white text-xs"></textarea>
               </div>
               <button type="button" onclick="submitTenantPageComplaint()" class="px-5 py-2.5 rounded-full bg-terracotta-700 text-white font-bold text-xs hover:bg-terracotta-800">
-                Submit Complaint to Sharma Ji
+                Submit Complaint
               </button>
             </div>
           </div>
@@ -1219,7 +1269,7 @@
   <!-- ==================== AGENT DASHBOARD (BENTO GRID - UNIQUE) ==================== -->
   <section id="agentDashboardView" class="hidden min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto transition-all duration-300">
     
-    <!-- Top Bar with Back Button & Sharma Ji Profile -->
+    <!-- Top bar with back button and agent profile -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-cream-100 p-5 rounded-3xl border border-amber-200/80 shadow-warm-soft">
       <div class="flex items-center gap-4">
         <button onclick="showPublicSite()" class="w-10 h-10 rounded-full bg-white border border-amber-300 text-charcoal-900 flex items-center justify-center hover:bg-terracotta-700 hover:text-white transition-all shadow-sm" title="Go to Website">
@@ -1227,10 +1277,10 @@
         </button>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-2xl font-bold font-serif text-charcoal-900">Sharma Ji Admin Portal</h1>
+            <h1 class="text-2xl font-bold font-serif text-charcoal-900">Agent Portal</h1>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900 uppercase">Live Management</span>
           </div>
-          <p class="text-xs text-stone-600">Sharma Rentals • Indirapuram & Noida Region</p>
+          <p class="text-xs text-stone-600">RentMitraa</p>
         </div>
       </div>
 
@@ -1258,7 +1308,7 @@
         <div class="my-3">
           <p id="bentoTotalProps" class="font-serif text-4xl font-black text-charcoal-900">50</p>
           <p class="text-xs font-semibold text-terracotta-700 mt-1 flex items-center gap-1">
-            <i class="fa-solid fa-arrow-trend-up"></i> ↑ 5 is mahine jodi gayi
+            <i class="fa-solid fa-arrow-trend-up"></i> ↑ 5 added this month
           </p>
         </div>
         <div class="text-[11px] text-stone-500 border-t border-amber-200/60 pt-2 flex justify-between">
@@ -1305,8 +1355,8 @@
           </div>
           <!-- SPECIAL VACANT LOSS TEXT -->
           <div class="mt-1 bg-white/90 p-2 rounded-xl border border-maroon-200 text-xs">
-            <span class="font-bold text-maroon-900">Flat 302 - 15 Din Se Khali</span>
-            <p class="text-maroon-700 font-extrabold font-serif">₹6,000 Nuksaan Ho Raha Hai!</p>
+            <span class="font-bold text-maroon-900">Unit 302 — empty 15 days</span>
+            <p class="text-maroon-700 font-extrabold font-serif">₹6,000 lost so far</p>
           </div>
         </div>
         <div class="text-[11px] text-maroon-800 border-t border-maroon-200 pt-2 flex justify-between">
@@ -1318,7 +1368,7 @@
       <!-- Bento Card 4: Commission & Revenue (Orange Light) -->
       <div class="bg-terracotta-50 rounded-3xl p-5 border border-terracotta-200 shadow-warm-soft flex flex-col justify-between relative overflow-hidden">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-800">Is Mahine Ki Kamai</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta-800">Earned this month</span>
           <div class="w-9 h-9 rounded-xl bg-terracotta-100 text-terracotta-800 flex items-center justify-center">
             <i class="fa-solid fa-hand-holding-dollar text-sm"></i>
           </div>
@@ -1344,7 +1394,7 @@
       <div class="bg-white rounded-3xl p-6 border border-amber-200/80 shadow-warm-soft">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h3 class="font-serif text-lg font-bold text-charcoal-900">Is Mahine Ka Rent Collection</h3>
+            <h3 class="font-serif text-lg font-bold text-charcoal-900">Rent collected this month</h3>
             <p class="text-xs text-stone-500">Total target: ₹4,50,000</p>
           </div>
           <span class="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full">
@@ -1395,7 +1445,7 @@
         </div>
 
         <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-amber-100">
-          <span>Agent assigned: Raju Sharma</span>
+          <span>Agent assigned: R. Mehta</span>
           <button onclick="switchAdminTab('leadsTab')" class="text-terracotta-700 font-bold hover:underline">Sabhi Leads Dekhein →</button>
         </div>
       </div>
@@ -1440,7 +1490,7 @@
         <div class="p-6 border-b border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 class="font-serif text-xl font-bold text-charcoal-900">Property Manager (Live Listings)</h3>
-            <p class="text-xs text-stone-500">Status change, vacant loss calculation aur nayi property add karein</p>
+            <p class="text-xs text-stone-500">Change status, see vacancy loss, and add new listings</p>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-xs font-semibold text-stone-500">Filter:</span>
@@ -1461,7 +1511,7 @@
             </div>
             <div>
               <h4 class="font-bold text-maroon-900 text-xs sm:text-sm">Vacant Loss Calculator (Khali Property Ka Nuksaan)</h4>
-              <p class="text-[11px] text-stone-600">Sharma Ji Real-Time Rent Nuksaan Tool</p>
+              <p class="text-[11px] text-stone-600">Real-Time Vacancy Loss Tool</p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -1472,7 +1522,7 @@
               </select>
             </div>
             <div>
-              <label class="block font-bold text-stone-600 text-[10px] uppercase">Din Khali: <b id="calcDaysDisplay" class="text-maroon-800">15 Din</b></label>
+              <label class="block font-bold text-stone-600 text-[10px] uppercase">Days empty: <b id="calcDaysDisplay" class="text-maroon-800">15 days</b></label>
               <input type="range" id="calcDaysRange" min="1" max="60" value="15" oninput="runVacantLossCalc()" class="accent-maroon-700 cursor-pointer w-28">
             </div>
             <div class="bg-white px-3 py-2 rounded-xl border border-maroon-300 text-center shadow-sm">
@@ -1490,7 +1540,7 @@
                 <th class="p-4">Owner Naam</th>
                 <th class="p-4">Rent / Deposit</th>
                 <th class="p-4">Current Status</th>
-                <th class="p-4">Kitne Din Se Khali / Nuksaan</th>
+                <th class="p-4">Days empty / loss</th>
                 <th class="p-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -1514,11 +1564,11 @@
           </div>
           <div>
             <p class="text-sm font-bold text-charcoal-900">Agreement Renewal Alert!</p>
-            <p class="text-xs text-stone-600">Rahul Verma (Flat 204) ka agreement <b>30 Dec 2026</b> ko khatam ho raha hai. Renew karein?</p>
+            <p class="text-xs text-stone-600">R. Verma (Flat 204) ka agreement <b>30 Dec 2026</b> expires then. Renew it?</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="quickRenewAgreement('Rahul Verma')" class="px-3 py-1.5 rounded-full bg-terracotta-700 text-white text-xs font-bold hover:bg-terracotta-800">
+          <button onclick="quickRenewAgreement('R. Verma')" class="px-3 py-1.5 rounded-full bg-terracotta-700 text-white text-xs font-bold hover:bg-terracotta-800">
             Renew Agreement
           </button>
           <a href="https://wa.me/919876543210?text=Namaste%20Rahul%20Ji,%20aapka%20rent%20agreement%2030%20Dec%20ko%20renew%20hona%20hai" target="_blank" class="px-3 py-1.5 rounded-full bg-white border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100">
@@ -1531,7 +1581,7 @@
         <div class="p-6 border-b border-amber-100 flex items-center justify-between">
           <div>
             <h3 class="font-serif text-xl font-bold text-charcoal-900">Tenant Manager & Scoring</h3>
-            <p class="text-xs text-stone-500">Tenant score, background verification aur payment reliability</p>
+            <p class="text-xs text-stone-500">Tenant score, background verification and payment reliability</p>
           </div>
           <button onclick="openAddTenantModal()" class="px-4 py-2 rounded-full bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-700 transition-colors">
             + Naya Tenant Jodein
@@ -1574,13 +1624,13 @@
           <div class="flex items-center gap-2 bg-cream-100 p-2 rounded-2xl border border-amber-200 text-xs">
             <span class="font-bold text-charcoal-900"><i class="fa-solid fa-clock-rotate-left mr-1 text-terracotta-700"></i> Auto Reminders:</span>
             <label class="flex items-center gap-1 cursor-pointer">
-              <input type="checkbox" checked class="rounded accent-terracotta-700"> 3 Din Pehle
+              <input type="checkbox" checked class="rounded accent-terracotta-700"> 3 days before
             </label>
             <label class="flex items-center gap-1 cursor-pointer">
               <input type="checkbox" checked class="rounded accent-terracotta-700"> Due Date Pe
             </label>
             <label class="flex items-center gap-1 cursor-pointer text-maroon-700 font-bold">
-              <input type="checkbox" checked class="rounded accent-maroon-700"> 2 Din Late Pe (+₹200)
+              <input type="checkbox" checked class="rounded accent-maroon-700"> 2 days late (+₹200)
             </label>
           </div>
         </div>
@@ -1612,8 +1662,8 @@
         
         <div class="p-6 border-b border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 class="font-serif text-xl font-bold text-charcoal-900">Sharma Ji Commission Tracker</h3>
-            <p class="text-xs text-stone-500">Har deal ka brokerage commission, payment status aur pending dues</p>
+            <h3 class="font-serif text-xl font-bold text-charcoal-900">Commission Tracker</h3>
+            <p class="text-xs text-stone-500">Commission on every deal, with payment status and what is still outstanding</p>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
@@ -1741,10 +1791,10 @@
                 <input id="agrStartDate" type="date" value="2026-12-01" class="w-full text-xs p-2 rounded-xl border border-amber-300 bg-white" onchange="syncAgreementPreview()">
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-stone-600 mb-1">Period (Mahine)</label>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">Term (months)</label>
                 <select id="agrPeriod" class="w-full text-xs p-2 rounded-xl border border-amber-300 bg-white" onchange="syncAgreementPreview()">
-                  <option value="11">11 Mahine (Standard)</option>
-                  <option value="22">22 Mahine</option>
+                  <option value="11">11 months (standard)</option>
+                  <option value="22">22 months</option>
                   <option value="36">3 Saal</option>
                 </select>
               </div>
@@ -1753,17 +1803,17 @@
             <!-- Digital Signature Box -->
             <div class="pt-2">
               <div class="flex items-center justify-between mb-1">
-                <label class="text-[11px] font-bold text-stone-700">Sharma Ji & Tenant Digital Signature</label>
+                <label class="text-[11px] font-bold text-stone-700">Owner & Tenant Digital Signature</label>
                 <button type="button" onclick="clearSignatureCanvas()" class="text-[10px] text-terracotta-700 font-bold hover:underline">Clear Sign</button>
               </div>
               <div class="border-2 border-dashed border-amber-300 rounded-xl bg-white p-1">
                 <canvas id="sigCanvas" width="360" height="90" class="w-full h-24 cursor-crosshair touch-none"></canvas>
               </div>
-              <p class="text-[10px] text-stone-500 mt-1">Upar mouse ya finger se digital sign karein</p>
+              <p class="text-[10px] text-stone-500 mt-1">Sign above with a mouse or your finger</p>
             </div>
 
             <button onclick="printOrSaveAgreement()" class="w-full py-2.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors">
-              <i class="fa-solid fa-print"></i> Agreement Download / Print Karein
+              <i class="fa-solid fa-print"></i> Download or print the agreement
             </button>
           </div>
 
@@ -1773,7 +1823,7 @@
               
               <!-- Legal Stamp Header -->
               <div class="stamp-header p-4 rounded-xl text-center mb-6 border border-amber-400">
-                <p class="font-serif tracking-widest text-xs uppercase font-extrabold text-amber-200">GOVERNMENT OF UTTAR PRADESH / DELHI NCR</p>
+                <p class="font-serif tracking-widest text-xs uppercase font-extrabold text-amber-200">DIGITALLY STAMPED AGREEMENT</p>
                 <h3 class="font-serif text-lg font-black tracking-wider text-white">E-STAMP RESIDENTIAL RENTAL AGREEMENT</h3>
                 <p class="text-[10px] text-amber-100">Certificate No: IN-UP987654321098X • Non-Judicial ₹100 Equivalent</p>
               </div>
@@ -1781,40 +1831,40 @@
               <!-- Agreement Body Text -->
               <div class="space-y-3 leading-relaxed">
                 <p>
-                  Yeh <b>Kirayanama (Rent Agreement)</b> aaj dinank <b id="prevDate">25 Nov 2026</b> ko <b>Sharma Rentals</b> ke madhyam se nishpadit kiya gaya:
+                  This <b>Rental Agreement</b> is executed on <b id="prevDate">25 Nov 2026</b> through <b>RentMitraa</b> between:
                 </p>
 
                 <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200 space-y-1">
-                  <p><b>1. First Party (Makan Malik / Owner):</b> <span id="prevOwner">Sunil Gupta</span> (Aadhaar Verified by Agent)</p>
-                  <p><b>2. Second Party (Kirayedar / Tenant):</b> <span id="prevTenant">Rahul Verma</span> (Ph: +91 98111 22334)</p>
-                  <p><b>3. Property Address:</b> <span id="prevProperty">Flat 204, Royal Palm Residency, Indirapuram</span></p>
+                  <p><b>1. First Party (Owner):</b> <span id="prevOwner">S. Gupta</span> (identity verified by agent)</p>
+                  <p><b>2. Second Party (Tenant):</b> <span id="prevTenant">R. Verma</span> (Ph: +91 98111 22334)</p>
+                  <p><b>3. Property Address:</b> <span id="prevProperty">Unit 204, Maple Heights</span></p>
                 </div>
 
-                <p class="font-bold text-charcoal-900">Mukhya Shartein (Key Terms & Conditions):</p>
+                <p class="font-bold text-charcoal-900">Key terms and conditions:</p>
                 <ol class="list-decimal pl-4 space-y-1 text-stone-700">
-                  <li>Mahina kiraya <b id="prevRent">₹14,500</b> nishchit kiya gaya hai, jo har mahine ki 5 tarikh tak bhugtan karna anivarya hai.</li>
-                  <li>Kirayedar ne <b id="prevDeposit">₹29,000</b> ki Security Deposit rashi jama ki hai, jo ghar khali karte samay wapas ki jayegi.</li>
-                  <li>Yeh anubandh <b id="prevPeriod">11 Mahine</b> ke liye manya rahega, jo dinank <b id="prevStart">01 Dec 2026</b> se lagu hoga.</li>
-                  <li>Kirayedar ghar me koi tod-fod nahi karega aur society ke shanti niyam ka palan karega.</li>
+                  <li>Monthly rent is set at <b id="prevRent">₹14,500</b>, payable by the 5th of each month.</li>
+                  <li>The tenant has paid a security deposit of <b id="prevDeposit">₹29,000</b>, returnable when the property is vacated.</li>
+                  <li>This agreement runs for <b id="prevPeriod">11 months</b>, commencing <b id="prevStart">01 Dec 2026</b>.</li>
+                  <li>The tenant will not alter the property structurally and will observe the building’s rules.</li>
                 </ol>
 
                 <!-- Signatures Row -->
                 <div class="pt-6 grid grid-cols-3 gap-4 border-t border-amber-200 text-center text-[10px]">
                   <div>
-                    <div class="h-12 border-b border-stone-400 flex items-center justify-center font-serif italic text-stone-400">Sunil Gupta</div>
+                    <div class="h-12 border-b border-stone-400 flex items-center justify-center font-serif italic text-stone-400">S. Gupta</div>
                     <p class="font-bold mt-1">First Party (Owner)</p>
                   </div>
                   <div>
                     <div id="tenantSignDisplay" class="h-12 border-b border-stone-400 flex items-center justify-center font-serif italic text-stone-700">
-                      Rahul Verma
+                      R. Verma
                     </div>
                     <p class="font-bold mt-1">Second Party (Tenant)</p>
                   </div>
                   <div>
                     <div class="h-12 border-b border-stone-400 flex items-center justify-center text-terracotta-700 font-serif font-bold">
-                      <i class="fa-solid fa-stamp mr-1"></i> Sharma Rentals
+                      <i class="fa-solid fa-stamp mr-1"></i> RentMitraa
                     </div>
-                    <p class="font-bold mt-1">Verified Agent (Sharma Ji)</p>
+                    <p class="font-bold mt-1">Verified Agent</p>
                   </div>
                 </div>
 
@@ -1835,10 +1885,10 @@
         <div class="p-4 sm:p-6 border-b border-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal-900">Maintenance & Complaint Manager</h3>
-            <p class="text-xs text-stone-500">Tenant ki complaints ("Nal kharab hai", "AC leakage") + Plumber/Electrician assignment</p>
+            <p class="text-xs text-stone-500">Tenant complaints, with the right trade assigned to each</p>
           </div>
           <button onclick="openNewComplaintModal()" class="px-3.5 py-2 rounded-full bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-700 transition-colors self-start sm:self-auto whitespace-nowrap">
-            + Nayi Complaint Add Karein
+            + Add a complaint
           </button>
         </div>
 
@@ -1870,7 +1920,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-100">
           <div>
             <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal-900">Police Verification Form (Auto-Fill)</h3>
-            <p class="text-xs text-stone-500">UP Police / Delhi Police / Haryana Police tenant verification ready-to-print form</p>
+            <p class="text-xs text-stone-500">Ready-to-print tenant verification form in the correct regional format</p>
           </div>
           <button onclick="printOfficialPoliceForm()" class="px-4 py-2 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white text-xs font-bold flex items-center gap-2 self-start sm:self-auto">
             <i class="fa-solid fa-print"></i> Print / Save PDF
@@ -1885,26 +1935,26 @@
           <div>
             <label class="block font-bold text-stone-600 mb-1">Jurisdiction / State</label>
             <select id="policeStateSelect" onchange="switchPoliceJurisdiction()" class="w-full p-2.5 rounded-xl border border-amber-300 bg-cream-50 font-semibold">
-              <option value="UP">Uttar Pradesh (Ghaziabad / Noida)</option>
-              <option value="DELHI">Delhi Police</option>
+              <option value="UP">Region A</option>
+              <option value="CITY CENTRE">Region B</option>
               <option value="HARYANA">Haryana Police (Gurugram)</option>
             </select>
           </div>
           <div>
             <label class="block font-bold text-stone-600 mb-1">Local Thana / Station</label>
-            <input id="policeStationInput" type="text" value="Indirapuram Thana, Ghaziabad" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white font-semibold" />
+            <input id="policeStationInput" type="text" value="Local police station" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white font-semibold" />
           </div>
         </div>
 
         <div class="police-stamp-paper rounded-2xl p-4 sm:p-6 space-y-4 text-xs">
           <div class="text-center border-b border-amber-300 pb-3">
             <p id="policeHeaderBadge" class="font-serif font-extrabold text-sm sm:text-base text-amber-900 tracking-wider">UTTAR PRADESH POLICE DEPARTMENT</p>
-            <p id="policeThanaName" class="text-xs font-bold text-stone-600 mt-0.5">Indirapuram Thana, Ghaziabad</p>
+            <p id="policeThanaName" class="text-xs font-bold text-stone-600 mt-0.5">Local police station</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="p-3 bg-white rounded-xl border border-amber-200">
               <span class="text-[10px] uppercase font-bold text-stone-500 block">Tenant Name</span>
-              <span id="policeTenantName" class="font-bold text-charcoal-900">Rahul Verma</span>
+              <span id="policeTenantName" class="font-bold text-charcoal-900">R. Verma</span>
             </div>
             <div class="p-3 bg-white rounded-xl border border-amber-200">
               <span class="text-[10px] uppercase font-bold text-stone-500 block">Contact & Aadhaar</span>
@@ -1916,7 +1966,7 @@
             </div>
             <div class="p-3 bg-white rounded-xl border border-amber-200">
               <span class="text-[10px] uppercase font-bold text-stone-500 block">Rented Property</span>
-              <span id="policeRentedAddress" class="font-bold text-charcoal-900">Flat 204, Royal Palm</span>
+              <span id="policeRentedAddress" class="font-bold text-charcoal-900">Flat 204, Maple Heights</span>
             </div>
           </div>
         </div>
@@ -1928,7 +1978,7 @@
       <div class="bg-white rounded-3xl border border-amber-200/80 shadow-warm-card overflow-hidden">
         <div class="p-4 sm:p-6 border-b border-amber-100">
           <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal-900">Owner Payout & Rent Split Ledger</h3>
-          <p class="text-xs text-stone-500">Gross Rent, Society Maintenance, Agent Fee aur Net Owner UPI Payout ka hisaab</p>
+          <p class="text-xs text-stone-500">Gross rent, building maintenance, agent fee and the net amount due to the owner</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -1967,7 +2017,7 @@
           <span id="drawerStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-olive-100 text-olive-800 border border-olive-300">
             Available
           </span>
-          <span class="text-xs text-stone-500 font-medium">Verified by Sharma Rentals</span>
+          <span class="text-xs text-stone-500 font-medium">Verified by RentMitraa</span>
         </div>
         <button onclick="closePropertyDrawer()" class="w-9 h-9 rounded-full bg-white border border-stone-200 text-stone-600 hover:bg-terracotta-700 hover:text-white flex items-center justify-center transition-all">
           <i class="fa-solid fa-xmark text-sm"></i>
@@ -2039,15 +2089,15 @@
             </div>
             <div class="flex justify-between text-stone-600 pt-1.5 border-t border-amber-200">
               <span>Brokerage:</span>
-              <span class="font-bold text-olive-700">Zero Hidden Charges • Flat Sharma Fee</span>
+              <span class="font-bold text-olive-700">Zero hidden charges • Flat fee</span>
             </div>
           </div>
         </div>
 
-        <!-- Delhi-NCR Locality Scorecard -->
+        <!-- Neighbourhood Scorecard -->
         <div class="bg-cream-50 rounded-2xl p-4 border border-amber-200 space-y-2.5">
           <h4 class="font-serif text-sm font-bold text-charcoal-900 flex items-center gap-1.5">
-            <i class="fa-solid fa-shield-halved text-olive-700"></i> Delhi-NCR Locality Scorecard
+            <i class="fa-solid fa-shield-halved text-olive-700"></i> Neighbourhood Scorecard
           </h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div class="p-2.5 rounded-xl bg-white border border-amber-100 flex justify-between gap-2">
@@ -2083,7 +2133,7 @@
           </div>
           <div>
             <div class="flex justify-between text-xs mb-1">
-              <span class="text-stone-600 font-medium">Aapki Monthly Salary:</span>
+              <span class="text-stone-600 font-medium">Your monthly income:</span>
               <span id="salaryDisplay" class="font-bold text-charcoal-900">Rs. 55,000 / mahina</span>
             </div>
             <input id="salarySlider" type="range" min="15000" max="250000" step="5000" value="55000" oninput="updateAffordabilityCalculator()" class="w-full accent-terracotta-700 cursor-pointer" />
@@ -2092,7 +2142,7 @@
             <div id="affordabilityBar" class="h-full bg-olive-600 transition-all duration-300" style="width: 26%"></div>
           </div>
           <div class="flex flex-wrap justify-between gap-1 text-[11px]">
-            <span id="rentVsSalaryText" class="text-stone-600">Rent aapki salary ka <b>26%</b> hai.</span>
+            <span id="rentVsSalaryText" class="text-stone-600">Rent is <b>26%</b> of income.</span>
             <span id="savingsAdvice" class="text-olive-700 font-bold">Perfect Budget Match</span>
           </div>
           <p id="depositEmiText" class="text-[11px] text-stone-500 bg-cream-50 p-2 rounded-xl border border-amber-100"></p>
@@ -2160,7 +2210,7 @@
             </div>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="text-xs font-bold text-charcoal-900">Ramesh Sharma</span>
+                <span class="text-xs font-bold text-charcoal-900">A. Kapoor</span>
                 <span class="text-[10px] bg-olive-100 text-olive-800 px-1.5 py-0.2 rounded font-semibold">Official Agent</span>
               </div>
               <p class="text-[11px] text-stone-500">Verified Owner Property • Privacy Protected</p>
@@ -2194,7 +2244,7 @@
 
           <!-- Button 2: Pay Token ₹2000 -->
           <button onclick="openTokenPaymentModalFromDrawer()" class="flex-1 sm:flex-none px-6 py-3 rounded-full bg-gradient-to-r from-terracotta-700 to-terracotta-600 hover:from-terracotta-800 hover:to-terracotta-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-pill transition-all">
-            <i class="fa-solid fa-bolt text-amber-300"></i> ₹2,000 Token De Kar Lock Karein
+            <i class="fa-solid fa-bolt text-amber-300"></i> Lock it with a holding payment
           </button>
         </div>
       </div>
@@ -2210,8 +2260,8 @@
       
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="font-serif text-xl font-bold text-charcoal-900">Site Visit Book Karein</h3>
-          <p id="visitModalSubtitle" class="text-xs text-stone-500">Flat 204 • Sharma Rentals Verified</p>
+          <h3 class="font-serif text-xl font-bold text-charcoal-900">Book a viewing</h3>
+          <p id="visitModalSubtitle" class="text-xs text-stone-500">Unit 204 • Verified</p>
         </div>
         <button onclick="closeBookVisitModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
           <i class="fa-solid fa-xmark text-xs"></i>
@@ -2220,8 +2270,8 @@
 
       <form id="bookVisitForm" onsubmit="handleBookVisitSubmit(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Aapka Poora Naam *</label>
-          <input id="visitNameInput" type="text" required placeholder="Jaise: Amit Sharma" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
+          <label class="block text-xs font-bold text-stone-700 mb-1">Your full name *</label>
+          <input id="visitNameInput" type="text" required placeholder="e.g. A. Kapoor" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-terracotta-600">
         </div>
 
         <div>
@@ -2271,7 +2321,7 @@
         <div class="bg-cream-100 p-3 rounded-2xl text-xs text-stone-700 text-left space-y-1 border border-amber-200">
           <p><b>Property:</b> <span id="successPropName">Flat 204</span></p>
           <p><b>Slot:</b> <span id="successSlot">Tomorrow at 11:00 AM</span></p>
-          <p><b>Agent:</b> Ramesh Sharma (+91 98765 43210)</p>
+          <p><b>Agent:</b> A. Kapoor (+91 98765 43210)</p>
         </div>
 
         <div class="flex flex-col gap-2 pt-2">
@@ -2279,7 +2329,7 @@
             <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Par Confirmation Paayein
           </a>
           <button onclick="closeBookVisitModal()" class="py-2 px-4 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
-            Theek Hai, Band Karein
+            Done
           </button>
         </div>
       </div>
@@ -2295,7 +2345,7 @@
       
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="font-serif text-xl font-bold text-charcoal-900">₹2,000 Token Se Lock Karein</h3>
+          <h3 class="font-serif text-xl font-bold text-charcoal-900">Lock with a holding payment</h3>
           <p id="tokenModalSubtitle" class="text-xs text-stone-500">Property dusre tenants ke liye band ho jayegi</p>
         </div>
         <button onclick="closeTokenModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
@@ -2307,18 +2357,18 @@
         <!-- Guarantee Banner -->
         <div class="bg-olive-50 p-3 rounded-2xl border border-olive-200 flex items-center gap-2.5 text-xs text-olive-800">
           <i class="fa-solid fa-lock text-base text-olive-700"></i>
-          <span><b>100% Lock Guarantee:</b> Token pay karte hi yeh flat 'BOOKED' ho jayega aur dusre tenant ko nahi dikhega.</span>
+          <span><b>100% Lock Guarantee:</b> As soon as the holding payment is made the property is marked BOOKED and nobody else can reserve it.</span>
         </div>
 
         <!-- Property Summary -->
         <div class="bg-cream-100 p-3.5 rounded-2xl border border-amber-200 text-xs space-y-1">
-          <p class="font-bold text-charcoal-900" id="tokenPropTitle">Royal Palm Residency 2BHK</p>
+          <p class="font-bold text-charcoal-900" id="tokenPropTitle">Maple Heights 2BHK</p>
           <div class="flex justify-between text-stone-600">
             <span>Token Rashi:</span>
             <span class="font-extrabold text-terracotta-700 font-serif text-sm">₹2,000</span>
           </div>
           <div class="flex justify-between text-stone-500 text-[11px]">
-            <span>(Baad me rent se adjust ho jayegi)</span>
+            <span>(set against your first month’s rent)</span>
             <span class="text-olive-700 font-bold">100% Refundable agar doc fail ho</span>
           </div>
         </div>
@@ -2340,7 +2390,7 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-stone-700 mb-1">Aapka UPI ID ya Mobile Number</label>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Your payment ID or mobile number</label>
           <input id="tokenUpiInput" type="text" placeholder="9876543210@upi" value="9876543210@okhdfcbank" class="w-full text-xs p-3 rounded-2xl border border-amber-200 bg-cream-50 focus:outline-none">
         </div>
 
@@ -2363,22 +2413,22 @@
         <!-- Receipt Card Preview -->
         <div id="tokenReceiptContent" class="bg-cream-100 p-4 rounded-2xl border border-amber-200 text-left text-xs space-y-1.5 font-mono">
           <div class="flex justify-between border-b border-amber-200 pb-1 text-[11px]">
-            <span class="font-bold font-serif text-charcoal-900">SHARMA RENTALS</span>
+            <span class="font-bold font-serif text-charcoal-900">RENTMITRAA</span>
             <span id="receiptTokenId" class="text-terracotta-700 font-bold">TOK-8942</span>
           </div>
           <p><b>Property:</b> <span id="receiptPropName">Flat 204</span></p>
           <p><b>Amount Paid:</b> ₹2,000 (INR)</p>
           <p><b>Mode:</b> UPI Instant Transfer</p>
           <p><b>Status:</b> Confirmed & Locked</p>
-          <p class="text-[10px] text-stone-500 pt-1">Ab yeh flat kisi dusre tenant ko allot nahi hoga.</p>
+          <p class="text-[10px] text-stone-500 pt-1">This property can no longer be allotted to anyone else.</p>
         </div>
 
         <div class="flex flex-col gap-2 pt-2">
           <button onclick="downloadTokenReceipt()" class="py-2.5 px-4 rounded-full bg-charcoal-900 text-white text-xs font-bold hover:bg-terracotta-700 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-download"></i> Receipt Download / Print Karein
+            <i class="fa-solid fa-download"></i> Download or print the receipt
           </button>
           <button onclick="closeTokenModal()" class="py-2 px-4 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
-            Done (Band Karein)
+            Done
           </button>
         </div>
       </div>
@@ -2411,7 +2461,7 @@
       <div id="tenantLoginSection" class="space-y-4">
         <div class="text-center py-4">
           <p class="text-xs text-stone-600 max-w-xs mx-auto">
-            Apna 10-digit registered mobile number dalein. OTP aayega.
+            Enter your registered mobile number. A one-time code will be sent.
           </p>
         </div>
 
@@ -2435,8 +2485,8 @@
         
         <div class="flex items-center justify-between bg-cream-100 p-3 rounded-2xl border border-amber-200">
           <div>
-            <p class="text-xs font-bold text-charcoal-900"><i class="fa-solid fa-user-check text-olive-700 mr-1"></i> Namaste, Rahul Verma Ji</p>
-            <p class="text-[11px] text-stone-500">Flat 204, Royal Palm Residency • Allotted</p>
+            <p class="text-xs font-bold text-charcoal-900"><i class="fa-solid fa-user-check text-olive-700 mr-1"></i> Namaste, R. Verma Ji</p>
+            <p class="text-[11px] text-stone-500">Flat 204, Maple Heights • Allotted</p>
           </div>
           <button onclick="logoutTenant()" class="text-[11px] font-bold text-maroon-700 hover:underline">
             Logout
@@ -2459,7 +2509,7 @@
             <p class="font-bold text-stone-600 uppercase text-[10px]">Upcoming Visits</p>
             <div id="tenantUpcomingVisitsList" class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
               <div>
-                <p class="font-bold text-charcoal-900" id="tenantVisitProp">Flat 204 - Royal Palm</p>
+                <p class="font-bold text-charcoal-900" id="tenantVisitProp">Flat 204 - Maple Heights</p>
                 <p class="text-stone-500 text-[11px]" id="tenantVisitSlot">Date: 26 Nov 2026 at 11:00 AM • VISIT-1024</p>
                 <span class="inline-block px-2 py-0.5 mt-1 rounded-full text-[10px] font-bold bg-olive-100 text-olive-800" id="tenantVisitStatus">Confirmed</span>
               </div>
@@ -2474,7 +2524,7 @@
             <p class="font-bold text-stone-600 uppercase text-[10px]">Completed Visits (Done)</p>
             <div class="p-3 bg-stone-50 border border-stone-200 rounded-2xl flex items-center justify-between text-stone-600">
               <div>
-                <p class="font-bold text-stone-800">Flat 302 - Gaur City</p>
+                <p class="font-bold text-stone-800">Unit 302 — Riverside Court</p>
                 <p class="text-[11px] text-stone-500">Visited on 18 Nov at 02:00 PM • VISIT-9901</p>
               </div>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-200 text-stone-700">Visit Done</span>
@@ -2486,7 +2536,7 @@
         <div id="tenantTabMyAgreement" class="tenant-tab-pane hidden space-y-3 text-xs">
           <div class="p-4 bg-cream-50 border border-amber-200 rounded-2xl">
             <h4 class="font-serif font-bold text-sm text-charcoal-900 mb-1">11-Month Registered Lease Agreement</h4>
-            <p class="text-stone-600 text-[11px]">Valid from 01 Dec 2026 to 30 Oct 2027 • Verified by Sharma Ji</p>
+            <p class="text-stone-600 text-[11px]">Valid from 01 Dec 2026 to 30 Oct 2027 • Verified by our agent</p>
             <div class="mt-3 flex gap-2">
               <button onclick="printOrSaveAgreement()" class="px-4 py-2 rounded-full bg-charcoal-900 text-white font-bold text-xs flex items-center gap-1.5">
                 <i class="fa-solid fa-download"></i> Download Agreement PDF
@@ -2530,9 +2580,9 @@
             <div class="p-3 bg-white border border-amber-200 rounded-2xl flex items-center justify-between">
               <div>
                 <span class="font-bold font-serif text-charcoal-900 block">Token Payment Receipt (₹2,000)</span>
-                <p class="text-[10px] text-stone-500 font-mono">ID: TOK-8942 • Royal Palm 204 • UPI Verified</p>
+                <p class="text-[10px] text-stone-500 font-mono">ID: TOK-8942 • Maple Heights 204 • UPI Verified</p>
               </div>
-              <button onclick="viewOfficialReceipt('TOK-8942', 'Token Advance Payment', 2000, 'Flat 204, Royal Palm')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
+              <button onclick="viewOfficialReceipt('TOK-8942', 'Token Advance Payment', 2000, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
                 <i class="fa-solid fa-download mr-1"></i> Receipt
               </button>
             </div>
@@ -2541,7 +2591,7 @@
                 <span class="font-bold font-serif text-charcoal-900 block">Security Deposit Receipt (₹29,000)</span>
                 <p class="text-[10px] text-stone-500 font-mono">ID: DEP-204 • 100% Refundable Guarantee</p>
               </div>
-              <button onclick="viewOfficialReceipt('DEP-204', 'Refundable Security Deposit', 29000, 'Flat 204, Royal Palm')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
+              <button onclick="viewOfficialReceipt('DEP-204', 'Refundable Security Deposit', 29000, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
                 <i class="fa-solid fa-download mr-1"></i> Receipt
               </button>
             </div>
@@ -2550,7 +2600,7 @@
                 <span class="font-bold font-serif text-charcoal-900 block">February 2026 Monthly Rent Receipt</span>
                 <p class="text-[10px] text-stone-500 font-mono">ID: RCP-FEB26 • ₹14,500 Paid via UPI</p>
               </div>
-              <button onclick="viewOfficialReceipt('RCP-FEB26', 'February 2026 Rent', 14500, 'Flat 204, Royal Palm')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
+              <button onclick="viewOfficialReceipt('RCP-FEB26', 'February 2026 Rent', 14500, 'Flat 204, Maple Heights')" class="px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-terracotta-700 text-white text-[11px] font-bold">
                 <i class="fa-solid fa-download mr-1"></i> Receipt
               </button>
             </div>
@@ -2570,15 +2620,15 @@
               </select>
             </div>
             <div>
-              <label class="block text-stone-700 font-bold mb-1">Details Likhein ("Bathroom ka nal leak kar raha hai")</label>
-              <textarea id="complaintDetails" rows="2" required placeholder="Kya kharab hai aur kab se dikkat hai..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white focus:outline-none"></textarea>
+              <label class="block text-stone-700 font-bold mb-1">Describe the problem ("the bathroom tap is leaking")</label>
+              <textarea id="complaintDetails" rows="2" required placeholder="What is wrong, and since when..." class="w-full p-2.5 rounded-xl border border-amber-300 bg-white focus:outline-none"></textarea>
             </div>
             <div>
               <label class="block text-stone-700 font-bold mb-1">Photo Upload (Kharab chiz ki photo)</label>
               <input type="file" accept="image/*" class="w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:bg-terracotta-100 file:text-terracotta-700">
             </div>
             <button type="submit" class="w-full py-2.5 rounded-full bg-terracotta-700 text-white font-bold text-xs hover:bg-terracotta-800 transition-colors">
-              Complaint Bhejo Sharma Ji Ko
+              Submit Complaint
             </button>
           </form>
         </div>
@@ -2586,8 +2636,8 @@
         <!-- Tab 5: Move-Out Request -->
         <div id="tenantTabMoveOut" class="tenant-tab-pane hidden space-y-3 text-xs">
           <div class="p-4 bg-cream-50 border border-amber-200 rounded-2xl space-y-2">
-            <h4 class="font-serif font-bold text-sm text-charcoal-900">Ghar Khali Karne Ka Notice (1 Month Notice)</h4>
-            <p class="text-stone-600 text-[11px]">Agreement sharton ke anusar 30 din pehle notice dena zaroori hai taki security deposit ka settlement smooth ho sake.</p>
+            <h4 class="font-serif font-bold text-sm text-charcoal-900">Notice to vacate (one month)</h4>
+            <p class="text-stone-600 text-[11px]">The agreement requires 30 days’ notice so the deposit can be settled cleanly.</p>
             <div>
               <label class="block font-bold text-stone-700 mb-1">Expected Move-out Date</label>
               <input type="date" class="w-full p-2.5 rounded-xl border border-amber-300 bg-white">
@@ -2616,7 +2666,7 @@
       <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-100">
         <div>
           <h3 class="font-serif text-lg font-bold text-charcoal-900">Nayi Property Jodein</h3>
-          <p class="text-xs text-stone-500">Sharma Rentals network me nayi listing add karein</p>
+          <p class="text-xs text-stone-500">Add a new listing to the network</p>
         </div>
         <button onclick="closeAddPropertyModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
           <i class="fa-solid fa-xmark text-xs"></i>
@@ -2632,7 +2682,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-stone-700 mb-1">Locality / Area *</label>
-            <input id="newPropLocation" required placeholder="Indirapuram / Noida Sec 62" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
+            <input id="newPropLocation" required placeholder="Riverside / Tech Park" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
           </div>
           <div>
             <label class="block font-bold text-stone-700 mb-1">BHK Configuration *</label>
@@ -2698,7 +2748,7 @@
         </div>
 
         <button type="submit" class="w-full mt-3 py-3 rounded-full bg-terracotta-700 hover:bg-terracotta-800 text-white font-bold text-xs uppercase tracking-wider shadow-pill transition-all">
-          Property Add Karein
+          Add property
         </button>
       </form>
 
@@ -2711,7 +2761,7 @@
     <!-- Hovering Tooltip -->
     <div class="hidden md:flex items-center gap-2 bg-charcoal-900/90 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg border border-white/10 pointer-events-none">
       <span class="w-2 h-2 rounded-full bg-olive-500 animate-ping"></span>
-      <span>Sharma Ji Online Hain! Chat Karein</span>
+      <span>We are online — start a chat</span>
     </div>
 
     <!-- Pulsing WhatsApp Button -->
@@ -2758,7 +2808,7 @@
       <form onsubmit="handleAddTenantSubmit(event)" class="space-y-3 text-xs">
         <div>
           <label class="block font-bold text-stone-700 mb-1">Tenant Ka Naam *</label>
-          <input id="modalTenantName" required placeholder="Jaise: Alok Sharma" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
+          <input id="modalTenantName" required placeholder="e.g. A. Kapoor" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -2983,14 +3033,14 @@
         </button>
       </div>
       <div class="space-y-3">
-        <p class="text-stone-600">Kya aap sach me yeh visit cancel karna chahte hain?</p>
+        <p class="text-stone-600">Are you sure you want to cancel this viewing?</p>
         <div>
           <label class="block font-bold text-stone-700 mb-1">Karan (Reason):</label>
           <select id="cancelReasonSelect" class="w-full p-2.5 rounded-xl border border-amber-300 bg-cream-50 font-semibold">
             <option value="Busy">Us samay busy hoon</option>
             <option value="Found Other">Dusra flat pasand aa gaya</option>
             <option value="Budget">Budget issue</option>
-            <option value="Other">Koi aur karan</option>
+            <option value="Other">Another reason</option>
           </select>
         </div>
         <button onclick="confirmCancelVisit()" class="w-full py-2.5 rounded-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold shadow-sm transition-all mt-2">
@@ -3030,7 +3080,7 @@
     <div class="relative bg-white rounded-3xl max-w-xl w-full p-6 border border-amber-200 shadow-2xl z-10 animate-fade-in text-xs max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-100">
         <div>
-          <h3 class="font-serif text-lg font-bold text-charcoal-900">Sharma Ji Monthly Commission Report</h3>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Monthly Commission Report</h3>
           <p class="text-[11px] text-stone-500">November 2026 Deal Settlements & Revenue Ledger</p>
         </div>
         <button onclick="closeMonthlyReportModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
@@ -3054,10 +3104,10 @@
       <div class="space-y-2 border border-amber-200 rounded-2xl overflow-hidden bg-white p-3">
         <p class="font-bold text-stone-700">Recent Settled Deals (Brokerage 1 Month Rent):</p>
         <div class="divide-y divide-amber-100 text-[11px]">
-          <div class="py-2 flex justify-between"><span>Royal Palm Flat 204 (Rahul Verma)</span><b class="text-olive-700">₹14,500 [Received]</b></div>
+          <div class="py-2 flex justify-between"><span>Maple Heights Flat 204 (R. Verma)</span><b class="text-olive-700">₹14,500 [Received]</b></div>
           <div class="py-2 flex justify-between"><span>ATS Pristine 3BHK (Col. Tyagi)</span><b class="text-olive-700">₹28,000 [Received]</b></div>
-          <div class="py-2 flex justify-between"><span>Studio 12 DLF Gurgaon (Deepak)</span><b class="text-olive-700">₹9,500 [Received]</b></div>
-          <div class="py-2 flex justify-between"><span>Lajpat Nagar 2BHK (Kamla Devi)</span><b class="text-maroon-700">₹8,000 [Pending]</b></div>
+          <div class="py-2 flex justify-between"><span>Studio 12, Business Bay (D. Rao)</span><b class="text-olive-700">₹9,500 [Received]</b></div>
+          <div class="py-2 flex justify-between"><span>City Centre 2 bed (K. Devi)</span><b class="text-maroon-700">₹8,000 [Pending]</b></div>
         </div>
       </div>
       <div class="mt-4 flex justify-end gap-2">
@@ -3104,9 +3154,9 @@
     const DEFAULT_PROPERTIES = [
       {
         id: "FLAT-101",
-        title: "Royal Palm Residency, Garden Facing",
-        locality: "Indirapuram",
-        fullAddress: "Flat 204, Tower B, Royal Palm, Vaibhav Khand, Indirapuram, Ghaziabad",
+        title: "Maple Heights, Garden Facing",
+        locality: "Riverside",
+        fullAddress: "Flat 204, Tower B, Maple Heights, Vaibhav Khand, Riverside District",
         rent: 14500,
         deposit: 29000,
         bhk: "2BHK",
@@ -3115,7 +3165,7 @@
         allowed: "Family / Bachelor Both",
         status: "Available",
         vacantDays: 4,
-        owner: "Sunil Gupta",
+        owner: "S. Gupta",
         availableFrom: "Ready to Move",
         badge: "Verified Owner",
         coords: [28.6415, 77.3714],
@@ -3135,9 +3185,9 @@
       },
       {
         id: "FLAT-102",
-        title: "Gaur City Luxury Flat, Near Metro",
-        locality: "Noida Sector 62",
-        fullAddress: "Flat 302, Gaur City Center, Sector 62, Noida (Near Metro)",
+        title: "Riverside Court Luxury Flat, Near Metro",
+        locality: "Tech Park District",
+        fullAddress: "Unit 302, Riverside Court, Tech Park District (near transit)",
         rent: 12000,
         deposit: 24000,
         bhk: "1BHK",
@@ -3166,8 +3216,8 @@
       {
         id: "FLAT-103",
         title: "ATS Pristine 3BHK Penthouse with Balcony",
-        locality: "Noida Sector 76",
-        fullAddress: "Tower 4, ATS Pristine, Sector 76, Central Noida",
+        locality: "North Quarter",
+        fullAddress: "Tower 4, Pristine Residences, North Quarter",
         rent: 28000,
         deposit: 56000,
         bhk: "3BHK",
@@ -3196,8 +3246,8 @@
       {
         id: "FLAT-104",
         title: "DLF Phase 5 Corporate Studio / PG",
-        locality: "Gurgaon DLF Phase 5",
-        fullAddress: "Studio Suite 12, Golf Course Road, DLF Phase 5, Gurgaon",
+        locality: "Business Bay",
+        fullAddress: "Studio Suite 12, Golf Course Road, Business Bay",
         rent: 9500,
         deposit: 19000,
         bhk: "PG",
@@ -3226,8 +3276,8 @@
       {
         id: "FLAT-105",
         title: "Central Market 1st Floor Shop / Office",
-        locality: "Indirapuram",
-        fullAddress: "Shop No 14, Aditya Mega Mall Road, Indirapuram, Ghaziabad",
+        locality: "Riverside",
+        fullAddress: "Shop No 14, Aditya Mega Mall Road, Riverside District",
         rent: 18000,
         deposit: 36000,
         bhk: "Shop",
@@ -3236,7 +3286,7 @@
         allowed: "Commercial Use",
         status: "Available",
         vacantDays: 8,
-        owner: "Ramesh Sharma Self",
+        owner: "A. Kapoor Self",
         availableFrom: "Immediate",
         badge: "Commercial Prime",
         coords: [28.6380, 77.3680],
@@ -3244,7 +3294,7 @@
           water: "Commercial 24h Connection",
           power: "High-Load 3 Phase",
           nightSafety: "9.0 / 10 Market Patrol",
-          metroWalk: "8 min Vaishali Metro",
+          metroWalk: "8 min Parkview Metro",
           deliverySpeed: "Direct Mall Access"
         },
         images: [
@@ -3254,9 +3304,9 @@
       },
       {
         id: "FLAT-106",
-        title: "South Delhi Lajpat Nagar 2BHK Floor",
-        locality: "Lajpat Nagar",
-        fullAddress: "C-Block, Lajpat Nagar 2, Near Central Market Metro, New Delhi",
+        title: "City Centre 2BHK Floor",
+        locality: "City Centre",
+        fullAddress: "C-Block, City Centre 2, Near Central Market Metro, New Delhi",
         rent: 22000,
         deposit: 44000,
         bhk: "2BHK",
@@ -3279,8 +3329,8 @@
     const DEFAULT_TENANTS = [
       {
         id: "TEN-01",
-        name: "Rahul Verma",
-        property: "Flat 204, Royal Palm",
+        name: "R. Verma",
+        property: "Flat 204, Maple Heights",
         phone: "+91 98111 22334",
         rent: 14500,
         agreementEnd: "30 Dec 2026",
@@ -3293,7 +3343,7 @@
       {
         id: "TEN-02",
         name: "Amit Singhal",
-        property: "Flat 302, Gaur City",
+        property: "Flat 302, Riverside Court",
         phone: "+91 98712 34567",
         rent: 12000,
         agreementEnd: "15 Apr 2027",
@@ -3320,30 +3370,30 @@
 
     // Seed Rent Collections
     const DEFAULT_RENT_COLLECTIONS = [
-      { id: "RC-01", property: "Flat 204, Royal Palm", tenant: "Rahul Verma", dueDate: "05 Dec 2026", amount: 14500, status: "Paid" },
-      { id: "RC-02", property: "Flat 302, Gaur City", tenant: "Amit Singhal", dueDate: "05 Nov 2026", amount: 12200, status: "Late" }, // +₹200 Late Fee
+      { id: "RC-01", property: "Flat 204, Maple Heights", tenant: "R. Verma", dueDate: "05 Dec 2026", amount: 14500, status: "Paid" },
+      { id: "RC-02", property: "Flat 302, Riverside Court", tenant: "Amit Singhal", dueDate: "05 Nov 2026", amount: 12200, status: "Late" }, // +₹200 Late Fee
       { id: "RC-03", property: "Tower 4, ATS Pristine", tenant: "Col. Rajesh Tyagi", dueDate: "05 Dec 2026", amount: 28000, status: "Paid" },
-      { id: "RC-04", property: "Studio 12, DLF Phase 5", tenant: "Deepak Rawat", dueDate: "01 Dec 2026", amount: 9500, status: "Pending" }
+      { id: "RC-04", property: "Studio 12, DLF Phase 5", tenant: "D. Rawat", dueDate: "01 Dec 2026", amount: 9500, status: "Pending" }
     ];
 
     // Seed Commissions
     const DEFAULT_COMMISSIONS = [
-      { id: "COM-01", date: "15 Nov 2026", property: "Flat 204, Royal Palm", tenant: "Rahul Verma", rent: 14500, commission: 14500, status: "Received" },
+      { id: "COM-01", date: "15 Nov 2026", property: "Flat 204, Maple Heights", tenant: "R. Verma", rent: 14500, commission: 14500, status: "Received" },
       { id: "COM-02", date: "20 Nov 2026", property: "ATS Pristine 3BHK", tenant: "Col. Rajesh Tyagi", rent: 28000, commission: 28000, status: "Received" },
-      { id: "COM-03", date: "24 Nov 2026", property: "Studio 12, Gurgaon", tenant: "Deepak Rawat", rent: 9500, commission: 9500, status: "Received" },
-      { id: "COM-04", date: "25 Nov 2026", property: "Lajpat Nagar 2BHK", tenant: "Mrs. Kamla Devi Deal", rent: 22000, commission: 8000, status: "Pending" }
+      { id: "COM-03", date: "24 Nov 2026", property: "Studio 12, Business Bay", tenant: "D. Rawat", rent: 9500, commission: 9500, status: "Received" },
+      { id: "COM-04", date: "25 Nov 2026", property: "City Centre 2BHK", tenant: "Mrs. Kamla Devi Deal", rent: 22000, commission: 8000, status: "Pending" }
     ];
 
     // Seed Leads
     const DEFAULT_LEADS = [
-      { id: "VISIT-1024", tenant: "Amit Kumar", phone: "9876501234", property: "Flat 204, Royal Palm", date: "26 Nov 2026", time: "11:00 AM", status: "Visit Done" },
-      { id: "VISIT-1025", tenant: "Pooja Hegde", phone: "9811199887", property: "Flat 302, Gaur City", date: "26 Nov 2026", time: "02:00 PM", status: "Token Done" },
+      { id: "VISIT-1024", tenant: "Amit Kumar", phone: "9876501234", property: "Flat 204, Maple Heights", date: "26 Nov 2026", time: "11:00 AM", status: "Visit Done" },
+      { id: "VISIT-1025", tenant: "Pooja Hegde", phone: "9811199887", property: "Flat 302, Riverside Court", date: "26 Nov 2026", time: "02:00 PM", status: "Token Done" },
       { id: "VISIT-1026", tenant: "Saurabh Mishra", phone: "9988776655", property: "ATS Pristine 3BHK", date: "27 Nov 2026", time: "05:00 PM", status: "New" }
     ];
 
     // Seed Complaints / Maintenance
     const DEFAULT_COMPLAINTS = [
-      { id: "TKT-401", date: "24 Nov", tenant: "Rahul Verma", property: "Flat 204", issue: "Master bathroom ka nal tapak raha hai", category: "Plumbing", photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80", mistri: "Raju Mistri (Plumber - 9811199000)", status: "In Progress" },
+      { id: "TKT-401", date: "24 Nov", tenant: "R. Verma", property: "Flat 204", issue: "Master bathroom ka nal tapak raha hai", category: "Plumbing", photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80", mistri: "Raju Mistri (Plumber - 9811199000)", status: "In Progress" },
       { id: "TKT-402", date: "22 Nov", tenant: "Amit Singhal", property: "Flat 302", issue: "Balcony light socket spark kar raha hai", category: "Electricity", photo: "https://images.unsplash.com/photo-1558227691-41ea78d1f631?auto=format&fit=crop&w=200&q=80", mistri: "Sonu Wireman (Electrician)", status: "Done" }
     ];
 
@@ -3463,7 +3513,7 @@
     }
 
     function resetDemoData() {
-      if (confirm("Kya aap sach me demo data reset karna chahte hain?")) {
+      if (confirm("Reset all demo data? This cannot be undone.")) {
         localStorage.removeItem('rentwala_properties');
         localStorage.removeItem('rentwala_tenants');
         localStorage.removeItem('rentwala_rentCollections');
@@ -3485,9 +3535,9 @@
         publicView.classList.add('hidden');
         agentBtnText.innerHTML = '<span class="hidden sm:inline">Tenant Website</span><span class="sm:hidden">Website</span>';
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast("Sharma Ji Admin Portal khul gaya hai!", "info");
+        showToast("Agent Portal opened.", "info");
       } else {
-        agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal (Sharma Ji)</span><span class="sm:hidden">Agent</span>';
+        agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal</span><span class="sm:hidden">Agent</span>';
         showPublicSite();
       }
     }
@@ -3508,7 +3558,7 @@
       if (publicView) publicView.classList.remove('hidden');
 
       const agentBtnText = document.getElementById('agentBtnText');
-      if (agentBtnText) agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal (Sharma Ji)</span><span class="sm:hidden">Agent</span>';
+      if (agentBtnText) agentBtnText.innerHTML = '<span class="hidden sm:inline">Agent Portal</span><span class="sm:hidden">Agent</span>';
 
       // Reset desktop active nav indicators
       document.querySelectorAll('.nav-link').forEach(btn => {
@@ -3527,7 +3577,7 @@
         const activeBtn = document.getElementById('navBtn-tenantPortal');
         if (activeBtn) activeBtn.classList.add('bg-white', 'text-terracotta-700', 'shadow-sm', 'font-bold');
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast("Tenant Portal khul gaya hai!", "info");
+        showToast("Tenant Portal opened.", "info");
       } else {
         // Show regular public site sections
         if (tenantPortalPage) tenantPortalPage.classList.add('hidden');
@@ -3570,7 +3620,7 @@
       if (otpContainer.classList.contains('hidden')) {
         otpContainer.classList.remove('hidden');
         btn.innerText = "Verify OTP & Open Portal";
-        showToast("Demo OTP bhej diya: 1234", "info");
+        showToast("Demo code sent: 1234", "info");
       } else {
         const otpVal = document.getElementById('tenantPageLoginOtp').value;
         if (otpVal === "1234") {
@@ -3578,7 +3628,7 @@
           document.getElementById('tenantPageDashboardSection').classList.remove('hidden');
           showToast("Tenant Portal me Login Ho Gaye!", "success");
         } else {
-          showToast("Galat OTP! Demo OTP hai: 1234", "error");
+          showToast("Incorrect code. The demo code is 1234.", "error");
         }
       }
     }
@@ -3610,7 +3660,7 @@
     function submitTenantPageComplaint() {
       const cat = document.getElementById('tenantPageIssueCat').value;
       const desc = document.getElementById('tenantPageIssueDesc').value || "No details provided";
-      showToast("Aapki complaint (#CMP-" + Math.floor(1000 + Math.random()*9000) + ") darj ho gayi!", "success");
+      showToast("Your complaint (#CMP-" + Math.floor(1000 + Math.random()*9000) + ") darj ho gayi!", "success");
       document.getElementById('tenantPageIssueDesc').value = "";
     }
 
@@ -3621,7 +3671,7 @@
 
       agentDashboardView.classList.add('hidden');
       publicView.classList.remove('hidden');
-      agentBtnText.innerText = "Agent Portal (Sharma Ji)";
+      agentBtnText.innerText = "Agent Portal";
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3673,7 +3723,7 @@
           statusBadge = '<span class="px-3 py-1 rounded-full text-xs font-bold bg-olive-100 text-olive-800 border border-olive-300"><i class="fa-solid fa-circle text-[8px] mr-1 text-olive-700"></i> Available</span>';
         }
 
-        const waText = encodeURIComponent(`Namaste Sharma Ji, mujhe "${prop.title}" (Rent: ₹${prop.rent}) ke bare me detail chahiye.`);
+        const waText = encodeURIComponent(`Hello, I would like more details about "${prop.title}" (rent ₹${prop.rent}).`);
 
         return `
           <div class="bg-amber-50/80 hover:bg-white rounded-[28px] border border-amber-200/90 shadow-warm-soft hover:shadow-warm-card transition-all duration-300 p-4 sm:p-6 flex flex-col md:flex-row gap-6 group">
@@ -3719,7 +3769,7 @@
                   <div>${statusBadge}</div>
                 </div>
 
-                <!-- Title in Fraunces Serif -->
+                <!-- Title -->
                 <h3 onclick="openPropertyDrawer('${prop.id}')" class="font-serif text-xl sm:text-2xl font-bold text-charcoal-900 group-hover:text-terracotta-700 transition-colors cursor-pointer leading-snug">
                   ${prop.title}
                 </h3>
@@ -3747,7 +3797,7 @@
                 </div>
               </div>
 
-              <!-- Delhi-NCR Locality Scorecard Snapshot Row -->
+              <!-- Neighbourhood Scorecard Snapshot Row -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 py-1 text-[11px] font-semibold">
                 <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200">
                   <i class="fa-solid fa-droplet text-sky-600 text-xs"></i>
@@ -3785,7 +3835,7 @@
                   <div class="w-6 h-6 rounded-full bg-olive-100 text-olive-700 flex items-center justify-center text-[10px]">
                     <i class="fa-solid fa-check"></i>
                   </div>
-                  <span>Owner: Verified by Sharma Ji</span>
+                  <span>Owner: Verified by our agent</span>
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -3927,7 +3977,7 @@
 
       // Scroll smoothly to properties section
       document.getElementById('properties-section').scrollIntoView({ behavior: 'smooth' });
-      showToast(`${list.length} properties dhoondhi gayi!`, 'success');
+      showToast(`${list.length} properties found`, 'success');
     }
 
     function filterByLocation(locName) {
@@ -3998,7 +4048,7 @@
       `).join('');
 
       // WhatsApp link
-      const waMsg = encodeURIComponent(`Namaste Sharma Ji, mujhe "${prop.title}" (Rent: ₹${prop.rent}) ke bare me enquiry karni hai.`);
+      const waMsg = encodeURIComponent(`Hello, I would like to enquire about "${prop.title}" (rent ₹${prop.rent}).`);
       document.getElementById('drawerWhatsAppEnquiry').href = `https://wa.me/919876543210?text=${waMsg}`;
 
       // Populate Locality Score
@@ -4159,7 +4209,7 @@
         statusEl.innerText = 'Cancelled by Tenant';
       }
       closeCancelModal();
-      showToast('Site visit cancel ho gayi hai.', 'info');
+      showToast('Site visit cancelled.', 'info');
     }
 
     // ================= MODAL: OFFICIAL INVOICE RECEIPT =================
@@ -4271,7 +4321,7 @@
         id: bookingId,
         tenant: name,
         phone: phone,
-        property: currentSelectedProperty ? currentSelectedProperty.title : "Royal Palm Flat",
+        property: currentSelectedProperty ? currentSelectedProperty.title : "Maple Heights Flat",
         date: date,
         time: selectedTimeSlot,
         status: "New"
@@ -4300,7 +4350,7 @@
       document.getElementById('successPropName').innerText = newLead.property;
       document.getElementById('successSlot').innerText = `${date} at ${selectedTimeSlot}`;
 
-      const waShareText = encodeURIComponent(`Namaste Sharma Ji, maine "${newLead.property}" ke liye visit book ki hai.\nBooking ID: ${bookingId}\nDate: ${date} at ${selectedTimeSlot}\nNaam: ${name}`);
+      const waShareText = encodeURIComponent(`Hello, I have booked a viewing for "${newLead.property}".\nBooking ID: ${bookingId}\nDate: ${date} at ${selectedTimeSlot}\nName: ${name}`);
       document.getElementById('successWhatsAppShareBtn').href = `https://wa.me/919876543210?text=${waShareText}`;
 
       showToast(`Site Visit Confirmed! Booking ID: ${bookingId}`, 'success');
@@ -4331,7 +4381,7 @@
 
       const upiId = document.getElementById('tokenUpiInput').value.trim();
       if (!upiId) {
-        showToast("Kripya UPI ID dalein", "error");
+        showToast("Please enter a payment ID", "error");
         return;
       }
 
@@ -4399,9 +4449,9 @@
         if (otp === "1234") {
           document.getElementById('tenantLoginSection').classList.add('hidden');
           document.getElementById('tenantDashboardSection').classList.remove('hidden');
-          showToast("Welcome Rahul Verma Ji!", "success");
+          showToast("Welcome R. Verma Ji!", "success");
         } else {
-          showToast("Galat OTP! Kripya 1234 dalein.", "error");
+          showToast("Incorrect code. Please enter 1234.", "error");
         }
       }
     }
@@ -4442,11 +4492,11 @@
     }
 
     function rescheduleVisitAlert() {
-      alert("Aapka site visit reschedule request Sharma Ji ko bhej diya gaya hai. Vo aapse jaldi call pe contact karenge.");
+      alert("Your reschedule request has been sent to the team. They will call you shortly.");
     }
 
     function cancelVisitAlert() {
-      if (confirm("Kya aap sach me yeh visit cancel karna chahte hain?")) {
+      if (confirm("Are you sure you want to cancel this viewing?")) {
         showToast("Site visit cancelled.", "info");
       }
     }
@@ -4464,7 +4514,7 @@
       const newTkt = {
         id: "TKT-" + Math.floor(100 + Math.random() * 900),
         date: "Today",
-        tenant: "Rahul Verma",
+        tenant: "R. Verma",
         property: "Flat 204",
         issue: details,
         category: category,
@@ -4477,12 +4527,12 @@
       saveState();
       renderAdminMaintenanceTable();
 
-      alert(`Complaint register ho gayi hai! Ticket ID: ${newTkt.id}\nSharma Ji ke plumber ko alert bhej diya gaya hai.`);
+      alert(`Complaint registered. Ticket ID: ${newTkt.id}\nThe assigned tradesperson has been notified.`);
       document.getElementById('complaintDetails').value = "";
     }
 
     function submitMoveOutAlert() {
-      alert("Move-out notice submit ho gaya hai! Sharma Ji inspection ke baad 100% deposit refund karenge.");
+      alert("Move-out notice submitted. The deposit will be settled in full after the inspection.");
     }
 
     // ================= ADMIN DASHBOARD: BENTO STATS =================
@@ -4597,7 +4647,7 @@
     }
 
     function deleteProperty(id) {
-      if (confirm("Kya aap iss property ko delete karna chahte hain?")) {
+      if (confirm("Delete this property?")) {
         properties = properties.filter(p => p.id !== id);
         saveState();
         renderPublicPropertyList();
@@ -4626,7 +4676,7 @@
       const deposit = parseInt(document.getElementById('newPropDeposit').value) || (rent * 2);
       const furnishing = document.getElementById('newPropFurnishing').value;
       const allowed = document.getElementById('newPropAllowed').value;
-      const owner = document.getElementById('newPropOwner').value || "Sharma Ji Client";
+      const owner = document.getElementById('newPropOwner').value || "RentMitraa Client";
       const status = document.getElementById('newPropStatus').value;
       const image = document.getElementById('newPropImage').value || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80";
 
@@ -4663,7 +4713,7 @@
         }).catch(() => {});
       }
       closeAddPropertyModal();
-      showToast("Nayi property add ho gayi!", "success");
+      showToast("Property added.", "success");
     }
 
     // ================= ADMIN TAB 2: TENANT MANAGER & CIRCULAR PROGRESS RING =================
@@ -4711,7 +4761,7 @@
     }
 
     function deleteTenant(id) {
-      if (confirm(`Kya aap tenant ${id} ko remove karna chahte hain?`)) {
+      if (confirm(`Remove tenant ${id}?`)) {
         tenants = tenants.filter(t => t.id !== id);
         saveState();
         renderAdminTenantTable();
@@ -4795,7 +4845,7 @@
       renderAdminTenantTable();
       populateAgreementDropdowns();
       closeAddTenantModal();
-      showToast("Naya tenant successfully add ho gaya!", "success");
+      showToast("Tenant added.", "success");
     }
 
     // ================= ADMIN TAB 3: RENT COLLECTION MANAGER =================
@@ -4839,7 +4889,7 @@
     }
 
     function sendRentReminderWhatsApp(tenant, prop, amount) {
-      const msg = encodeURIComponent(`Namaste ${tenant} Ji, Sharma Rentals se reminder hai ki aapka ${prop} ka is mahine ka rent ₹${amount.toLocaleString('en-IN')} due hai. Kripya time pe pay karein taki koi late fee na lage.`);
+      const msg = encodeURIComponent(`Namaste ${tenant} Ji, RentMitraa se reminder hai ki aapka ${prop} ka is mahine ka rent ₹${amount.toLocaleString('en-IN')} due hai. Kripya time pe pay karein taki koi late fee na lage.`);
       window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
       showToast(`Reminder sent to ${tenant}!`, "info");
     }
@@ -4972,17 +5022,17 @@
       if (!propSel || !tenSel) return;
 
       const selectedPropOpt = propSel.options[propSel.selectedIndex];
-      const owner = selectedPropOpt ? selectedPropOpt.getAttribute('data-owner') : "Sunil Gupta";
+      const owner = selectedPropOpt ? selectedPropOpt.getAttribute('data-owner') : "S. Gupta";
 
       const rentVal = rentInp ? rentInp.value : "14500";
       const depVal = depInp ? depInp.value : "29000";
 
-      document.getElementById('prevOwner').innerText = owner || "Sunil Gupta";
+      document.getElementById('prevOwner').innerText = owner || "S. Gupta";
       document.getElementById('prevTenant').innerText = tenSel.value;
       document.getElementById('prevProperty').innerText = propSel.value;
       document.getElementById('prevRent').innerText = `₹${parseInt(rentVal).toLocaleString('en-IN')}`;
       document.getElementById('prevDeposit').innerText = `₹${parseInt(depVal).toLocaleString('en-IN')}`;
-      document.getElementById('prevPeriod').innerText = `${periodSel ? periodSel.value : '11'} Mahine`;
+      document.getElementById('prevPeriod').innerText = `${periodSel ? periodSel.value : '11'} months`;
       document.getElementById('prevStart').innerText = startInp ? startInp.value : '2026-12-01';
       document.getElementById('tenantSignDisplay').innerText = tenSel.value;
     }
@@ -4994,7 +5044,7 @@
       if (!ctx) return;
       let isDrawing = false;
 
-      ctx.strokeStyle = '#1C1917';
+      ctx.strokeStyle = '#0F172A';
       ctx.lineWidth = 2;
       ctx.lineCap = 'round';
 
@@ -5128,7 +5178,7 @@
         id: "TKT-" + Math.floor(100 + Math.random() * 900),
         date: "Today",
         tenant: "Walk-in Tenant",
-        property: "Royal Palm Flat 204",
+        property: "Maple Heights Flat 204",
         issue: randomIssue,
         category: "Plumbing",
         photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80",
@@ -5137,7 +5187,7 @@
       });
       saveState();
       renderAdminMaintenanceTable();
-      showToast("Nayi maintenance complaint add ho gayi!", "success");
+      showToast("Maintenance complaint added.", "success");
     }
 
     // ================= TOAST SYSTEM =================
@@ -5182,14 +5232,14 @@
       const index = selectedCompareList.indexOf(propId);
       if (index > -1) {
         selectedCompareList.splice(index, 1);
-        showToast("Property comparison se hata di gayi", "info");
+        showToast("Removed from comparison", "info");
       } else {
         if (selectedCompareList.length >= 3) {
-          showToast("Aap ek saath maximum 3 properties compare kar sakte hain", "warning");
+          showToast("You can compare up to three properties at once", "warning");
           return;
         }
         selectedCompareList.push(propId);
-        showToast("Property comparison me add ho gayi!", "success");
+        showToast("Added to comparison", "success");
       }
       renderCompareBar();
       renderPublicPropertyList();
@@ -5212,12 +5262,12 @@
       selectedCompareList = [];
       renderCompareBar();
       renderPublicPropertyList();
-      showToast("Comparison list clear kar di gayi", "info");
+      showToast("Comparison cleared", "info");
     }
 
     function openCompareModal() {
       if (selectedCompareList.length === 0) {
-        showToast("Pehle kam se kam 1 property select karein", "info");
+        showToast("Select at least one property first", "info");
         return;
       }
       const modal = document.getElementById('comparePropertiesModal');
@@ -5427,12 +5477,12 @@
       if (!slider) return;
 
       const salary = parseInt(slider.value, 10);
-      if (display) display.innerText = "Rs. " + salary.toLocaleString('en-IN') + " / mahina";
+      if (display) display.innerText = "₹" + salary.toLocaleString('en-IN') + " / month";
 
       const rent = currentSelectedProperty.rent;
       const ratio = Math.round((rent / salary) * 100);
 
-      if (ratioText) ratioText.innerHTML = `Rent aapki salary ka <b>${ratio}%</b> hai (Recommended: &lt; 30%).`;
+      if (ratioText) ratioText.innerHTML = `Rent is <b>${ratio}%</b> of income (recommended: under 30%).`;
       if (bar) bar.style.width = Math.min(ratio, 100) + "%";
 
       if (badge && bar && advice) {
@@ -5459,7 +5509,7 @@
 
       if (depositEmi) {
         const emiPerMonth = Math.round(currentSelectedProperty.deposit / 3);
-        depositEmi.innerHTML = `Deposit Rs. ${currentSelectedProperty.deposit.toLocaleString('en-IN')} ko 3 aasan kishton me dein: <b>Rs. ${emiPerMonth.toLocaleString('en-IN')} / mahina</b>`;
+        depositEmi.innerHTML = `Pay the ₹${currentSelectedProperty.deposit.toLocaleString('en-IN')} deposit in three instalments of <b>₹${emiPerMonth.toLocaleString('en-IN')} / month</b>`;
       }
     }
 
@@ -5467,13 +5517,13 @@
     const POLICE_DATA = {
       "UP": {
         badge: "UTTAR PRADESH POLICE DEPARTMENT",
-        thana: "Indirapuram Thana, Ghaziabad",
+        thana: "Local police station",
         title: "TENANT / SERVANT VERIFICATION FORM"
       },
-      "DELHI": {
-        badge: "DELHI POLICE - CITIZEN SAFETY PORTAL",
-        thana: "Lajpat Nagar Police Station, New Delhi",
-        title: "DELHI POLICE TENANT VERIFICATION REGISTRATION"
+      "CITY CENTRE": {
+        badge: "CITY CENTRE POLICE - CITIZEN SAFETY PORTAL",
+        thana: "City Centre Police Station, New Delhi",
+        title: "CITY CENTRE POLICE TENANT VERIFICATION REGISTRATION"
       },
       "HARYANA": {
         badge: "HARYANA POLICE - GURUGRAM COMMISSIONERATE",
@@ -5531,8 +5581,8 @@
 
     // ================= SUPER FEATURE 5: OWNER PAYOUT & RENT SPLIT LEDGER =================
     const DEFAULT_OWNER_PAYOUTS = [
-      { id: "PAY-101", property: "Flat 204, Royal Palm", owner: "Sunil Gupta", grossRent: 14500, maintenance: 1500, agentCut: 1000, netPayout: 12000, bankUpi: "sunil.gupta@okhdfcbank", status: "Paid" },
-      { id: "PAY-102", property: "Flat 302, Gaur City", owner: "Harish Chandra", grossRent: 12000, maintenance: 1200, agentCut: 1000, netPayout: 9800, bankUpi: "harish.chandra@sbi", status: "Pending" },
+      { id: "PAY-101", property: "Flat 204, Maple Heights", owner: "S. Gupta", grossRent: 14500, maintenance: 1500, agentCut: 1000, netPayout: 12000, bankUpi: "sunil.gupta@okhdfcbank", status: "Paid" },
+      { id: "PAY-102", property: "Flat 302, Riverside Court", owner: "Harish Chandra", grossRent: 12000, maintenance: 1200, agentCut: 1000, netPayout: 9800, bankUpi: "harish.chandra@sbi", status: "Pending" },
       { id: "PAY-103", property: "Tower 4, ATS Pristine", owner: "Col. Rajesh Tyagi", grossRent: 28000, maintenance: 3500, agentCut: 2000, netPayout: 22500, bankUpi: "rajesh.tyagi@icici", status: "Paid" },
       { id: "PAY-104", property: "Studio 12, DLF Phase 5", owner: "Vikram Malhotra", grossRent: 9500, maintenance: 800, agentCut: 700, netPayout: 8000, bankUpi: "vikram.m@paytm", status: "Pending" }
     ];
@@ -5602,11 +5652,11 @@
     function sendHikeNotice(tenantName, property, curRent, newRent) {
       const msg = encodeURIComponent(`Namaste ${tenantName} Ji, aapka 11-month agreement for ${property} jald expire ho raha hai. Standard renewal clause ke anusaar agle 11 mahine ke liye revised rent Rs. ${newRent.toLocaleString('en-IN')} hoga (10% standard escalation). Kripya agreement renew karwayen - RentMitraa.`);
       window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
-      showToast(`${tenantName} ko WhatsApp 10% hike notice bhej diya!`, "success");
+      showToast(`Rent increase notice sent to ${tenantName}`, "success");
     }
 
     function renewAgreementWithHike(tenantName, property, newRent) {
-      showToast(`${tenantName} ka agreement Rs. ${newRent.toLocaleString('en-IN')} par renew ho gaya!`, "success");
+      showToast(`${tenantName}’s agreement renewed at ₹${newRent.toLocaleString('en-IN')}`, "success");
     }
 
     // ================= SUPER FEATURE 7: FAQ TOGGLE & KEYWORD CLEAR =================
@@ -5647,10 +5697,10 @@
       const idx = userWishlist.indexOf(propId);
       if (idx > -1) {
         userWishlist.splice(idx, 1);
-        showToast("Property wishlist se hata di gayi", "info");
+        showToast("Removed from your saved properties", "info");
       } else {
         userWishlist.push(propId);
-        showToast("Property wishlist me add ho gayi!", "success");
+        showToast("Saved to your properties", "success");
       }
       localStorage.setItem('rentwala_wishlist', JSON.stringify(userWishlist));
       updateWishlistUI();
@@ -5723,7 +5773,7 @@
         if (rc) {
           viewOfficialReceipt(receiptId, 'Monthly Rent Payment', rc.amount || 14000, rc.property);
         } else {
-          viewOfficialReceipt(receiptId, 'Monthly Rent Payment', 14000, 'Flat 204, Royal Palm Apartments');
+          viewOfficialReceipt(receiptId, 'Monthly Rent Payment', 14000, 'Flat 204, Maple Heights Apartments');
         }
       } else {
         showToast("Receipt ID: " + receiptId, "info");
@@ -5758,25 +5808,26 @@
       // Tenant Portal lives inside this page (navTo), not on a feature page,
       // so it needs its own nav entry — the mega-menu only links the marketing page.
       '<button class="rm-btn rm-btn--ghost rm-btn--sm" onclick="navTo(\'tenantPortal\')" title="Tenant Self-Service Portal">' +
-        '<i class="fa-solid fa-user-shield" style="color:#C2410C"></i>' +
+        '<i class="fa-solid fa-user-shield" style="color:#4338CA"></i>' +
         '<span class="rm-only-wide">Tenant Portal</span>' +
       '</button>',
       '<button class="rm-iconbtn" onclick="openWishlistModal()" title="Saved Flats" aria-label="Saved Flats" style="position:relative">' +
         '<i class="fa-solid fa-heart"></i>' +
         '<span id="wishlistCountBadge" class="hidden" style="position:absolute;top:-3px;right:-3px;width:17px;height:17px;' +
-        'background:#C2410C;color:#fff;border-radius:99px;font-size:9px;font-weight:800;display:grid;place-items:center">0</span>' +
+        'background:#4338CA;color:#fff;border-radius:99px;font-size:9px;font-weight:800;display:grid;place-items:center">0</span>' +
       '</button>',
       '<button id="agentPortalToggleBtn" class="rm-btn rm-btn--ghost rm-btn--sm" onclick="toggleAgentPortal()">' +
-        '<i class="fa-solid fa-key" style="color:#C2410C"></i>' +
+        '<i class="fa-solid fa-key" style="color:#4338CA"></i>' +
         '<span id="agentBtnText" class="rm-only-wide">Agent Portal</span>' +
       '</button>'
     ];
     window.RM_EXTRA_MOBILE = [
-      '<button class="rm-mob__row" onclick="toggleAgentPortal()"><i class="fa-solid fa-key"></i>Agent Portal (Sharma Ji)</button>',
+      '<button class="rm-mob__row" onclick="toggleAgentPortal()"><i class="fa-solid fa-key"></i>Agent Portal</button>',
       '<button class="rm-mob__row" onclick="navTo(\'tenantPortal\')"><i class="fa-solid fa-user-shield"></i>Tenant Portal</button>'
     ];
   </script>
   <script src="/assets/js/rm-catalog.js"></script>
+  <script src="/assets/js/rm-i18n.js"></script>
   <script src="/assets/js/rm-shell.js"></script>
   <script src="/assets/js/rm-engine.js"></script>
   <script src="/assets/js/rm-kb.js"></script>

@@ -135,7 +135,7 @@
     if (!ranked.length) {
       return {
         answer: persona.fallback, confidence: 0, handover: true,
-        intent: 'unknown', actions: [{ label: 'Sharma Ji se baat karein', type: 'wa' }], matched: null
+        intent: 'unknown', actions: [{ label: 'Talk to a person', type: 'wa' }], matched: null
       };
     }
 
@@ -162,7 +162,7 @@
       return {
         answer: persona.handover, confidence: confidence, handover: true,
         intent: top.e.id, feature: top.e.feature,
-        actions: [{ label: 'Sharma Ji se baat karein', type: 'wa' }],
+        actions: [{ label: 'Talk to a person', type: 'wa' }],
         matched: top.e.id
       };
     }
@@ -176,7 +176,7 @@
     }
 
     var actions = (top.e.actions || []).slice();
-    if (!actions.length) actions.push({ label: 'Sharma Ji se baat karein', type: 'wa' });
+    if (!actions.length) actions.push({ label: 'Talk to a person', type: 'wa' });
 
     return {
       answer: answer,

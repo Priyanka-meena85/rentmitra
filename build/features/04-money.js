@@ -5,47 +5,48 @@ module.exports = [
   slug: 'rent-collection',
   name: 'Rent Collection & Tracking',
   group: 'money',
-  icon: 'fa-indian-rupee-sign',
-  tagline: 'Collected, pending aur overdue — ek screen pe. Partial payment bhi.',
-  priority: 3,
+  icon: 'fa-hand-holding-dollar',
+  tagline: 'Collected, pending and overdue on one screen. Part-payments included.',
+  hi: { name: 'रेंट कलेक्शन और ट्रैकिंग', tagline: 'कलेक्टेड, पेंडिंग और ओवरड्यू — एक स्क्रीन पर। आंशिक भुगतान भी।' },
+  priority: 8,
   personas: ['landlord', 'pg-owner', 'rental-broker', 'builder'],
   problem: {
-    title: 'Rent ka hisaab diary aur yaadasht pe chalta hai',
-    body: '12 tenants, 12 alag due dates, koi cash deta hai koi UPI, koi aadha deta hai. Mahine ke aakhir me owner ko khud nahi pata ki kitna aaya aur kisse kitna baaki hai. Puchne me sharam aati hai, na puchne me nuksaan.',
+    title: 'Rent is tracked in a notebook and in somebody\'s head',
+    body: 'Twelve tenants, twelve different due dates, some paying cash, some by transfer, some paying half. By the end of the month the owner genuinely does not know what came in or who still owes. Asking feels awkward; not asking costs money.',
     bullets: [
-      'Partial payment ka hisaab sabse zyada ulajhta hai',
-      'Kaun overdue hai, ye 10 tarikh tak pata nahi chalta',
-      'Cash liya tha ya nahi — ye bhi bhool jaata hai'
+      'Part-payments are where the arithmetic falls apart first',
+      'Nobody knows who is overdue until well into the next month',
+      'Whether a cash payment was taken gets forgotten entirely'
     ]
   },
   solution: {
-    title: 'Har rupaya record, har bakaya dikhta hua',
-    body: 'Har tenant ka bill, uspe kitna paid, kitna pending — live. Partial payment bhi theek se handle hota hai: ₹7,000 ka bill, ₹4,000 aaya, ₹3,000 pending saaf dikhta hai. Payment record karte hi receipt ban jaati hai jo WhatsApp pe chali jaati hai.'
+    title: 'Every payment recorded, every balance visible',
+    body: 'Each tenant has a bill, with paid and pending shown live against it. Part-payments are handled properly: on a bill of 7,000 with 4,000 received, the outstanding 3,000 is plainly stated. Recording a payment produces a receipt that goes straight out to the tenant.'
   },
   outcomes: [
-    { metric: '3 bucket', label: 'Collected / Pending / Overdue' },
-    { metric: 'Partial', label: 'Aadha payment bhi sahi track' },
-    { metric: '1 tap', label: 'Receipt WhatsApp pe' }
+    { metric: '3 buckets', label: 'Collected, pending and overdue' },
+    { metric: 'Part-paid', label: 'Half payments tracked correctly' },
+    { metric: '1 tap', label: 'To send a receipt' }
   ],
   steps: [
-    { title: 'Bill banta hai', body: 'Har mahine tenant ka bill auto-generate — rent plus jo bhi charges hain.' },
-    { title: 'Payment record', body: 'Paisa aaya? Cash, UPI ya bank — method chuno, amount daalo. Partial bhi chalega.' },
-    { title: 'Balance update', body: 'Pending amount turant recalculate. Overdue apne aap red me.' },
-    { title: 'Receipt share', body: 'Receipt image ya PDF, paid aur remaining dono ke saath, WhatsApp pe.' }
+    { title: 'The bill is raised', body: 'Each month a bill generates automatically — rent plus whatever other charges apply.' },
+    { title: 'Record the payment', body: 'Money in? Choose the method — cash, transfer or bank — and enter the amount. Part-payments are fine.' },
+    { title: 'Balance updates', body: 'The outstanding amount recalculates immediately and anything overdue turns red by itself.' },
+    { title: 'Share the receipt', body: 'A receipt showing both paid and remaining goes out as an image or a PDF.' }
   ],
   capabilities: [
-    { icon: 'fa-chart-pie', title: 'Collected / Pending / Overdue', body: 'Teen number jo har owner roz dekhna chahta hai.' },
-    { icon: 'fa-coins', title: 'Partial payments', body: '₹7,000 ka bill, ₹4,000 aaya — hisaab fir bhi saaf.' },
-    { icon: 'fa-money-bill-transfer', title: 'Cash / UPI / Bank', body: 'Method record hota hai. Bank verify nahi hota — ye method tag hai.' },
-    { icon: 'fa-receipt', title: 'Instant receipt', body: 'Paid aur remaining, dono receipt pe.' },
-    { icon: 'fa-clock-rotate-left', title: 'Payment history', body: 'Har tenant ka poora saal ek scroll me.' },
-    { icon: 'fa-triangle-exclamation', title: 'Late fee', body: 'Due date ke baad auto ₹200 late fee, chaho to off.' }
+    { icon: 'fa-chart-pie', title: 'Collected / pending / overdue', body: 'The three numbers every owner wants to see daily.' },
+    { icon: 'fa-coins', title: 'Part-payments', body: 'A partly-paid bill still reconciles cleanly.' },
+    { icon: 'fa-money-bill-transfer', title: 'Cash, transfer or bank', body: 'The method is recorded as a label. The platform does not verify bank transactions.' },
+    { icon: 'fa-receipt', title: 'Instant receipts', body: 'Paid and remaining, both on the receipt.' },
+    { icon: 'fa-clock-rotate-left', title: 'Payment history', body: 'A full year per tenant in a single scroll.' },
+    { icon: 'fa-triangle-exclamation', title: 'Late fees', body: 'Applied automatically after the due date, and switchable off per tenant.' }
   ],
   demo: { type: 'collection' },
   faqs: [
-    { q: 'Kya rent apne aap collect ho jaata hai?', a: 'Nahi, aur ye saaf samajh lena zaroori hai. UPI select karne ka matlab sirf itna hai ki payment ka method UPI tha. Platform paisa transfer nahi karta aur bank transaction verify nahi karta — aap paisa milne ke baad record karte ho.' },
-    { q: 'Late fee automatic lagti hai?', a: 'Default ₹200 due date ke baad, par aap har tenant ke liye band kar sakte ho ya amount badal sakte ho.' },
-    { q: 'Ek tenant ke do kamre hain to?', a: 'Dono allotment ek hi tenant se judi rehti hain, aur bill combine ya alag — jo aap chaho.' }
+    { q: 'Does rent get collected automatically?', a: 'No, and this matters. Choosing a payment method only labels how the money moved. The platform does not transfer money and does not verify bank transactions — you record the payment after you receive it.' },
+    { q: 'Are late fees automatic?', a: 'There is a default that applies after the due date, but you can disable it per tenant or change the amount.' },
+    { q: 'What if one tenant holds two rooms?', a: 'Both allotments stay linked to the same tenant, and you choose whether to bill them together or separately.' }
   ],
   related: ['monthly-billing', 'whatsapp-automation', 'tenant-portal']
 },
@@ -55,44 +56,45 @@ module.exports = [
   name: 'Monthly Bill Generation',
   group: 'money',
   icon: 'fa-file-invoice',
-  tagline: 'Rent + bijli + paani + maintenance + khaana + parking — ek bill me.',
+  tagline: 'Rent, electricity, water, maintenance, meals and parking — on one bill.',
+  hi: { name: 'मासिक बिल जेनरेशन', tagline: 'किराया + बिजली + पानी + मेंटेनेंस + खाना + पार्किंग — एक ही बिल में।' },
   personas: ['pg-owner', 'landlord', 'builder'],
   problem: {
-    title: 'Har mahine wahi calculator, wahi galtiyan',
-    body: 'PG owner har mahine 40 tenants ka hisaab calculator pe karta hai. Rent plus bijli plus khaana plus laundry. Ek digit idhar-udhar, aur poora mahina argument me jaata hai.',
+    title: 'The same calculator and the same mistakes, every month',
+    body: 'An operator works through forty residents on a calculator each month. Rent plus electricity plus meals plus laundry. One digit in the wrong place and the rest of the month goes on arguing about it.',
     bullets: [
-      'Har tenant ke charges alag, yaad rakhna mushkil',
-      'Bijli ka units har mahine badalta hai',
-      'Bill WhatsApp pe type karke bhejna — 40 baar'
+      'Every resident has a different set of charges to remember',
+      'Electricity units change every single month',
+      'Then the bill gets typed out and sent manually — forty times'
     ]
   },
   solution: {
-    title: 'Ek baar set karo, har mahine ban jaayega',
-    body: 'Tenant ka rent aur fixed charges ek baar set. Har mahine bill auto-draft ho jaata hai — aap sirf bijli ka reading daalo aur review karke generate kar do. Bill pe saaf breakdown: rent, bijli, maintenance, total, paid, remaining.'
+    title: 'Configure once, generate every month',
+    body: 'Set each tenant\'s rent and fixed charges one time. Every month the bill drafts itself — you enter the electricity reading, review it, and generate. The bill shows a clear breakdown: rent, utilities, maintenance, total, paid and remaining.'
   },
   outcomes: [
-    { metric: '7 charge', label: 'Rent, bijli, paani, maintenance, khaana, parking, other' },
-    { metric: 'Review', label: 'Generate karne se pehle preview' },
-    { metric: 'Editable', label: 'Bani hui bill baad me edit ho sakti hai' }
+    { metric: '7 charges', label: 'Rent, electricity, water, maintenance, meals, parking, other' },
+    { metric: 'Preview', label: 'Review before anything is generated' },
+    { metric: 'Editable', label: 'A generated bill can still be corrected' }
   ],
   steps: [
-    { title: 'Charges set karo', body: 'Har tenant ka rent aur fixed charges ek baar. Baad me badlo to agle mahine se lagega.' },
-    { title: 'Reading daalo', body: 'Sirf bijli ka naya reading. Baaki sab already bharaa hua.' },
-    { title: 'Review karo', body: 'Generate se pehle poora bill preview — total sahi lag raha hai?' },
-    { title: 'Bhejo', body: 'Bill WhatsApp pe. Tenant portal me bhi dikhta hai.' }
+    { title: 'Set the charges', body: 'Rent and fixed charges per tenant, entered once. Changes take effect the following month.' },
+    { title: 'Enter the reading', body: 'Only the new electricity reading. Everything else is already there.' },
+    { title: 'Review it', body: 'See the complete bill before generating. Does the total look right?' },
+    { title: 'Send it', body: 'The bill goes out by message and appears in the tenant\'s portal.' }
   ],
   capabilities: [
-    { icon: 'fa-layer-group', title: '7 charge heads', body: 'Rent, bijli, paani, maintenance, khaana, parking, other.' },
-    { icon: 'fa-eye', title: 'Preview before generate', body: 'Galti generate hone se pehle pakdo.' },
-    { icon: 'fa-pen', title: 'Edit after generate', body: 'Bani hui bill bhi theek ho sakti hai.' },
-    { icon: 'fa-copy', title: 'Bulk generate', body: '40 tenants ka bill ek saath.' },
-    { icon: 'fa-rupee-sign', title: 'Clear breakdown', body: 'Rent ₹6,000 + bijli ₹800 + maint ₹200 = ₹7,000.' },
-    { icon: 'fa-file-pdf', title: 'PDF invoice', body: 'GST details ke saath, agar chahiye to.' }
+    { icon: 'fa-layer-group', title: 'Seven charge heads', body: 'Rent, electricity, water, maintenance, meals, parking and other.' },
+    { icon: 'fa-eye', title: 'Preview first', body: 'Catch the mistake before the bill exists.' },
+    { icon: 'fa-pen', title: 'Edit afterwards', body: 'A generated bill can still be corrected.' },
+    { icon: 'fa-copy', title: 'Bulk generation', body: 'Forty bills in a single action.' },
+    { icon: 'fa-list', title: 'Clear breakdown', body: 'Every component shown and added up in front of the tenant.' },
+    { icon: 'fa-file-pdf', title: 'PDF invoices', body: 'With tax details where you need them.' }
   ],
   demo: { type: 'invoice' },
   faqs: [
-    { q: 'Charges har mahine same rehte hain?', a: 'Fixed charges same, bijli har mahine reading se. Chaho to kisi mahine koi charge hata bhi sakte ho.' },
-    { q: 'Bill generate karne ke baad galti mili?', a: 'Edit kar sakte ho. Edited bill pe revision note aa jaata hai, taki tenant ko bhi pata chale.' }
+    { q: 'Do charges stay the same every month?', a: 'Fixed charges do; electricity follows the reading. You can also drop a charge for a single month.' },
+    { q: 'I spotted an error after generating — now what?', a: 'Edit it. The corrected bill carries a revision note so the tenant can see what changed.' }
   ],
   related: ['electricity-billing', 'rent-collection', 'reports-invoices']
 },
@@ -102,44 +104,45 @@ module.exports = [
   name: 'Electricity Bill Calculator',
   group: 'money',
   icon: 'fa-bolt',
-  tagline: 'Meter reading daalo ya seedhe units — per-unit rate se bill ban jaayega.',
+  tagline: 'Enter meter readings or units directly — the bill works itself out from your rate.',
+  hi: { name: 'बिजली बिल कैलकुलेटर', tagline: 'मीटर रीडिंग डालें या सीधे यूनिट — आपके रेट से बिल बन जाएगा।' },
   personas: ['pg-owner', 'landlord', 'builder'],
   problem: {
-    title: 'Bijli ka hisaab har PG ka sabse bada jhagda hai',
-    body: 'PG me 40 bed, har kamre ka alag meter, aur har mahine wahi behas — "maine itna use kiya hi nahi". Owner calculator pe multiply karta hai, kahin galti hoti hai, aur bharosa toot ta hai.',
+    title: 'Electricity is the single biggest argument in any shared property',
+    body: 'Forty beds, a meter per room, and the same dispute every month — "I did not use that much". The owner multiplies it out on a calculator, gets one wrong, and loses the trust of everyone.',
     bullets: [
-      'Purana aur naya reading yaad rakhna padta hai',
-      'Per unit rate pe hamesha behas',
-      'Reading ki koi photo nahi hoti, proof nahi hota'
+      'Someone has to remember the previous reading as well as the new one',
+      'The per-unit rate is argued over constantly',
+      'No photo of the reading exists, so there is no proof either way'
     ]
   },
   solution: {
-    title: 'Reading, rate aur photo — teeno record',
-    body: 'Do tareeke: ya to purana aur naya meter reading daalo (system units khud nikal lega), ya seedhe units pata hain to wahi daal do. Per-unit rate aap set karte ho. Meter ki photo attach ho jaati hai — behas ki gunjaish khatam.'
+    title: 'Reading, rate and photograph — all three on record',
+    body: 'Two ways to work: enter the old and new meter readings and let the system derive the units, or enter the units directly if you already know them. You set the per-unit rate. A photo of the meter attaches to the bill, which ends the argument before it starts.'
   },
   outcomes: [
-    { metric: '2 tareeke', label: 'Meter reading ya direct units' },
-    { metric: 'Photo proof', label: 'Reading ki tasveer bill ke saath' },
-    { metric: 'History', label: 'Pichhle mahino ka units trend' }
+    { metric: '2 modes', label: 'Meter readings or units entered directly' },
+    { metric: 'Photo proof', label: 'The reading photographed and attached' },
+    { metric: 'History', label: 'Consumption trend across previous months' }
   ],
   steps: [
-    { title: 'Mode chuno', body: 'Meter reading mode ya direct units mode.' },
-    { title: 'Reading daalo', body: 'Purana reading already saved hai. Sirf naya daalo, units auto.' },
-    { title: 'Rate lagao', body: 'Aapka per-unit rate. Ek baar set, har baar use.' },
-    { title: 'Photo attach', body: 'Meter ki photo kheencho. Bill ke saath tenant ko bhi jaati hai.' }
+    { title: 'Choose a mode', body: 'Meter readings, or units entered directly.' },
+    { title: 'Enter the reading', body: 'The previous reading is already saved. Enter the new one and the units are derived.' },
+    { title: 'Apply the rate', body: 'Your per-unit rate, set once and reused.' },
+    { title: 'Attach the photo', body: 'Photograph the meter. It goes out with the bill to the tenant.' }
   ],
   capabilities: [
-    { icon: 'fa-gauge-high', title: 'Meter reading mode', body: 'Purana aur naya — units apne aap.' },
-    { icon: 'fa-hashtag', title: 'Direct units mode', body: 'Units pata hain to seedha daalo.' },
-    { icon: 'fa-camera', title: 'Reading photo', body: 'Proof bill ke saath attach.' },
-    { icon: 'fa-sliders', title: 'Custom per-unit rate', body: 'Har property ka apna rate.' },
-    { icon: 'fa-chart-line', title: 'Units trend', body: 'Pichhle 6 mahine ka consumption.' },
-    { icon: 'fa-triangle-exclamation', title: 'Spike alert', body: 'Units achanak double ho to warning.' }
+    { icon: 'fa-gauge-high', title: 'Meter reading mode', body: 'Old and new readings — units calculated for you.' },
+    { icon: 'fa-hashtag', title: 'Direct units mode', body: 'If you already know the units, just enter them.' },
+    { icon: 'fa-camera', title: 'Reading photo', body: 'Proof attached to the bill itself.' },
+    { icon: 'fa-sliders', title: 'Custom per-unit rate', body: 'A separate rate per property where needed.' },
+    { icon: 'fa-chart-line', title: 'Consumption trend', body: 'Six months of usage at a glance.' },
+    { icon: 'fa-triangle-exclamation', title: 'Spike alerts', body: 'A warning when units suddenly double.' }
   ],
   demo: { type: 'electricity' },
   faqs: [
-    { q: 'Common area ki bijli kaise baatein?', a: 'Common load ko sab tenants me barabar ya bed-count ke hisaab se baant sakte ho. Setting me option hai.' },
-    { q: 'Sub-meter nahi hai to?', a: 'Phir fixed electricity charge laga sakte ho ya direct units mode me apna estimate daal sakte ho.' }
+    { q: 'How do I split communal electricity?', a: 'Divide the communal load equally across residents or in proportion to occupancy. Both options are in settings.' },
+    { q: 'There are no sub-meters — what then?', a: 'Apply a fixed electricity charge, or use direct-units mode with your own estimate.' }
   ],
   related: ['monthly-billing', 'rent-collection', 'pg-bed-management']
 },
@@ -149,44 +152,45 @@ module.exports = [
   name: 'Property Expense Tracker',
   group: 'money',
   icon: 'fa-wallet',
-  tagline: 'Repair, cleaning, staff, paani — kharcha category-wise, receipt ke saath.',
+  tagline: 'Repairs, cleaning, staff and water — categorised, with the receipt attached.',
+  hi: { name: 'प्रॉपर्टी खर्च ट्रैकर', tagline: 'रिपेयर, सफाई, स्टाफ, पानी — कैटेगरी के हिसाब से, रसीद के साथ।' },
   personas: ['landlord', 'pg-owner', 'builder'],
   problem: {
-    title: 'Rent to pata hai, bachaa kitna — ye kabhi pata nahi',
-    body: 'Mahine me ₹80,000 rent aaya. Par plumber ko ₹1,500, safai wale ko ₹3,000, paani tanker ₹2,000 — ye sab cash me gaya aur kahin likha nahi gaya. Saal ke end me owner ko lagta hai paisa kam kyun hai.',
+    title: 'You know what came in. You never know what is left.',
+    body: 'A good month of rent arrives. Then the plumber, the cleaner and the water delivery all get paid in cash, and none of it is written down anywhere. At the end of the year the owner cannot work out where the money went.',
     bullets: [
-      'Kharcha cash me jaata hai, record kahin nahi',
-      'Kaunsi property pe kitna kharch hua, pata nahi',
-      'Receipt gum ho jaati hai, tax ke waqt dikkat'
+      'Costs are paid in cash and recorded nowhere',
+      'Which property absorbed which cost is unknowable',
+      'Receipts go missing, which becomes a problem at tax time'
     ]
   },
   solution: {
-    title: 'Har kharcha, category aur property ke saath',
-    body: 'Amount, date, category aur chhota sa note — bas. Receipt ki photo ya PDF attach kar do. Kharcha ek property pe ya kai properties me baant do. Phir property-wise dekho: kitna rent aaya, kitna kharcha hua, kitna bacha.'
+    title: 'Every cost, with a category and a property against it',
+    body: 'Amount, date, category and a short note — that is all. Attach a photo or PDF of the receipt. Allocate the cost to one property or split it across several. Then view it per property: what came in, what went out, what is left.'
   },
   outcomes: [
-    { metric: '7 category', label: 'Repair, cleaning, bijli, staff, maintenance, paani, other' },
-    { metric: 'Receipt', label: 'Image ya PDF attach' },
-    { metric: 'Property-wise', label: 'Aaya, gaya, bacha — teen number' }
+    { metric: '7 categories', label: 'Repairs, cleaning, utilities, staff, maintenance, water, other' },
+    { metric: 'Receipts', label: 'Image or PDF attached to every entry' },
+    { metric: 'Per property', label: 'In, out and remaining — three numbers' }
   ],
   steps: [
-    { title: 'Kharcha add karo', body: 'Amount, date, category, optional note aur room reference.' },
-    { title: 'Receipt lagao', body: 'Photo kheencho ya PDF upload. Hamesha ke liye record.' },
-    { title: 'Property allocate', body: 'Ek property pe ya kai me baant do — jaise society maintenance.' },
-    { title: 'P&L dekho', body: 'Property, category ya date se filter. Received, spent, remaining.' }
+    { title: 'Add the cost', body: 'Amount, date, category, an optional note and a room reference.' },
+    { title: 'Attach the receipt', body: 'Photograph it or upload a PDF. It is on record permanently.' },
+    { title: 'Allocate it', body: 'To one property, or split across several — building maintenance, for instance.' },
+    { title: 'Review the position', body: 'Filter by property, category or date range. Received, spent, remaining.' }
   ],
   capabilities: [
-    { icon: 'fa-tags', title: 'Category-wise', body: 'Repair, cleaning, bijli, staff, maintenance, paani, other.' },
-    { icon: 'fa-paperclip', title: 'Receipt attach', body: 'Image ya PDF, hamesha mil jaayega.' },
-    { icon: 'fa-share-nodes', title: 'Multi-property split', body: 'Ek kharcha kai properties me baantein.' },
-    { icon: 'fa-filter', title: 'Smart filters', body: 'Property, category aur date range.' },
-    { icon: 'fa-scale-unbalanced', title: 'Property-wise P&L', body: 'Rent aaya, kharcha gaya, bacha kitna.' },
-    { icon: 'fa-circle-info', title: 'Rent se alag', body: '₹1,500 ka plumbing kharcha tenant ke bill me apne aap nahi judta.' }
+    { icon: 'fa-tags', title: 'Categorised', body: 'Repairs, cleaning, utilities, staff, maintenance, water and other.' },
+    { icon: 'fa-paperclip', title: 'Attached receipts', body: 'Image or PDF, findable whenever you need it.' },
+    { icon: 'fa-share-nodes', title: 'Multi-property split', body: 'One cost divided across several properties.' },
+    { icon: 'fa-filter', title: 'Smart filters', body: 'By property, category and date range.' },
+    { icon: 'fa-scale-unbalanced', title: 'Per-property position', body: 'Rent in, costs out, what remains.' },
+    { icon: 'fa-circle-info', title: 'Separate from rent', body: 'A repair cost never silently appears on a tenant\'s bill.' }
   ],
   demo: { type: 'expense' },
   faqs: [
-    { q: 'Kya expense tenant ke bill me add ho jaata hai?', a: 'Nahi. Expense records rent bills se bilkul alag hain. ₹1,500 ka plumbing repair tenant ke bill me apne aap ₹1,500 nahi jodta. Agar charge karna hai to bill me alag se daalna hoga.' },
-    { q: 'Staff ki salary bhi isme?', a: 'Haan — "Staff" category me. Har mahine repeat karne ka option bhi hai.' }
+    { q: 'Does an expense get added to the tenant\'s bill?', a: 'No. Expense records are entirely separate from rent bills. A repair you pay for does not automatically appear as a charge to the tenant. If you intend to recharge it, you add it to the bill deliberately.' },
+    { q: 'Can I track staff wages here?', a: 'Yes, under the Staff category, with an option to repeat it monthly.' }
   ],
   related: ['owner-payouts', 'reports-invoices', 'owner-dashboard']
 },
@@ -196,44 +200,45 @@ module.exports = [
   name: 'Owner Split & Payouts',
   group: 'money',
   icon: 'fa-money-bill-transfer',
-  tagline: 'Do owner hain? Rent apne aap percentage ke hisaab se bat jaayega.',
+  tagline: 'More than one owner? Rent divides itself by the percentages you set.',
+  hi: { name: 'ओनर स्प्लिट और पेआउट', tagline: 'दो मालिक हैं? किराया अपने आप प्रतिशत के हिसाब से बंट जाएगा।' },
   personas: ['landlord', 'rental-broker', 'builder'],
   problem: {
-    title: 'Bhaiyon ke beech property ka hisaab rishte kharab karta hai',
-    body: 'Ek flat, do bhai. Rent ek ke account me aata hai, phir aadha dusre ko dena hota hai. Repair ka kharcha kisne kiya, maintenance kisne bhara — har mahine wahi hisaab, aur har mahine thodi kadwahat.',
+    title: 'Jointly-owned property is where family relationships go to die',
+    body: 'One property, two siblings. Rent lands in one account and half has to move to the other. Who paid for the repair, who covered the maintenance — the same reckoning every month, and a little more resentment each time.',
     bullets: [
-      'Rent ek account me, batwara manually',
-      'Kharcha kisne kiya, uska adjustment bhool jaata hai',
-      'Koi statement nahi hota jo dono dekh sakein'
+      'Rent arrives in one account and is divided by hand',
+      'Adjustments for who paid what get forgotten',
+      'There is no statement both parties can look at together'
     ]
   },
   solution: {
-    title: 'Percentage set karo, hisaab apne aap',
-    body: 'Har property pe owners aur unka percentage set kar do. Rent aate hi split calculate ho jaata hai. Kharcha jisne kiya uska adjustment apne aap. Har owner ko apna monthly statement milta hai — same numbers, dono taraf.'
+    title: 'Set the percentages once and let the arithmetic happen',
+    body: 'Record the owners and their shares against each property. When rent is recorded, the split is calculated. Whoever paid a cost is credited automatically. Each owner gets their own monthly statement — identical numbers on both sides.'
   },
   outcomes: [
-    { metric: 'Auto split', label: 'Percentage ke hisaab se' },
-    { metric: 'Expense adjust', label: 'Jisne kharcha kiya, usko credit' },
-    { metric: 'Statement', label: 'Har owner ko apna, har mahine' }
+    { metric: 'Auto split', label: 'By the percentages you configured' },
+    { metric: 'Costs adjusted', label: 'Whoever paid is credited' },
+    { metric: 'Statements', label: 'One per owner, every month' }
   ],
   steps: [
-    { title: 'Owners add karo', body: 'Property pe kitne owner, kiska kitna percentage.' },
-    { title: 'Rent split', body: 'Rent record hote hi har owner ka share calculate.' },
-    { title: 'Expense adjust', body: 'Jisne kharcha kiya uske share me credit, baaki ke share me deduct.' },
-    { title: 'Payout statement', body: 'Mahine ke end me har owner ko clean statement — kitna banta hai.' }
+    { title: 'Add the owners', body: 'How many owners the property has and what share each holds.' },
+    { title: 'Split the rent', body: 'Each owner\'s share is calculated as soon as a payment is recorded.' },
+    { title: 'Adjust for costs', body: 'Whoever paid is credited; the others are debited their share.' },
+    { title: 'Issue the statement', body: 'A clean monthly statement per owner showing exactly what they are due.' }
   ],
   capabilities: [
-    { icon: 'fa-percent', title: 'Custom percentage', body: '50-50, 60-40, teen owner — jo bhi.' },
-    { icon: 'fa-calculator', title: 'Auto calculation', body: 'Har payment pe split turant.' },
-    { icon: 'fa-right-left', title: 'Expense adjustment', body: 'Kharcha karne wale ko apne aap credit.' },
-    { icon: 'fa-file-invoice', title: 'Monthly statement', body: 'Har owner ko PDF, same numbers.' },
-    { icon: 'fa-clock-rotate-left', title: 'Payout history', body: 'Kab kitna diya, poora record.' },
-    { icon: 'fa-user-lock', title: 'Owner login', body: 'Har owner sirf apna share dekhta hai.' }
+    { icon: 'fa-percent', title: 'Custom percentages', body: 'Equal, uneven, three owners — whatever the arrangement is.' },
+    { icon: 'fa-calculator', title: 'Automatic calculation', body: 'Split applied the moment a payment lands.' },
+    { icon: 'fa-right-left', title: 'Cost adjustments', body: 'Whoever paid is credited automatically.' },
+    { icon: 'fa-file-invoice', title: 'Monthly statements', body: 'A PDF per owner, from the same set of numbers.' },
+    { icon: 'fa-clock-rotate-left', title: 'Payout history', body: 'Who was paid what, and when.' },
+    { icon: 'fa-user-lock', title: 'Owner login', body: 'Each owner sees only their own share.' }
   ],
   demo: { type: 'payout' },
   faqs: [
-    { q: 'Paisa platform transfer karta hai?', a: 'Nahi. Platform hisaab karta hai aur statement banata hai. Transfer aap apne bank/UPI se karte ho, phir record kar dete ho.' },
-    { q: 'Percentage beech saal me badle to?', a: 'Nayi percentage agle mahine se lagti hai. Purane mahine ka hisaab waise ka waisa rehta hai.' }
+    { q: 'Does the platform move the money?', a: 'No. The platform does the arithmetic and produces the statement. You transfer from your own bank, then record it.' },
+    { q: 'What if the percentages change mid-year?', a: 'New percentages apply from the following month. Past months stay exactly as they were.' }
   ],
   related: ['expense-tracker', 'owner-dashboard', 'reports-invoices']
 }

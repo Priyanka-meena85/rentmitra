@@ -29,7 +29,20 @@ function makeNode(id) {
     querySelectorAll: () => [], querySelector: () => null,
     scrollIntoView() {}, focus() {}, insertAdjacentHTML() {}
   };
+  // The shell replaces each slot with a stable container it can re-render
+  // into (needed for language switching). Mirror that here: when the slot is
+  // replaced, keep pointing at the replacement so we read its innerHTML.
+  node.parentNode = {
+    replaceChild(fresh, old) { node.replacedBy = fresh; }
+  };
   return node;
+}
+
+// Markup for a slot ends up on the node that replaced it.
+function rendered(slot) {
+  if (!slot) return '';
+  const target = slot.replacedBy || slot;
+  return target.innerHTML || target.outerHTML || '';
 }
 
 const captured = {};
@@ -54,7 +67,13 @@ const sandbox = {
   navigator: { userAgent: 'node' },
   setTimeout, clearTimeout, setInterval, clearInterval,
   encodeURIComponent, decodeURIComponent, Date, Math, JSON, Number, String, Array, Object,
-  IntersectionObserver: function () { return { observe() {}, unobserve() {}, disconnect() {} }; }
+  IntersectionObserver: function () { return { observe() {}, unobserve() {}, disconnect() {} }; },
+  localStorage: {
+    _d: {},
+    getItem(k) { return Object.prototype.hasOwnProperty.call(this._d, k) ? this._d[k] : null; },
+    setItem(k, v) { this._d[k] = String(v); },
+    removeItem(k) { delete this._d[k]; }
+  }
 };
 sandbox.window = sandbox;
 sandbox.self = sandbox;
@@ -65,13 +84,14 @@ sandbox.window.scrollY = 0;
 try {
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-catalog.js'), 'utf8'), sandbox, { filename: 'rm-catalog.js' });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-i18n.js'), 'utf8'), sandbox, { filename: 'rm-i18n.js' });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-shell.js'), 'utf8'), sandbox, { filename: 'rm-shell.js' });
 } catch (e) {
   fails.push('shell threw while running: ' + e.message);
 }
 
-const header = (captured['rm-header-slot'] || {}).outerHTML || '';
-const footer = (captured['rm-footer-slot'] || {}).outerHTML || '';
+const header = rendered(captured['rm-header-slot']);
+const footer = rendered(captured['rm-footer-slot']);
 
 /* ---------- assertions on the produced markup ---------- */
 const { FEATURES } = require('../build/features');
@@ -87,7 +107,12 @@ want(header.includes('rm-nav'), 'header: no nav element');
 want(header.includes('rmMegaFeatures'), 'header: features mega-menu missing');
 want(header.includes('rmMegaSolutions'), 'header: solutions mega-menu missing');
 want(header.includes('rmMobile'), 'header: mobile nav missing');
-want(header.includes('List me nahi hai?'), 'header: promo card missing');
+// Assert on structure, not on a copy string — the copy is now translated.
+want(header.includes('rm-mega__promo'), 'header: promo card missing');
+want(header.includes('rm-promo-cta'), 'header: promo call-to-action missing');
+want(header.includes('rm-langtog'), 'header: language switcher missing');
+want(/data-lang="en"/.test(header) && /data-lang="hi"/.test(header),
+  'header: language switcher is missing a language');
 
 // every feature must be reachable from the Features mega-menu
 const missingFeatures = FEATURES.filter(f => !header.includes(f.slug + '.html'));
@@ -122,6 +147,33 @@ want(!header.includes('undefined'), 'header: contains "undefined"');
 want(!footer.includes('undefined'), 'footer: contains "undefined"');
 want(!header.includes('[object Object]'), 'header: contains [object Object]');
 
+/* ---------- language switch actually re-renders ----------
+   The switcher is only useful if flipping it rebuilds the shell in the new
+   language. Assert on a real Hindi string from the catalog, so a broken
+   re-render or a dropped translation is caught here. */
+try {
+  const RM = sandbox.window.RM;
+  if (!RM || typeof RM.setLang !== 'function') {
+    fails.push('i18n: RM.setLang is not exposed');
+  } else {
+    RM.setLang('hi');
+    const hiHeader = rendered(captured['rm-header-slot']);
+    want(RM.lang() === 'hi', 'i18n: language did not change to hi');
+    want(hiHeader.includes('फीचर्स'), 'i18n: nav not translated after switch (expected Hindi "Features")');
+    want(hiHeader.includes('किराएदार'), 'i18n: persona names not translated (expected Hindi "Tenants")');
+    want(hiHeader.includes('data-lang="hi"'), 'i18n: switcher lost after re-render');
+    want(/data-lang="hi"[^>]*is-on/.test(hiHeader), 'i18n: active language not marked on the switcher');
+    // every feature must still be reachable in the other language
+    const lostInHi = FEATURES.filter(f => !hiHeader.includes(f.slug + '.html'));
+    want(lostInHi.length === 0,
+      `i18n: ${lostInHi.length} feature links lost after switching language`);
+    RM.setLang('en');
+    want(RM.lang() === 'en', 'i18n: could not switch back to English');
+  }
+} catch (e) {
+  fails.push('i18n: switching language threw: ' + e.message);
+}
+
 /* ---------- run again from the site root ----------
    The shell prefixes links with '../' only inside /features/. Getting that
    wrong breaks every nav link on either the homepage or all 32 feature
@@ -143,12 +195,13 @@ rootSandbox.self = rootSandbox;
 try {
   vm.createContext(rootSandbox);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-catalog.js'), 'utf8'), rootSandbox, { filename: 'rm-catalog.js' });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-i18n.js'), 'utf8'), rootSandbox, { filename: 'rm-i18n.js' });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/rm-shell.js'), 'utf8'), rootSandbox, { filename: 'rm-shell.js' });
 } catch (e) {
   fails.push('shell threw when run from site root: ' + e.message);
 }
 
-const rootHeader = (rootCaptured['rm-header-slot'] || {}).outerHTML || '';
+const rootHeader = rendered(rootCaptured['rm-header-slot']);
 want(rootHeader.length > 2000, `root header too small (${rootHeader.length} chars)`);
 want(rootHeader.includes('features/token-lock.html'),
   'root header: feature links should be "features/<slug>.html" from the site root');

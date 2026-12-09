@@ -1,4 +1,4 @@
-/** Group: manage — Property & People Management */
+/** Group: manage — Property & Tenant Management */
 module.exports = [
 
 {
@@ -6,46 +6,47 @@ module.exports = [
   name: 'Tenant Self-Service Portal',
   group: 'manage',
   icon: 'fa-user-shield',
-  tagline: 'Bill dekho, UPI se bharo, receipt lo, complaint karo — sab khud.',
-  priority: 3,
+  tagline: 'See the bill, pay it, get the receipt, raise a complaint — without phoning anyone.',
+  hi: { name: 'टेनेंट सेल्फ-सर्विस पोर्टल', tagline: 'बिल देखें, पेमेंट करें, रसीद लें, शिकायत करें — सब खुद।' },
+  priority: 4,
   personas: ['tenant', 'pg-owner', 'landlord'],
   problem: {
-    title: 'Shift hone ke baad broker gayab ho jaata hai',
-    body: 'Chabi mil gayi, commission mil gaya, baat khatam. Ab tenant ko bill ke liye owner ko call karna padta hai, receipt kabhi milti nahi, aur geyser kharab ho to koi uthata hi nahi phone. Yahi wo jagah hai jahan har broker fail hota hai.',
+    title: 'Once you have moved in, the agent disappears',
+    body: 'Keys handed over, commission paid, conversation over. From then on the tenant has to call the owner for a bill, never receives a receipt, and when the water heater fails nobody answers the phone. This is precisely where every agent loses the relationship.',
     bullets: [
-      'Har mahine "bill bhejo" ka reminder tenant ko dena padta hai',
-      'Rent diya ya nahi — record sirf owner ke paas',
-      'Complaint ka koi ticket nahi, sirf phone call'
+      'The tenant has to chase for a bill every single month',
+      'Whether rent was paid is recorded only on the owner\'s side',
+      'Complaints have no ticket — only a phone call that may not be answered'
     ]
   },
   solution: {
-    title: 'Tenant ko apna account do',
-    body: 'Tenant OTP se login karta hai aur sab kuch khud dekhta hai — is mahine ka bill breakdown ke saath, UPI se pay karne ka option, har payment ki receipt, poori history, aur complaint raise karne ka proper ticket system photo ke saath. Owner ko phone uthana hi nahi padta.'
+    title: 'Give the tenant their own account',
+    body: 'The tenant signs in with a one-time code and handles everything themselves: this month\'s bill with its full breakdown, a way to pay it, a receipt for every payment, the complete history, and a proper ticketing system for complaints with photos attached. The owner stops having to answer the phone at all.'
   },
   outcomes: [
-    { metric: '24x7', label: 'Bill aur receipt, bina phone kiye' },
-    { metric: 'Photo', label: 'Ke saath complaint ticket' },
-    { metric: '70%', label: 'Kam "bill bhejo" wale calls' }
+    { metric: 'Always on', label: 'Bills and receipts without making a call' },
+    { metric: 'With photos', label: 'Complaints raised as proper tickets' },
+    { metric: '70%', label: 'Fewer "please send the bill" calls' }
   ],
   steps: [
-    { title: 'OTP login', body: 'Mobile number pe OTP. Koi password yaad nahi rakhna.' },
-    { title: 'Bill dekho', body: 'Is mahine ka bill — rent, bijli (meter photo ke saath), maintenance, total.' },
-    { title: 'UPI se pay', body: 'UPI link ya QR. Payment record hote hi receipt apne aap.' },
-    { title: 'Complaint raise', body: '"Geyser kharab hai" + photo. Ticket number milta hai, status track hota hai.' }
+    { title: 'Sign in with a code', body: 'A one-time code to their mobile number. No password to remember.' },
+    { title: 'See the bill', body: 'This month\'s bill — rent, utilities with the meter photo, maintenance, total.' },
+    { title: 'Pay it', body: 'Pay by link or code. Once the payment is recorded, the receipt issues automatically.' },
+    { title: 'Raise a complaint', body: 'Describe the problem, attach a photo, get a ticket number and track its status.' }
   ],
   capabilities: [
-    { icon: 'fa-file-invoice', title: 'Monthly bill', body: 'Poora breakdown, meter photo ke saath.' },
-    { icon: 'fa-qrcode', title: 'UPI pay', body: 'QR ya link. Receipt turant.' },
-    { icon: 'fa-receipt', title: 'Receipt archive', body: 'Saari purani receipts, kabhi bhi download.' },
-    { icon: 'fa-screwdriver-wrench', title: 'Complaint with photo', body: 'Ticket number, status aur mistri ka naam.' },
-    { icon: 'fa-file-contract', title: 'My agreement', body: 'Signed agreement PDF hamesha available.' },
-    { icon: 'fa-door-open', title: 'Move-out notice', body: 'Notice portal se hi, date record ke saath.' }
+    { icon: 'fa-file-invoice', title: 'Monthly bill', body: 'The full breakdown, with the meter photo attached.' },
+    { icon: 'fa-qrcode', title: 'Pay by link or code', body: 'A receipt follows immediately.', region: 'IN' },
+    { icon: 'fa-receipt', title: 'Receipt archive', body: 'Every past receipt, downloadable at any time.' },
+    { icon: 'fa-screwdriver-wrench', title: 'Complaints with photos', body: 'Ticket number, live status and the name of who is coming.' },
+    { icon: 'fa-file-contract', title: 'My agreement', body: 'The signed PDF, permanently available.' },
+    { icon: 'fa-door-open', title: 'Notice to leave', body: 'Served through the portal, with the date on record.' }
   ],
   demo: { type: 'portal' },
   faqs: [
-    { q: 'Tenant ko app download karna padega?', a: 'Nahi. Browser me khulta hai, aur chaho to home screen pe add kar lo — app jaisa chalega.' },
-    { q: 'UPI pay karne se paisa kahan jaata hai?', a: 'Seedha owner ke UPI pe. Platform beech me paisa nahi rakhta. Payment ke baad owner confirm karta hai aur receipt ban jaati hai.' },
-    { q: 'Purane tenants ko kaise add karein?', a: 'Tenant ka number daal do, unko link WhatsApp pe chala jaayega. OTP daal ke woh apna portal khol lenge.' }
+    { q: 'Does the tenant need to install an app?', a: 'No. It opens in a browser, and can be added to a home screen to behave like an app.' },
+    { q: 'Where does the money go when they pay?', a: 'Straight to the owner. The platform never holds funds in between. The owner confirms receipt and the receipt is issued.' },
+    { q: 'How do I bring existing tenants onto this?', a: 'Enter their number and they receive a link. One code later, their portal is open.' }
   ],
   related: ['rent-collection', 'maintenance-desk', 'whatsapp-automation']
 },
@@ -55,92 +56,94 @@ module.exports = [
   name: 'Owner Dashboard',
   group: 'manage',
   icon: 'fa-gauge-high',
-  tagline: 'Saare flats ka rent status, vacancy ka nuksaan aur next action — ek screen.',
+  tagline: 'Rent status across every property, what vacancy is costing, and the next thing to do.',
+  hi: { name: 'ओनर डैशबोर्ड', tagline: 'सभी प्रॉपर्टी का रेंट स्टेटस, खाली रहने का नुकसान और अगला कदम — एक स्क्रीन पर।' },
   personas: ['landlord', 'builder', 'pg-owner', 'rental-broker'],
   problem: {
-    title: 'Owner ko apni hi property ka status nahi pata',
-    body: '5 flat hain. Kaunsa khali hai, kis se rent aana baaki hai, is mahine total kitna aaya — ye jaanne ke liye owner ko broker ko call karna padta hai. Aur broker ka jawab hamesha "ho jaayega sir".',
+    title: 'Owners cannot see the status of their own property',
+    body: 'Five properties. Which is empty, who still owes, what came in this month — to find out, the owner has to ring the agent. And the answer is always a reassuring noise rather than a number.',
     bullets: [
-      'Khali flat ka nuksaan dikhta hi nahi, isliye urgency nahi hoti',
-      'Mahine ka total collection kabhi exact pata nahi',
-      'Kaunsa agreement kab khatam ho raha hai, yaad nahi'
+      'The cost of an empty property is invisible, so nothing feels urgent',
+      'The month\'s total collection is never known exactly',
+      'Nobody remembers which agreement expires when'
     ]
   },
   solution: {
-    title: 'Numbers aur next action, dono ek jagah',
-    body: 'Dashboard pe collected, expected, pending aur overdue — chaar bade number. Neeche vacancy alert jo sirf rota nahi, solution deta hai: "Flat 302, 15 din khali, ₹6,000 ka nuksaan — rent ₹500 kam karo, 3 din me bhar jaayega". Aur har alert pe ek button jo woh kaam kar deta hai.'
+    title: 'The numbers and the next action, together',
+    body: 'Four large figures: collected, expected, pending and overdue. Below them, vacancy alerts that do more than complain — "Unit 302, empty 15 days, costing you this much; drop the rent slightly and it fills in about three days". And every alert carries a button that actually does the thing.'
   },
   outcomes: [
-    { metric: '4 number', label: 'Collected, expected, pending, overdue' },
-    { metric: '₹6,000', label: 'Vacancy ka nuksaan, rupay me' },
-    { metric: 'Action', label: 'Har alert pe ek button' }
+    { metric: '4 figures', label: 'Collected, expected, pending, overdue' },
+    { metric: 'In money', label: 'What vacancy is costing, as a real number' },
+    { metric: 'Actionable', label: 'A button on every alert' }
   ],
   steps: [
-    { title: 'Sab kuch ek screen', body: 'Properties, tenants, is mahine ka collection — scroll kiye bina.' },
-    { title: 'Vacancy nuksaan', body: 'Khali flat ka daily loss rupay me. Dard dikhega to action hoga.' },
-    { title: 'Smart suggestion', body: 'Price intelligence se concrete suggestion, "thoda kam karo" nahi.' },
-    { title: 'One-tap action', body: 'Rent update, reminder bhejo, listing boost — sab wahin se.' }
+    { title: 'Everything on one screen', body: 'Properties, tenants and this month\'s collection, without scrolling.' },
+    { title: 'See the cost of vacancy', body: 'Daily loss on an empty property, in money. Visible pain produces action.' },
+    { title: 'Get a real suggestion', body: 'A concrete figure drawn from market data, not "maybe lower it".' },
+    { title: 'Act in one tap', body: 'Update the rent, send a reminder, promote the listing — from the same screen.' }
   ],
   capabilities: [
-    { icon: 'fa-chart-simple', title: 'Collection summary', body: 'Chaar number jo roz dekhne chahiye.' },
-    { icon: 'fa-house-circle-exclamation', title: 'Vacancy loss alert', body: 'Khali din × rent = nuksaan, rupay me.' },
-    { icon: 'fa-lightbulb', title: 'Price suggestion', body: 'Concrete number, market data se.' },
-    { icon: 'fa-building', title: 'Multi-property', body: 'Plan ke hisaab se kai properties.' },
-    { icon: 'fa-calendar-xmark', title: 'Agreement expiry', body: 'Kaunsa agreement kab khatam, 30 din pehle.' },
-    { icon: 'fa-bolt', title: 'Quick actions', body: 'Reminder, rent update, boost — ek tap.' }
+    { icon: 'fa-chart-simple', title: 'Collection summary', body: 'Four numbers worth looking at every day.' },
+    { icon: 'fa-house-circle-exclamation', title: 'Vacancy loss alerts', body: 'Empty days multiplied by rent, expressed in money.' },
+    { icon: 'fa-lightbulb', title: 'Price suggestions', body: 'A specific figure, derived from market data.' },
+    { icon: 'fa-building', title: 'Multiple properties', body: 'As many as your plan allows.' },
+    { icon: 'fa-calendar-xmark', title: 'Agreement expiry', body: 'Which ends when, flagged 30 days ahead.' },
+    { icon: 'fa-bolt', title: 'Quick actions', body: 'Reminders, rent updates and promotion in one tap.' }
   ],
   demo: { type: 'dashboard' },
   faqs: [
-    { q: 'Owner aur broker dono ko dashboard milta hai?', a: 'Haan, par alag. Owner ko apni properties, broker ko saari managed properties plus leads aur commission.' },
-    { q: 'Vacancy loss kaise calculate hota hai?', a: 'Khali din × (monthly rent / 30). Simple, aur isi liye bharosemand.' }
+    { q: 'Do owners and agents get the same dashboard?', a: 'No — owners see their own properties; agents see everything they manage, plus leads and commission.' },
+    { q: 'How is vacancy loss calculated?', a: 'Empty days multiplied by the daily rent. Simple, which is exactly why it is trusted.' }
   ],
   related: ['vacancy-intelligence', 'rent-collection', 'owner-payouts']
 },
 
 {
   slug: 'pg-bed-management',
-  name: 'PG Floor, Room & Bed Management',
+  name: 'Floor, Room & Bed Management',
   group: 'manage',
   icon: 'fa-bed',
-  tagline: 'Property → Floor → Room → Bed. Har bed ka apna tenant, rent aur due date.',
+  tagline: 'Property, floor, room, bed. Each bed with its own resident, rent and due date.',
+  hi: { name: 'फ्लोर, रूम और बेड मैनेजमेंट', tagline: 'प्रॉपर्टी → फ्लोर → रूम → बेड। हर बेड का अपना किराएदार और ड्यू डेट।' },
   personas: ['pg-owner', 'builder', 'rental-broker'],
   problem: {
-    title: 'PG ka hisaab flat wale software me fit hi nahi hota',
-    body: 'Normal rental software ek flat = ek tenant maanta hai. PG me ek room me 3 bed hain, teeno ka rent alag, teeno ki due date alag, aur ek bed khali hai. Excel me ye sab karna roz ka 2 ghanta kaam hai.',
+    title: 'Shared accommodation does not fit software built for whole units',
+    body: 'Conventional rental software assumes one property equals one tenant. In co-living a room holds three beds, each with a different rent and a different due date, and one of them is empty. Doing that in a spreadsheet is a two-hour job every day.',
     bullets: [
-      'Ek room, teen tenant — software sambhal nahi paata',
-      'Kaunsa bed khali hai, ye sirf yaad me rehta hai',
-      'Bed badalne pe poora hisaab gadbad'
+      'One room, three residents — most software cannot represent it',
+      'Which bed is free exists only in somebody\'s memory',
+      'Moving someone between beds breaks the accounting'
     ]
   },
   solution: {
-    title: 'Bed ko hi unit maano',
-    body: 'Property ke andar floor, floor ke andar room, room ke andar bed. Har bed ka apna tenant, rent, due date aur status — occupied, vacant ya notice period. Ek screen pe poore PG ka occupancy grid. Tenant bed badle to history maintain rehti hai.'
+    title: 'Treat the bed as the unit',
+    body: 'Floors within a property, rooms within a floor, beds within a room. Each bed has its own resident, rent, due date and status — occupied, vacant or on notice. One screen shows the occupancy grid for the whole building. When someone changes bed, the history follows them.'
   },
   outcomes: [
-    { metric: '4 level', label: 'Property → Floor → Room → Bed' },
-    { metric: 'Grid view', label: 'Poora PG ek nazar me' },
-    { metric: 'History', label: 'Har bed ka poora allotment record' }
+    { metric: '4 levels', label: 'Property, floor, room, bed' },
+    { metric: 'Grid view', label: 'The whole building at a glance' },
+    { metric: 'History', label: 'A complete allotment record per bed' }
   ],
   steps: [
-    { title: 'Structure banao', body: 'Property add karo, floors add karo, rooms add karo, har room me beds.' },
-    { title: 'Tenant allot', body: 'Tenant add karte waqt hi bed assign. Ek tenant ko do kamre bhi de sakte ho.' },
-    { title: 'Occupancy dekho', body: 'Grid pe green occupied, grey vacant, yellow notice period.' },
-    { title: 'Shift & history', body: 'Bed badla? Ek drag. Purana record history me safe.' }
+    { title: 'Build the structure', body: 'Add the property, its floors, the rooms, and the beds in each room.' },
+    { title: 'Allot a resident', body: 'Assign the bed as you add them. One person can hold more than one.' },
+    { title: 'Read the occupancy', body: 'The grid colour-codes occupied, vacant and on-notice.' },
+    { title: 'Move and keep history', body: 'Changing bed is a drag. The previous record stays intact.' }
   ],
   capabilities: [
-    { icon: 'fa-sitemap', title: '4-level hierarchy', body: 'Floor optional hai — chhote PG ke liye skip karo.' },
-    { icon: 'fa-table-cells', title: 'Occupancy grid', body: 'Occupied, vacant, notice — colour coded.' },
-    { icon: 'fa-user-plus', title: 'Bed allotment', body: 'Tenant aur uska pehla allotment ek saath save.' },
-    { icon: 'fa-shuffle', title: 'Room change', body: 'Bed shift, history intact.' },
-    { icon: 'fa-door-closed', title: 'Whole room option', body: 'Chaho to poora kamra ek tenant ko.' },
-    { icon: 'fa-chart-pie', title: 'Occupancy %', body: 'Kitna bhara, kitna khali — live.' }
+    { icon: 'fa-sitemap', title: 'Four-level hierarchy', body: 'Floors are optional — skip them in smaller buildings.' },
+    { icon: 'fa-table-cells', title: 'Occupancy grid', body: 'Occupied, vacant and on notice, colour coded.' },
+    { icon: 'fa-user-plus', title: 'Bed allotment', body: 'Resident and first allotment saved together.' },
+    { icon: 'fa-shuffle', title: 'Room changes', body: 'Move a bed without losing the history.' },
+    { icon: 'fa-door-closed', title: 'Whole-room option', body: 'Let an entire room to one person where you prefer.' },
+    { icon: 'fa-chart-pie', title: 'Live occupancy rate', body: 'How full you are, right now.' }
   ],
   demo: { type: 'beds' },
   faqs: [
-    { q: 'Floor zaroori hai?', a: 'Nahi, optional. Chhote PG me seedha property → room → bed chalega.' },
-    { q: 'Ek tenant ko do bed de sakte hain?', a: 'Haan. Ek tenant ke saath kai allotments jud sakti hain, bill combine ya alag.' },
-    { q: 'Kitni properties manage kar sakte hain?', a: 'Plan pe depend. Starter me 1, Basic me 3, Pro me 10, Business me unlimited.' }
+    { q: 'Are floors mandatory?', a: 'No, they are optional. A smaller building can go straight from property to room to bed.' },
+    { q: 'Can one resident hold two beds?', a: 'Yes. Multiple allotments attach to one person, billed together or separately.' },
+    { q: 'How many properties can I manage?', a: 'It depends on the plan, from a single property on Starter up to unlimited on Business.' }
   ],
   related: ['monthly-billing', 'vacate-management', 'electricity-billing']
 },
@@ -150,44 +153,45 @@ module.exports = [
   name: 'Maintenance & Complaint Desk',
   group: 'manage',
   icon: 'fa-screwdriver-wrench',
-  tagline: 'Complaint se ticket, ticket se mistri, mistri se photo proof.',
+  tagline: 'Complaint to ticket, ticket to tradesperson, tradesperson to photographic proof.',
+  hi: { name: 'मेंटेनेंस और शिकायत डेस्क', tagline: 'शिकायत से टिकट, टिकट से मिस्त्री, मिस्त्री से फोटो प्रूफ।' },
   personas: ['landlord', 'pg-owner', 'builder', 'tenant'],
   problem: {
-    title: 'Complaint phone pe aati hai aur phone pe hi mar jaati hai',
-    body: 'Tenant call karta hai "nal tapak raha hai". Owner bolta hai "dekhta hoon". Teen din baad tenant dobara call karta hai. Koi record nahi, koi accountability nahi, aur dono ka mood kharab.',
+    title: 'Complaints arrive by phone and die by phone',
+    body: 'The tenant rings about a dripping tap. The owner says they will look into it. Three days later the tenant rings again. No record, no accountability, and both people now in a worse mood.',
     bullets: [
-      'Complaint ka koi number nahi, isliye follow-up mushkil',
-      'Mistri ko bhejna, uska paisa, uska kaam — sab unorganized',
-      'Kaam hua ya nahi, iska koi proof nahi'
+      'A complaint has no reference, so following up is awkward',
+      'Dispatching a tradesperson, paying them and checking the work is all improvised',
+      'There is no evidence the job was ever actually done'
     ]
   },
   solution: {
-    title: 'Har complaint ek ticket, har ticket ka anjaam',
-    body: 'Tenant portal se complaint + photo. Ticket number turant. Owner category dekhkar mistri assign karta hai — plumber, electrician, carpenter. Mistri ka naam aur number tenant ko dikhta hai. Kaam khatam hone pe after-photo, aur kharcha apne aap expense tracker me.'
+    title: 'Every complaint a ticket, every ticket an outcome',
+    body: 'The tenant raises it from their portal with a photo and gets a ticket number immediately. The owner assigns a tradesperson by category, and the tenant sees who is coming and how to reach them. When the work is done, an after-photo closes the ticket and the cost lands in the expense tracker on its own.'
   },
   outcomes: [
-    { metric: 'TKT-401', label: 'Har complaint ka apna number' },
-    { metric: 'Before/After', label: 'Photo proof dono taraf' },
-    { metric: 'Auto', label: 'Kharcha expense tracker me' }
+    { metric: 'Referenced', label: 'Every complaint gets its own number' },
+    { metric: 'Before/after', label: 'Photographic proof on both sides' },
+    { metric: 'Automatic', label: 'The cost reaches the expense tracker by itself' }
   ],
   steps: [
-    { title: 'Complaint + photo', body: 'Tenant portal se issue aur photo. Ticket number turant.' },
-    { title: 'Mistri assign', body: 'Category ke hisaab se mistri. Uska naam aur number tenant ko.' },
-    { title: 'Kaam aur proof', body: 'Kaam khatam, after-photo upload, ticket close.' },
-    { title: 'Kharcha record', body: 'Mistri ka paisa apne aap expense me, sahi property ke under.' }
+    { title: 'Raise it with a photo', body: 'The issue and an image, from the portal. A ticket number is issued at once.' },
+    { title: 'Assign a tradesperson', body: 'By category. Their name and number go to the tenant.' },
+    { title: 'Do the work, prove it', body: 'An after-photo is uploaded and the ticket closes.' },
+    { title: 'Record the cost', body: 'The payment flows into expenses against the correct property.' }
   ],
   capabilities: [
-    { icon: 'fa-ticket', title: 'Ticket system', body: 'Number, status aur history har complaint ka.' },
-    { icon: 'fa-image', title: 'Photo before/after', body: 'Proof dono taraf se.' },
-    { icon: 'fa-user-gear', title: 'Mistri directory', body: 'Plumber, electrician, carpenter — saved contacts.' },
-    { icon: 'fa-stopwatch', title: 'Response time', body: 'Kitni der me solve hua, owner score pe asar.' },
-    { icon: 'fa-wallet', title: 'Auto expense', body: 'Repair kharcha seedha expense tracker me.' },
-    { icon: 'fa-bell', title: 'Status updates', body: 'Tenant ko har step pe WhatsApp.' }
+    { icon: 'fa-ticket', title: 'Ticketing', body: 'A number, a status and a history for every complaint.' },
+    { icon: 'fa-image', title: 'Before and after photos', body: 'Evidence from both sides.' },
+    { icon: 'fa-user-gear', title: 'Tradesperson directory', body: 'Plumbers, electricians and carpenters, saved.' },
+    { icon: 'fa-stopwatch', title: 'Response time', body: 'How long resolution took, feeding the owner\'s score.' },
+    { icon: 'fa-wallet', title: 'Automatic expense', body: 'Repair costs go straight into the tracker.' },
+    { icon: 'fa-bell', title: 'Status updates', body: 'The tenant is messaged at every step.' }
   ],
   demo: { type: 'tickets' },
   faqs: [
-    { q: 'Mistri ko bhi login milega?', a: 'Abhi mistri ko WhatsApp pe ticket details jaate hain. Alag login Pro plan me aa raha hai.' },
-    { q: 'Kharcha tenant se lena ho to?', a: 'Ticket close karte waqt "tenant chargeable" mark karo — woh amount agle bill me line item ban jaayega.' }
+    { q: 'Do tradespeople get a login?', a: 'Right now they receive ticket details by message. A dedicated login is coming on the Pro plan.' },
+    { q: 'What if the tenant should pay for the repair?', a: 'Mark the ticket as chargeable when closing it, and the amount becomes a line item on their next bill.' }
   ],
   related: ['tenant-portal', 'expense-tracker', 'trust-score']
 },
@@ -197,44 +201,45 @@ module.exports = [
   name: 'Vacate & End of Stay',
   group: 'manage',
   icon: 'fa-door-open',
-  tagline: 'Notice, final settlement, deposit refund — aur record hamesha safe.',
+  tagline: 'Notice, final settlement, deposit return — and the record kept permanently.',
+  hi: { name: 'वेकेट और स्टे का अंत', tagline: 'नोटिस, फाइनल सेटलमेंट, डिपॉज़िट रिफंड — और रिकॉर्ड हमेशा सुरक्षित।' },
   personas: ['landlord', 'pg-owner', 'tenant', 'rental-broker'],
   problem: {
-    title: 'Tenant nikal gaya, hisaab adhoora reh gaya',
-    body: 'Notice zubani diya gaya. Final bijli ka bill baad me aaya. Deposit me se kitna katna hai, ispe do hafte ki behas. Aur jab tenant chala jaata hai to uska record software se gaayab — par purane bills ki zarurat kabhi bhi pad sakti hai.',
+    title: 'The tenant leaves and the accounting never finishes',
+    body: 'Notice was given verbally. The final utility bill arrived afterwards. How much to withhold from the deposit takes two weeks to argue about. And once the tenant is gone, their record vanishes from the software — even though old bills can be needed at any time.',
     bullets: [
-      'Notice period ka exact calculation hamesha vivad',
-      'Final bijli reading kisi ne li hi nahi',
-      'Purane tenant ka record delete ho jaata hai'
+      'Calculating the notice period exactly is always contested',
+      'Nobody took the final meter reading',
+      'Past tenants\' records get deleted along with their account'
     ]
   },
   solution: {
-    title: 'Vacate ko ek proper process banao',
-    body: 'Notice portal se, date record ke saath. Notice period apne aap calculate. Move-out checklist se final meter reading aur condition photos. Deposit settlement line-by-line — kya kata aur kyun. Tenant nikal jaane ke baad uska record read-only history me chala jaata hai, delete nahi hota.'
+    title: 'Make leaving a proper process',
+    body: 'Notice is served through the portal with the date recorded, and the period calculates itself. The move-out checklist captures the final meter reading and condition photos. Deposit settlement is itemised — what was withheld and why. Afterwards the tenant moves into read-only history rather than being deleted.'
   },
   outcomes: [
-    { metric: 'Dated notice', label: 'Zubani nahi, record ke saath' },
-    { metric: 'Line by line', label: 'Deposit settlement, proof ke saath' },
-    { metric: 'Read-only', label: 'History hamesha available' }
+    { metric: 'Dated notice', label: 'On record, not spoken' },
+    { metric: 'Itemised', label: 'Deposit settlement, with evidence' },
+    { metric: 'Read-only', label: 'History that stays available' }
   ],
   steps: [
-    { title: 'Notice', body: 'Tenant portal se notice. Date lock. Notice period apne aap.' },
-    { title: 'Move-out checklist', body: 'Final meter reading, condition photos, chabi wapsi.' },
-    { title: 'Final settlement', body: 'Pending rent, final bijli, damages — sab ek statement me.' },
-    { title: 'Archive', body: 'Tenant main list se hat ke read-only history me. Purane bills available rehte hain.' }
+    { title: 'Serve notice', body: 'From the portal. The date locks and the period calculates automatically.' },
+    { title: 'Run the checklist', body: 'Final meter reading, condition photos, keys returned.' },
+    { title: 'Settle up', body: 'Outstanding rent, final utilities and damages in one statement.' },
+    { title: 'Archive', body: 'The tenant moves out of the active list into read-only history. Old bills stay reachable.' }
   ],
   capabilities: [
-    { icon: 'fa-calendar-day', title: 'Dated notice', body: 'Notice period auto-calculate.' },
-    { icon: 'fa-gauge', title: 'Final meter reading', body: 'Last bill ka hisaab saaf.' },
-    { icon: 'fa-images', title: 'Condition compare', body: 'Move-in ki photos ke saath side-by-side.' },
-    { icon: 'fa-file-invoice-dollar', title: 'Settlement statement', body: 'Har deduction ka kaaran likha.' },
-    { icon: 'fa-box-archive', title: 'Read-only history', body: 'Tenant gaya, record nahi.' },
-    { icon: 'fa-bed', title: 'Bed turant vacant', body: 'Vacate hote hi bed listing me available.' }
+    { icon: 'fa-calendar-day', title: 'Dated notice', body: 'With the period calculated for you.' },
+    { icon: 'fa-gauge', title: 'Final meter reading', body: 'So the closing bill is unambiguous.' },
+    { icon: 'fa-images', title: 'Condition comparison', body: 'Side by side with the move-in photos.' },
+    { icon: 'fa-file-invoice-dollar', title: 'Settlement statement', body: 'A reason recorded against every deduction.' },
+    { icon: 'fa-box-archive', title: 'Read-only history', body: 'The tenant leaves; the record does not.' },
+    { icon: 'fa-bed', title: 'Instant availability', body: 'The bed or unit returns to the listing on vacate.' }
   ],
   demo: { type: 'vacate' },
   faqs: [
-    { q: 'Tenant delete kar dein to purane bills chale jaayenge?', a: 'Nahi. Saari active stays end hone ke baad tenant main list se read-only history me jaata hai. Purane billing records available rehte hain.' },
-    { q: 'Notice period kitna default hai?', a: '1 mahina default, par aap har agreement me alag set kar sakte ho.' }
+    { q: 'If I delete a tenant, do their old bills go too?', a: 'No. Once all active stays end, the tenant moves from the main list into read-only history, and the billing records stay available.' },
+    { q: 'What is the default notice period?', a: 'One month, and you can set it per agreement.' }
   ],
   related: ['move-in-checklist', 'pg-bed-management', 'trust-score']
 },
@@ -244,45 +249,47 @@ module.exports = [
   name: 'Owner Self-Listing in 2 Minutes',
   group: 'manage',
   icon: 'fa-plus',
-  tagline: 'Owner khud photo daale, rent daale, verify ho — listing live.',
-  priority: 5,
+  tagline: 'The owner adds the photos and the rent, you verify it, the listing goes live.',
+  hi: { name: '2 मिनट में ओनर सेल्फ-लिस्टिंग', tagline: 'मालिक खुद फोटो और किराया डालें, वेरिफिकेशन के बाद लिस्टिंग लाइव।' },
+  priority: 1,
   personas: ['landlord', 'rental-broker', 'pg-owner'],
   problem: {
-    title: '50 listing se aage nahi badh sakte',
-    body: 'Abhi har listing agent khud banata hai — photo kheencho, details likho, upload karo. Ek listing me 40 minute. Isi wajah se platform pe 50 listing hain, 500 nahi. Aur jitni kam listings, utne kam tenants.',
+    title: 'You cannot grow past a few dozen listings',
+    body: 'Today every listing is built by an agent — take the photos, write the details, upload it. Around forty minutes each. That is precisely why the platform has fifty listings rather than five hundred. And fewer listings means fewer renters, which means fewer listings.',
     bullets: [
-      'Har listing agent ke time pe depend karti hai',
-      'Owner chahta bhi hai to khud list nahi kar sakta',
-      'Growth agent ki capacity pe atak jaati hai'
+      'Every listing depends on an agent having time',
+      'An owner who wants to list cannot do it themselves',
+      'Growth is capped by one team\'s capacity'
     ]
   },
   solution: {
-    title: 'Owner ko khud listing banane do',
-    body: 'Owner link kholta hai, 4 photo daalta hai, rent aur basic details bharta hai — 2 minute. Listing "Pending Verification" me chali jaati hai. Agent verify karke live kar deta hai. Agent ka kaam 40 minute se 5 minute pe aa jaata hai, aur listings 10x ho sakti hain.'
+    title: 'Let owners create the listing themselves',
+    body: 'The owner opens a link, adds four photos, fills in the rent and the basics — two minutes. The listing enters a "Pending Verification" queue and an agent checks it before it goes live. Agent effort drops from forty minutes to five, and listing capacity goes up roughly tenfold. This is the single highest-leverage feature on the platform: everything else improves how well visitors convert, but this one changes how many visitors there are to convert.'
   },
   outcomes: [
-    { metric: '2 minute', label: 'Owner ka time' },
-    { metric: '5 minute', label: 'Agent ka verification' },
+    { metric: '2 minutes', label: 'Of the owner\'s time' },
+    { metric: '5 minutes', label: 'Of agent verification' },
     { metric: '10x', label: 'Listing capacity' }
   ],
   steps: [
-    { title: 'Link kholo', body: 'WhatsApp pe link. Browser me khulta hai, koi app nahi.' },
-    { title: 'Photo + details', body: '4 photo, rent, deposit, BHK, allowed-for policy. Bas.' },
-    { title: 'Submit', body: 'Listing "Pending Verification" me. Owner ko status dikhta hai.' },
-    { title: 'Agent verify', body: 'Agent visit karke verify karta hai, listing live ho jaati hai.' }
+    { title: 'Open the link', body: 'Sent by message, opens in a browser. No app involved.' },
+    { title: 'Photos and details', body: 'Four photos, rent, deposit, size and occupancy policy. That is all.' },
+    { title: 'Submit', body: 'It enters the pending queue and the owner can see its status.' },
+    { title: 'Agent verifies', body: 'An agent visits, verifies, and the listing goes live.' }
   ],
   capabilities: [
-    { icon: 'fa-link', title: 'No-app link', body: 'WhatsApp link, browser me khulta hai.' },
-    { icon: 'fa-camera', title: 'Guided photos', body: 'App batata hai kaunsi photo chahiye.' },
-    { icon: 'fa-wand-magic-sparkles', title: 'Smart defaults', body: 'Locality se maintenance aur deposit suggest.' },
-    { icon: 'fa-hourglass-half', title: 'Pending queue', body: 'Agent ke liye verification queue.' },
-    { icon: 'fa-rocket', title: 'Paid boost', body: '₹499 me 7 din top pe.' },
-    { icon: 'fa-pen', title: 'Owner edit', body: 'Rent ya status owner khud update kare.' }
+    { icon: 'fa-link', title: 'No app needed', body: 'A link that opens straight in the browser.' },
+    { icon: 'fa-camera', title: 'Guided photos', body: 'The form says which shots are required.' },
+    { icon: 'fa-wand-magic-sparkles', title: 'Smart defaults', body: 'Maintenance and deposit suggested from the area.' },
+    { icon: 'fa-hourglass-half', title: 'Verification queue', body: 'A clean work list for the agent.' },
+    { icon: 'fa-rocket', title: 'Paid promotion', body: 'Optional placement at the top of results for a week.' },
+    { icon: 'fa-pen', title: 'Owner edits', body: 'Owners update rent and availability themselves.' }
   ],
   demo: { type: 'listing' },
   faqs: [
-    { q: 'Owner galat info daale to?', a: 'Listing tab tak live nahi hoti jab tak agent verify na kare. Verification me hi galti pakdi jaati hai.' },
-    { q: 'Listing free hai?', a: 'Haan, basic listing free. Top pe dikhana hai to ₹499 ka 7-din boost.' }
+    { q: 'What if an owner enters something wrong?', a: 'The listing does not go live until an agent verifies it, and verification is exactly where errors get caught.' },
+    { q: 'Is listing free?', a: 'Yes, a basic listing is free. Promotion to the top of results is a separate paid option.' },
+    { q: 'Why is this the top priority?', a: 'Every other feature improves the conversion rate of the visitors you already have. This one changes how many listings exist, which raises the value of all the others at the same time — and it is the cheapest of them to build, being a form plus a verification queue with no third-party integration.' }
   ],
   related: ['verified-listings', 'owner-dashboard', 'subscription-plans']
 }

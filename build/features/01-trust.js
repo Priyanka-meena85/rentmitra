@@ -6,45 +6,46 @@ module.exports = [
   name: 'Live Verified Listings',
   group: 'trust',
   icon: 'fa-circle-check',
-  tagline: 'Har listing pe date-stamped verification photo aur verify karne wale ka naam.',
-  personas: ['tenant', 'rental-broker', 'landlord'],
+  tagline: 'Every listing carries a date-stamped verification photo and the name of the person who checked it.',
+  hi: { name: 'लाइव वेरिफाइड लिस्टिंग', tagline: 'हर लिस्टिंग पर डेट-स्टैंप्ड फोटो और वेरिफाई करने वाले का नाम।' },
+  personas: ['buyer-seller', 'tenant', 'rental-broker', 'landlord'],
   problem: {
-    title: 'Online listing pe koi bharosa nahi karta',
-    body: 'Tenant ko pata hi nahi chalta ki photo 2 saal purani hai ya flat already rent ho chuka hai. 10 me se 7 call isi baat pe band ho jaate hain — "bhai ye flat to gaya".',
+    title: 'Nobody believes an online listing any more',
+    body: 'A renter has no way to tell whether the photos are two years old or the unit was taken last month. Seven calls in ten end on that one question — "is this still available?" — and the answer is usually no.',
     bullets: [
-      'Photos edited ya kisi aur flat ki hoti hain',
-      'Listing 3 mahine purani, flat kab ka rent ho gaya',
-      'Owner asli hai ya sub-broker, confirm karne ka koi tarika nahi'
+      'Photos are edited, or belong to a different unit entirely',
+      'The listing is three months old and the property went months ago',
+      'No way to confirm whether you are talking to the owner or a sub-agent'
     ]
   },
   solution: {
-    title: 'Verification ko dikhne wala banao, likhne wala nahi',
-    body: 'Har property pe ek live verification record chipakta hai — kis din, kisne, kahan khade hokar verify kiya. Photo pe date stamp burn hota hai, isliye purani photo dobara use nahi ho sakti. Owner ka ID-verified tick alag se dikhta hai.'
+    title: 'Make verification visible, not claimed',
+    body: 'Every property carries a live verification record: who checked it, on what date, standing where. The date is burned into the photo itself, so an old image cannot be quietly reused. The owner\'s ID-verified status is shown separately, as its own check.'
   },
   outcomes: [
-    { metric: '7 din', label: 'Max verification age — uske baad badge grey' },
-    { metric: '100%', label: 'Listings pe verifier ka naam aur number' },
-    { metric: '3x', label: 'Zyada visit requests verified listings pe' }
+    { metric: '7 days', label: 'Maximum verification age before the badge greys out' },
+    { metric: '100%', label: 'Of listings show the verifier\'s name and contact' },
+    { metric: '3x', label: 'More visit requests on verified listings' }
   ],
   steps: [
-    { title: 'Site pe jaakar verify', body: 'Agent flat pe pahunchta hai, app se photo kheenchta hai. GPS aur time app khud record karta hai — manually set nahi ho sakta.' },
-    { title: 'Date stamp burn', body: 'Photo pe tareekh aur locality permanently print ho jaati hai. Crop ya reuse karne pe stamp dikhta rahega.' },
-    { title: 'Owner ID check', body: 'Owner ka Aadhaar ya RERA number ek baar verify hota hai. Uske baad uski saari listings pe verified-owner tick lag jaata hai.' },
-    { title: 'Badge expire', body: '7 din baad badge khud grey ho jaata hai aur re-verify ka reminder agent ko chala jaata hai. Purani listing silently zinda nahi rehti.' }
+    { title: 'Verify on site', body: 'The agent arrives at the property and shoots the photos in the app. GPS and timestamp are recorded by the app and cannot be set by hand.' },
+    { title: 'Burn the date in', body: 'The date and area are printed permanently into the image. Crop it or reuse it and the stamp travels with it.' },
+    { title: 'Check the owner once', body: 'The owner\'s government ID or professional registration is verified a single time. Every listing they post afterwards carries the verified-owner check.' },
+    { title: 'Let the badge expire', body: 'After seven days the badge greys out on its own and the agent gets a re-verify reminder. A stale listing cannot sit there looking fresh.' }
   ],
   capabilities: [
-    { icon: 'fa-camera', title: 'Date-stamped photos', body: 'Har photo pe burn-in tareekh. Purani photo recycle karna namumkin.' },
-    { icon: 'fa-location-dot', title: 'GPS-tagged visit', body: 'Verification tabhi count hoti hai jab agent sach me property pe ho.' },
-    { icon: 'fa-id-card', title: 'Owner ID verified', body: 'Aadhaar ya RERA ek baar, phir har listing pe tick.' },
-    { icon: 'fa-user-check', title: 'Verifier ka naam', body: 'Kisne verify kiya, uska naam, photo aur number listing pe.' },
-    { icon: 'fa-hourglass-half', title: '7-din expiry', body: 'Badge apne aap grey. Stale listing apne aap neeche.' },
-    { icon: 'fa-flag', title: 'Report listing', body: 'Tenant ek tap me galat listing report kare, 24h me review.' }
+    { icon: 'fa-camera', title: 'Date-stamped photos', body: 'A burned-in date on every image makes recycling old photos impossible.' },
+    { icon: 'fa-location-dot', title: 'GPS-tagged visit', body: 'Verification only counts when the agent was genuinely at the property.' },
+    { icon: 'fa-id-card', title: 'Owner ID verified', body: 'Verified once, then shown as a check on every listing they post.' },
+    { icon: 'fa-user-check', title: 'Named verifier', body: 'Who checked it — name, photo and contact — right on the listing.' },
+    { icon: 'fa-hourglass-half', title: 'Seven-day expiry', body: 'The badge greys out automatically and stale listings fall down the results.' },
+    { icon: 'fa-flag', title: 'Report a listing', body: 'One tap to flag something wrong, reviewed within 24 hours.' }
   ],
   demo: { type: 'verify' },
   faqs: [
-    { q: 'Agar owner Aadhaar share nahi karna chahta?', a: 'Koi dikkat nahi. Woh RERA registration, property tax receipt ya electricity bill se bhi verify kar sakta hai. Listing phir bhi live hogi — bas "ID Verified" ki jagah "Document Verified" tick aayega.' },
-    { q: 'Photo pe date stamp hata sakte hain?', a: 'Nahi. Stamp image me burn hota hai, overlay nahi hai. Isi wajah se tenant usko trust karta hai.' },
-    { q: 'Verification kitni baar karni padegi?', a: 'Jab tak flat available hai, har 7 din. Rent hote hi listing archive ho jaati hai, to re-verify ki zarurat khatam.' }
+    { q: 'What if the owner will not share a government ID?', a: 'That is fine. They can verify with a professional registration, a property tax receipt or a utility bill instead. The listing still goes live — it shows "Document Verified" rather than "ID Verified".' },
+    { q: 'Can the date stamp be removed from a photo?', a: 'No. It is burned into the image rather than drawn over it. That is precisely why renters trust it.' },
+    { q: 'How often does a property need re-verifying?', a: 'Every seven days while it is available. Once it is let or sold the listing archives itself, so re-verification stops.' }
   ],
   related: ['video-tours', 'trust-score', 'real-reviews']
 },
@@ -54,45 +55,46 @@ module.exports = [
   name: '360° & Live Video Tours',
   group: 'trust',
   icon: 'fa-video',
-  tagline: 'Ghar baithe poora flat ghoomo, ya agent ke saath live video call pe dekho.',
-  personas: ['tenant', 'rental-broker', 'resale-dealer'],
+  tagline: 'Walk the whole property from where you are, or go live on video with the agent.',
+  hi: { name: '360° और लाइव वीडियो टूर', tagline: 'घर बैठे पूरी प्रॉपर्टी देखें, या एजेंट के साथ लाइव वीडियो कॉल पर।' },
+  personas: ['tenant', 'rental-broker', 'sales-agent'],
   problem: {
-    title: 'Photo dekhkar visit, visit karke nirasha',
-    body: 'Tenant 3 ghante travel karke pahunchta hai aur 4 minute me samajh jaata hai ki ye flat uske kaam ka nahi. Agent ka din barbaad, tenant ka bharosa khatam.',
+    title: 'Book a visit from photos, waste the afternoon',
+    body: 'Someone travels three hours and works out in four minutes that the place is not for them. The agent has lost a day and the visitor has lost their patience.',
     bullets: [
-      'Wide-angle photo kamre ko dugna bada dikhati hai',
-      'Seeliyan, damp aur bahar ka view photo me kabhi nahi aata',
-      'Bachelor ko pata hi nahi chalta ki society allow karti hai ya nahi'
+      'Wide-angle photos make every room look twice its size',
+      'Damp, noise and the actual view out of the window never make it into a photo',
+      'House rules and who is allowed to live there are never on the listing'
     ]
   },
   solution: {
-    title: 'Visit se pehle hi sach dikha do',
-    body: '360° tour me tenant khud kamra ghoom ke dekhta hai — corner, chhat, bathroom, balcony se view. Aur agar phir bhi shak ho, "Live Video Tour" button dabake agent ke saath real-time call pe jo chahe dikhwa sakta hai.'
+    title: 'Show the truth before the journey',
+    body: 'A 360° tour lets people walk the rooms themselves — into corners, at the ceiling, out of the balcony. If they are still unsure, one tap on "Live Video Tour" puts them on a real-time call with the agent, who shows them whatever they ask to see.'
   },
   outcomes: [
-    { metric: '60%', label: 'Kam bekaar site visits' },
-    { metric: '4 min', label: 'Average live tour, travel zero' },
-    { metric: '2.5x', label: 'Token conversion tour dekhne ke baad' }
+    { metric: '60%', label: 'Fewer wasted site visits' },
+    { metric: '4 min', label: 'Average live tour, with no travel at all' },
+    { metric: '2.5x', label: 'Higher booking rate after a tour' }
   ],
   steps: [
-    { title: '360° capture', body: 'Agent phone ghumakar har kamre ka 360 shot leta hai. Koi special camera nahi chahiye.' },
-    { title: 'Tenant khud ghoome', body: 'Drag karke corner tak dekhe, room se room jaaye, chhat aur bahar ka view bhi.' },
-    { title: 'Live call request', body: 'Shak ho to "Live Tour" dabaye. Agent ko slot request jaati hai, confirm hote hi video call.' },
-    { title: 'Recording save', body: 'Live tour ki recording tenant ke portal me save rehti hai — baad me family ko dikhane ke liye.' }
+    { title: 'Capture in 360°', body: 'The agent turns slowly with a phone to capture each room. No special camera is needed.' },
+    { title: 'Let them explore', body: 'Visitors drag to look into corners, move room to room, and check the view and the ceiling themselves.' },
+    { title: 'Request a live call', body: 'Still unsure? One tap sends a slot request. Once the agent confirms, the video call opens.' },
+    { title: 'Keep the recording', body: 'The live tour is saved to the visitor\'s portal so they can show it to family before deciding.' }
   ],
   capabilities: [
-    { icon: 'fa-panorama', title: '360° room tour', body: 'Har kamre ka full sphere. Phone se shoot, koi hardware nahi.' },
-    { icon: 'fa-phone-volume', title: 'Live video tour', body: 'Agent ke saath real-time call — jo poochho woh dikhaye.' },
-    { icon: 'fa-clock', title: 'Slot request', body: 'Tenant apna time chune, agent confirm kare. Dono ka time bache.' },
-    { icon: 'fa-floppy-disk', title: 'Tour recording', body: 'Call ki recording portal me, family se discuss karne ke liye.' },
-    { icon: 'fa-sun', title: 'Daylight marker', body: 'Tour kis time shoot hua — subah ya shaam — saaf likha.' },
-    { icon: 'fa-share-nodes', title: 'WhatsApp share', body: 'Tour ka link seedha WhatsApp pe, bina app install kiye khulta hai.' }
+    { icon: 'fa-panorama', title: '360° room tour', body: 'A full sphere of every room, shot on a phone with no extra hardware.' },
+    { icon: 'fa-phone-volume', title: 'Live video tour', body: 'A real-time call with the agent, who shows whatever is asked.' },
+    { icon: 'fa-clock', title: 'Slot requests', body: 'The visitor picks a time, the agent confirms. Neither side waits around.' },
+    { icon: 'fa-floppy-disk', title: 'Tour recordings', body: 'Saved in the portal, ready to share with whoever else decides.' },
+    { icon: 'fa-sun', title: 'Daylight marker', body: 'The time of day the tour was shot is stated plainly.' },
+    { icon: 'fa-share-nodes', title: 'Share by link', body: 'Opens straight in a browser — no app install to see a tour.' }
   ],
   demo: { type: 'tour' },
   faqs: [
-    { q: '360 shoot karne ke liye special camera chahiye?', a: 'Nahi. Normal smartphone se ho jaata hai — app guide karta hai ki kahan khade hona hai aur kitna ghoomna hai.' },
-    { q: 'Live tour ke liye tenant ko app download karna padega?', a: 'Nahi. Link browser me khulta hai. WhatsApp pe bhejo, tap karo, call shuru.' },
-    { q: 'Internet slow ho to?', a: 'Live tour apne aap audio + slow-frame mode pe aa jaata hai, call toot ti nahi.' }
+    { q: 'Do I need a special 360 camera?', a: 'No. An ordinary smartphone is enough. The app guides the agent on where to stand and how far to turn.' },
+    { q: 'Does the visitor have to install an app for a live tour?', a: 'No. The link opens in a browser. Send it over any messaging app, tap, and the call starts.' },
+    { q: 'What happens on a slow connection?', a: 'The live tour drops automatically to audio plus low-frame video rather than cutting the call.' }
   ],
   related: ['verified-listings', 'visit-booking', 'locality-map']
 },
@@ -102,45 +104,46 @@ module.exports = [
   name: 'Tenant & Owner Trust Score',
   group: 'trust',
   icon: 'fa-star-half-stroke',
-  tagline: 'Dono taraf ka score — tenant ka bhi, owner ka bhi. Fraud apne aap kam.',
+  tagline: 'A score on both sides — the renter and the owner. Bad behaviour becomes expensive.',
+  hi: { name: 'टेनेंट और ओनर ट्रस्ट स्कोर', tagline: 'दोनों तरफ का स्कोर — किराएदार का भी, मालिक का भी।' },
   personas: ['tenant', 'landlord', 'rental-broker', 'pg-owner'],
   problem: {
-    title: 'Bharosa sirf ek taraf se maanga jaata hai',
-    body: 'Owner tenant se police verification, salary slip aur 3 reference maangta hai. Tenant ke paas owner ko parakhne ka kuch nahi — deposit wapas milega ya nahi, ye sirf dua ka maamla hai.',
+    title: 'Trust is only ever demanded in one direction',
+    body: 'Owners ask renters for background checks, proof of income and three references. Renters have no way at all to assess the owner. Whether the deposit comes back is left entirely to hope.',
     bullets: [
-      'Deposit ka 30-40% katne ka chalan aam hai',
-      'Achhe tenant ko bhi har baar zero se bharosa banana padta hai',
-      'Defaulter tenant doosri colony me aaram se ghar le leta hai'
+      'Withholding 30-40% of a deposit is common and rarely challenged',
+      'A good renter has to rebuild trust from zero at every single move',
+      'A renter who defaults simply rents somewhere else next month'
     ]
   },
   solution: {
-    title: 'Dono ka record, dono ko dikhe',
-    body: 'Tenant ka score banta hai time pe rent, flat ki halat aur notice period se. Owner ka score banta hai deposit wapsi ki speed, repair response time aur agreement honesty se. Dono scores public hain — aur isi wajah se dono behave karte hain.'
+    title: 'Record both sides, show both sides',
+    body: 'The renter\'s score comes from payment timing, the condition of the property and whether notice was given. The owner\'s score comes from how fast deposits are returned, how quickly repairs are answered and whether the agreement matched what was advertised. Both are public — which is exactly why both sides behave.'
   },
   outcomes: [
-    { metric: '2 taraf', label: 'Tenant aur Owner, dono ka score' },
-    { metric: '5 signal', label: 'Har score behind 5 measurable cheezein' },
-    { metric: '18 din', label: 'Average deposit refund, score aane ke baad' }
+    { metric: 'Both sides', label: 'Renters and owners are scored alike' },
+    { metric: '5 signals', label: 'Every score is built from five measurable events' },
+    { metric: '18 days', label: 'Average deposit return once scores are visible' }
   ],
   steps: [
-    { title: 'Behaviour record', body: 'Rent kab aaya, complaint kab solve hui, deposit kab laut — sab platform pe already record hai.' },
-    { title: 'Score calculate', body: 'Har mahine score refresh. Ek bura mahina sab kharab nahi karta — 12 mahine ka rolling average.' },
-    { title: 'Dono ko dikhe', body: 'Tenant listing pe owner ka score dekhta hai. Owner application pe tenant ka score dekhta hai.' },
-    { title: 'Dispute window', body: 'Galat rating lage to 7 din me dispute. Dono side ka proof dekhkar correction.' }
+    { title: 'Record behaviour', body: 'When rent arrived, when a complaint was resolved, when the deposit came back — all of it is already on the platform.' },
+    { title: 'Calculate monthly', body: 'Scores refresh every month on a 12-month rolling average, so one bad month does not define anyone.' },
+    { title: 'Show it both ways', body: 'Renters see the owner\'s score on the listing. Owners see the renter\'s score on the application.' },
+    { title: 'Allow disputes', body: 'A wrong rating can be disputed within seven days. Both sides submit evidence before anything is corrected.' }
   ],
   capabilities: [
-    { icon: 'fa-clock-rotate-left', title: 'On-time rent record', body: 'Kitne mahine time pe, kitne late — bina naam uchhale.' },
-    { icon: 'fa-hand-holding-dollar', title: 'Deposit refund speed', body: 'Owner ne kitne din me deposit lautaya, average dikhta hai.' },
-    { icon: 'fa-screwdriver-wrench', title: 'Repair response', body: 'Complaint se solution tak ka average time.' },
-    { icon: 'fa-broom', title: 'Property condition', body: 'Move-out inventory photos se condition rating.' },
-    { icon: 'fa-scale-balanced', title: 'Dispute window', body: '7 din ka fair window, dono taraf proof ke saath.' },
-    { icon: 'fa-shield', title: 'Portable score', body: 'Tenant apna achha score agle ghar pe le jaata hai.' }
+    { icon: 'fa-clock-rotate-left', title: 'On-time payment record', body: 'How many months on time, how many late — without naming and shaming.' },
+    { icon: 'fa-hand-holding-dollar', title: 'Deposit return speed', body: 'The owner\'s average days-to-refund, shown as a number.' },
+    { icon: 'fa-screwdriver-wrench', title: 'Repair response', body: 'Average time from complaint raised to complaint closed.' },
+    { icon: 'fa-broom', title: 'Property condition', body: 'Rated from the move-out inventory photos, not from opinion.' },
+    { icon: 'fa-scale-balanced', title: 'Dispute window', body: 'Seven fair days, with evidence required from both sides.' },
+    { icon: 'fa-shield', title: 'Portable score', body: 'A good renter carries their record to the next property.' }
   ],
   demo: { type: 'score' },
   faqs: [
-    { q: 'Naya tenant hai, score kahan se aayega?', a: 'Naya tenant "Unrated" dikhta hai, 0 nahi. Pehle 3 mahine ke baad score banna shuru hota hai, isliye nayepan ki saza nahi milti.' },
-    { q: 'Owner jaan bujh ke kam rating de to?', a: 'Rating sirf recorded events se banti hai — rent payment date, complaint log, inventory photo. Owner apni marzi se star nahi ghata sakta.' },
-    { q: 'Score dusri jagah kaam aayega?', a: 'Haan, platform ke andar har listing pe. Tenant chahe to apna score PDF nikal ke bahar bhi dikha sakta hai.' }
+    { q: 'A new renter has no history — what do they get?', a: 'They show as "Unrated", not as zero. Scoring begins after three months, so nobody is penalised simply for being new.' },
+    { q: 'What stops an owner leaving a vindictive rating?', a: 'Scores are built only from recorded events — payment dates, complaint logs, inventory photos. There is no free-text star an owner can lower at will.' },
+    { q: 'Does the score work anywhere else?', a: 'Across every listing on the platform. A renter can also export it as a PDF to show elsewhere.' }
   ],
   related: ['real-reviews', 'verified-listings', 'tenant-portal']
 },
@@ -150,45 +153,46 @@ module.exports = [
   name: 'Verified Move-in Reviews',
   group: 'trust',
   icon: 'fa-comments',
-  tagline: 'Review sirf us insaan ka jo sach me us flat me shift hua.',
+  tagline: 'Reviews only from people who actually moved in.',
+  hi: { name: 'वेरिफाइड मूव-इन रिव्यू', tagline: 'रिव्यू सिर्फ उस व्यक्ति का जो सच में वहां रहा हो।' },
   personas: ['tenant', 'rental-broker', 'landlord'],
   problem: {
-    title: 'Testimonials jo koi nahi padhta',
-    body: '"Bahut achhi service — Rahul, Delhi" wale testimonials pe aaj koi bharosa nahi karta. Sab jaante hain ki ye khud likhe hote hain.',
+    title: 'Testimonials nobody reads',
+    body: 'A line of praise attributed to a first name and a city convinces no one any more. Everyone assumes the company wrote it themselves, and everyone is usually right.',
     bullets: [
-      'Naam aur photo stock images se',
-      'Koi date nahi, koi property nahi, koi proof nahi',
-      'Sab 5-star — yahi sabse bada red flag hai'
+      'Names and photos lifted from stock libraries',
+      'No date, no property, no evidence of anything',
+      'Every single one is five stars — which is the clearest warning sign of all'
     ]
   },
   solution: {
-    title: 'Review ko agreement se jodo',
-    body: 'Review likhne ka option sirf us tenant ko milta hai jiska digital agreement us flat pe register hua hai. Review ke saath flat ka naam, move-in month aur verified badge dikhta hai. 3-star reviews bhi dikhte hain — isi se baaki 5-star sach lagte hain.'
+    title: 'Tie the review to the agreement',
+    body: 'Only someone whose digital agreement is registered against that property can review it. The review shows the property, the month they moved in and a verified badge. Three-star reviews stay visible — which is the only reason the five-star ones are believable.'
   },
   outcomes: [
-    { metric: 'Agreement-linked', label: 'Review tabhi, jab shift hua ho' },
-    { metric: '30 din', label: 'Move-in ke baad review window khulti hai' },
-    { metric: 'Sab visible', label: '2-star bhi dikhte hain, chhupaye nahi jaate' }
+    { metric: 'Agreement-linked', label: 'A review requires a real tenancy' },
+    { metric: '30 days', label: 'After move-in before the review window opens' },
+    { metric: 'All visible', label: 'Low ratings are published, never buried' }
   ],
   steps: [
-    { title: 'Agreement register', body: 'Digital agreement sign hote hi tenant-property link ban jaata hai.' },
-    { title: '30 din baad invite', body: 'Shift ke 30 din baad WhatsApp pe review ka link. Pehle nahi — pehla hafta hamesha honeymoon hota hai.' },
-    { title: 'Structured rating', body: 'Owner behaviour, flat condition, society, paani/bijli — alag-alag rating, ek overall star nahi.' },
-    { title: 'Public with proof', body: 'Review pe "Verified move-in • Feb 2026 • Gaur City 1BHK" badge lagta hai.' }
+    { title: 'Register the agreement', body: 'Signing the digital agreement creates the link between person and property.' },
+    { title: 'Invite after 30 days', body: 'The review link arrives a month after move-in — never in the first week, which is always a honeymoon.' },
+    { title: 'Rate by category', body: 'Owner conduct, property condition, the building, utilities — separate ratings rather than one blunt star.' },
+    { title: 'Publish with proof', body: 'Each review carries a "Verified move-in" badge with the month and property type.' }
   ],
   capabilities: [
-    { icon: 'fa-file-contract', title: 'Agreement-gated', body: 'Bina agreement koi review nahi likh sakta. Fake impossible.' },
-    { icon: 'fa-calendar-check', title: 'Move-in date dikhe', body: 'Review kis mahine ka hai, saaf likha.' },
-    { icon: 'fa-sliders', title: 'Category ratings', body: 'Owner, flat, society, utilities — alag scores.' },
-    { icon: 'fa-image', title: 'Photo reviews', body: 'Tenant apne shift ke baad ki asli photo laga sakta hai.' },
-    { icon: 'fa-reply', title: 'Owner reply', body: 'Owner ek baar public reply de sakta hai — fair dono taraf.' },
-    { icon: 'fa-eye', title: 'Negative bhi live', body: 'Kam rating hide nahi hoti. Isliye baaki pe bharosa banta hai.' }
+    { icon: 'fa-file-contract', title: 'Agreement-gated', body: 'No agreement, no review. Fabricating one is not possible.' },
+    { icon: 'fa-calendar-check', title: 'Move-in date shown', body: 'Which month the review describes is stated plainly.' },
+    { icon: 'fa-sliders', title: 'Category ratings', body: 'Owner, property, building and utilities scored separately.' },
+    { icon: 'fa-image', title: 'Photo reviews', body: 'Residents can attach their own photos taken after moving in.' },
+    { icon: 'fa-reply', title: 'One owner reply', body: 'Owners get a single public right of reply — fair to both sides.' },
+    { icon: 'fa-eye', title: 'Negatives stay up', body: 'Low ratings are never hidden. That is what makes the rest credible.' }
   ],
   demo: { type: 'reviews' },
   faqs: [
-    { q: 'Kya owner apna bura review hata sakta hai?', a: 'Nahi. Woh public reply de sakta hai, ya factual galti pe dispute raise kar sakta hai. Delete ka option kisi ke paas nahi.' },
-    { q: 'Tenant anonymous reh sakta hai?', a: 'Haan — naam chhupa sakta hai, par "Verified move-in" badge aur month phir bhi dikhega.' },
-    { q: 'Purane tenants jinka digital agreement nahi tha?', a: 'Unke liye ek alag "Legacy review" tag hai, jo clearly marked hota hai ki verification pending hai.' }
+    { q: 'Can an owner delete a bad review?', a: 'No. They can reply publicly, or dispute a factual error. Deletion is not available to anyone.' },
+    { q: 'Can a reviewer stay anonymous?', a: 'Yes — the name can be hidden. The "Verified move-in" badge and the month still show.' },
+    { q: 'What about residents from before digital agreements?', a: 'Their reviews carry a separate "Legacy review" tag, clearly marked as pending verification.' }
   ],
   related: ['trust-score', 'verified-listings', 'tenant-portal']
 }

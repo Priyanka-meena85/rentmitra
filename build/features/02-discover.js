@@ -3,48 +3,49 @@ module.exports = [
 
 {
   slug: 'property-search',
-  name: 'Smart Search & Bachelor Filter',
+  name: 'Smart Search & Occupancy Filters',
   group: 'discover',
   icon: 'fa-magnifying-glass',
-  tagline: 'Delhi-NCR ka sabse bada sawaal — "bachelor ko allow hai?" — ab ek filter hai.',
+  tagline: 'The question every listing dodges — who is actually allowed to live here — is now a filter.',
+  hi: { name: 'स्मार्ट सर्च और ऑक्यूपेंसी फिल्टर', tagline: 'सबसे बड़ा सवाल — "यहां कौन रह सकता है" — अब एक फिल्टर है।' },
   personas: ['tenant', 'rental-broker', 'pg-owner'],
   problem: {
-    title: 'Bachelor ko ghar dhoondhne me 40 call lagte hain',
-    body: 'Har portal pe filter hai BHK ka, budget ka, furnishing ka. Par Delhi-NCR ki sabse badi dikkat — "bachelor allowed hai ya nahi" — uska koi filter nahi. Tenant 40 flat shortlist karta hai, 35 pe pehla hi sawaal "family hai?" aur baat khatam.',
+    title: 'Finding a home takes forty calls when you are single',
+    body: 'Every portal filters by size, budget and furnishing. None of them filters by the restriction that actually decides the outcome: who the owner will accept. People shortlist forty properties, and thirty-five conversations end on the first question.',
     bullets: [
-      'Bachelor, students aur working girls ko 80% listings se mana',
-      'Non-veg allowed hai ya nahi, ye kabhi likha nahi hota',
-      'Pet owners ke liye to koi option hi nahi'
+      'Single people, students and sharers are refused by most listings',
+      'Dietary and lifestyle restrictions are never written down anywhere',
+      'Anyone with a pet has no way to filter at all'
     ]
   },
   solution: {
-    title: 'Jo filter sach me chahiye, wahi do',
-    body: 'Listing banate waqt owner se seedha poocha jaata hai: Family only, Bachelor allowed, Girls only, ya Sab allowed. Saath me non-veg, pet aur couple policy. Tenant pehle hi filter laga deta hai — jo 40 call lagte the, ab 4 lagte hain.'
+    title: 'Give people the filter they actually need',
+    body: 'When a listing is created the owner answers it directly: families only, singles welcome, women only, or open to all — alongside pet, couple and dietary policy. The renter filters on it before they call. Forty calls becomes four.'
   },
   outcomes: [
-    { metric: '4 call', label: '40 ki jagah — bachelor tenants ke liye' },
-    { metric: '9 filter', label: 'Jo kisi aur portal pe nahi milte' },
-    { metric: 'Live', label: 'Keyword search, type karte hi results' }
+    { metric: '4 calls', label: 'Instead of forty, for renters who get filtered out' },
+    { metric: '9 filters', label: 'That no other portal offers' },
+    { metric: 'Live', label: 'Keyword search returns results as you type' }
   ],
   steps: [
-    { title: 'Owner policy set kare', body: 'Listing ke waqt ek screen pe: kaun allowed hai, non-veg chalega, pet chalega, couple chalega.' },
-    { title: 'Tenant filter lagaye', body: 'Chips pe tap — Bachelor Allowed + 1BHK + 12k tak + Furnished. Results turant.' },
-    { title: 'Saved search', body: 'Match na mile to search save kar do. Naya flat aate hi WhatsApp pe alert.' },
-    { title: 'Shortlist aur compare', body: 'Dil ka icon dabake wishlist, phir side-by-side compare.' }
+    { title: 'Owner sets the policy', body: 'One screen at listing time: who is welcome, pets, couples, dietary rules.' },
+    { title: 'Renter applies filters', body: 'Tap the chips — singles welcome, one bedroom, under budget, furnished. Results update instantly.' },
+    { title: 'Save the search', body: 'No match today? Save it and get an alert the moment something matching is listed.' },
+    { title: 'Shortlist and compare', body: 'Save to a wishlist, then put the finalists side by side.' }
   ],
   capabilities: [
-    { icon: 'fa-users', title: 'Bachelor / Family / Girls', body: 'Delhi-NCR ka sabse zaroori filter, ab ek tap pe.' },
-    { icon: 'fa-drumstick-bite', title: 'Non-veg policy', body: 'Pehle se saaf, baad me jhagda nahi.' },
-    { icon: 'fa-paw', title: 'Pet friendly', body: 'Pet owners ke liye alag se filter.' },
-    { icon: 'fa-bolt', title: 'Live keyword search', body: 'Type karte hi results — Indirapuram, metro ke paas, 10k.' },
-    { icon: 'fa-bell', title: 'Saved search alerts', body: 'Naya matching flat aate hi WhatsApp pe khabar.' },
-    { icon: 'fa-train-subway', title: 'Metro proximity', body: 'Metro se kitni door, filter me hi.' }
+    { icon: 'fa-users', title: 'Occupancy policy filter', body: 'Families, singles, women-only or open to all — one tap.' },
+    { icon: 'fa-utensils', title: 'Dietary policy', body: 'Stated upfront so it never becomes an argument later.' },
+    { icon: 'fa-paw', title: 'Pet friendly', body: 'A filter of its own, instead of a question asked forty times.' },
+    { icon: 'fa-bolt', title: 'Live keyword search', body: 'Results as you type — area, landmark or budget.' },
+    { icon: 'fa-bell', title: 'Saved search alerts', body: 'A message as soon as something matching goes live.' },
+    { icon: 'fa-train-subway', title: 'Transit proximity', body: 'Distance to public transport, built into the filters.' }
   ],
   demo: { type: 'search' },
   faqs: [
-    { q: 'Owner jhooth bol de ki bachelor allowed hai to?', a: 'Agreement me yahi policy likhi jaati hai. Agar baad me mana kiya jaaye, tenant ka token 100% refund hota hai aur owner ke score pe asar padta hai.' },
-    { q: 'Saved search alert kitni baar aayega?', a: 'Din me ek baar, sirf naye matches ka. Spam nahi.' },
-    { q: 'Girls-only PG bhi isme aate hain?', a: 'Haan. PG beds aur flats dono ek hi search me, "Girls Only" filter dono pe lagta hai.' }
+    { q: 'What if the owner states a policy and then refuses anyway?', a: 'The policy goes into the agreement. If it is contradicted later, the booking amount is refunded in full and the owner\'s score is affected.' },
+    { q: 'How often do saved-search alerts arrive?', a: 'Once a day at most, and only for genuinely new matches. It is not a notification stream.' },
+    { q: 'Does this cover shared and co-living rooms too?', a: 'Yes. Beds and whole properties sit in the same search, and the occupancy filters apply to both.' }
   ],
   related: ['compare-properties', 'price-intelligence', 'locality-map']
 },
@@ -54,91 +55,93 @@ module.exports = [
   name: 'Side-by-Side Compare',
   group: 'discover',
   icon: 'fa-code-compare',
-  tagline: 'Do flat, ek screen — rent, deposit, metro distance, total kharcha.',
-  personas: ['tenant', 'rental-broker', 'resale-dealer'],
+  tagline: 'Two properties, one screen — rent, deposit, commute and the real total cost.',
+  hi: { name: 'साइड-बाय-साइड तुलना', tagline: 'दो प्रॉपर्टी, एक स्क्रीन — किराया, डिपॉज़िट, दूरी और कुल खर्च।' },
+  personas: ['buyer-seller', 'tenant', 'rental-broker', 'sales-agent'],
   problem: {
-    title: 'Decision WhatsApp screenshots pe hota hai',
-    body: 'Tenant 3 flat dekhta hai, phir ghar jaakar family ko screenshots bhejta hai. Kaun sasta pada, kis me deposit zyada hai, kaunsa metro ke paas hai — ye sab yaad se compare hota hai. Aur yaad hamesha galat hota hai.',
+    title: 'The decision gets made from screenshots',
+    body: 'Someone views three properties, goes home and sends screenshots to their family. Which one was cheaper overall, which had the bigger deposit, which was closer to work — all of it compared from memory. Memory is reliably wrong.',
     bullets: [
-      'Rent kam, par deposit dugna — ye baat baad me pata chalti hai',
-      'Maintenance alag hai ya included, confusion',
-      'Metro 5 min "bola gaya tha", nikla 20 min'
+      'Lower rent, double the deposit — discovered far too late',
+      'Whether maintenance is included is never clear',
+      'A five-minute commute turns out to be twenty'
     ]
   },
   solution: {
-    title: 'Numbers ko aamne-saamne rakho',
-    body: 'Do ya teen flat select karo, ek table me sab kuch — monthly rent, deposit, maintenance, total move-in cost, metro walk, paani supply, bijli cut, allowed-for policy. Jo sasta lag raha tha, aksar nahi hota.'
+    title: 'Put the numbers next to each other',
+    body: 'Select two or three properties and everything lines up in one table — monthly rent, deposit, maintenance, total move-in cost, commute time, water supply, power reliability and occupancy policy. The one that looked cheaper usually is not.'
   },
   outcomes: [
-    { metric: '3 flats', label: 'Ek saath compare' },
-    { metric: '12 points', label: 'Rent se lekar night-safety tak' },
-    { metric: '1 tap', label: 'WhatsApp pe comparison share' }
+    { metric: '3 properties', label: 'Compared at once' },
+    { metric: '12 points', label: 'From rent through to night-time safety' },
+    { metric: '1 tap', label: 'To share the comparison with whoever else decides' }
   ],
   steps: [
-    { title: 'Select karo', body: 'Listing card pe compare icon dabao. Neeche floating bar me count dikhega.' },
-    { title: 'Compare kholo', body: 'Table khulti hai — har row ek factor, har column ek flat.' },
-    { title: 'Winner highlight', body: 'Sabse sasta total move-in cost apne aap green me.' },
-    { title: 'Family ko bhejo', body: 'Comparison ka image WhatsApp pe, decision ghar par ho jaaye.' }
+    { title: 'Select', body: 'Tap the compare icon on any listing card. A floating bar shows the running count.' },
+    { title: 'Open the comparison', body: 'A table opens — one row per factor, one column per property.' },
+    { title: 'See the winner', body: 'The lowest total move-in cost is highlighted automatically.' },
+    { title: 'Send it on', body: 'Share the comparison as an image so the decision can happen at home.' }
   ],
   capabilities: [
-    { icon: 'fa-table-columns', title: '3-way compare', body: 'Teen flat ek screen pe, scroll kiye bina.' },
-    { icon: 'fa-indian-rupee-sign', title: 'Total cost row', body: 'Sirf rent nahi — shift karne ka poora kharcha.' },
-    { icon: 'fa-trophy', title: 'Auto winner', body: 'Har row ka best value apne aap highlight.' },
-    { icon: 'fa-train-subway', title: 'Distance compare', body: 'Metro, school, market — minutes me.' },
-    { icon: 'fa-share-nodes', title: 'Share as image', body: 'WhatsApp friendly comparison card.' },
-    { icon: 'fa-heart', title: 'Wishlist se compare', body: 'Saved flats me se seedha compare.' }
+    { icon: 'fa-table-columns', title: 'Three-way compare', body: 'Three properties on one screen without scrolling.' },
+    { icon: 'fa-receipt', title: 'Total cost row', body: 'Not just rent — the entire cost of moving in.' },
+    { icon: 'fa-trophy', title: 'Automatic winner', body: 'The best value in each row is highlighted for you.' },
+    { icon: 'fa-route', title: 'Distance comparison', body: 'Transport, schools and shops, in minutes.' },
+    { icon: 'fa-share-nodes', title: 'Share as an image', body: 'A comparison card that sends cleanly over any messenger.' },
+    { icon: 'fa-heart', title: 'Compare from wishlist', body: 'Go straight from saved properties into a comparison.' }
   ],
   demo: { type: 'compare' },
   faqs: [
-    { q: 'Teen se zyada compare ho sakte hain?', a: 'Screen pe teen hi theek lagte hain. Chautha select karoge to pehla apne aap hat jaayega — aap chun sakte ho kaunsa.' },
-    { q: 'Sale properties bhi compare hoti hain?', a: 'Haan — plot aur resale ke liye rate/sqft, loan EMI aur registry cost compare hota hai.' }
+    { q: 'Can I compare more than three?', a: 'Three is as many as reads well on a screen. Selecting a fourth drops the first — and you choose which one goes.' },
+    { q: 'Does this work for properties being sold?', a: 'Yes. For land and resale it compares rate per unit area, loan instalments and registration costs instead.' }
   ],
   related: ['property-search', 'transparent-pricing', 'price-intelligence']
 },
 
 {
   slug: 'locality-map',
-  name: 'Locality Map & Distance',
+  name: 'Neighbourhood Map & Distances',
   group: 'discover',
   icon: 'fa-map-location-dot',
-  tagline: 'Metro, school, market, hospital — kitni door, minute me.',
-  personas: ['tenant', 'resale-dealer', 'rental-broker'],
+  tagline: 'Transport, schools, shops and hospitals — measured in minutes, not adjectives.',
+  hi: { name: 'नेबरहुड मैप और दूरी', tagline: 'ट्रांसपोर्ट, स्कूल, बाज़ार, अस्पताल — मिनटों में, अंदाज़े में नहीं।' },
+  personas: ['buyer-seller', 'tenant', 'sales-agent', 'rental-broker'],
   problem: {
-    title: '"Metro bilkul paas hai" ka matlab kuch bhi ho sakta hai',
-    body: 'Listing me likha hota hai "walking distance from metro". Visit pe pata chalta hai ki walking distance 22 minute ka hai, woh bhi bina footpath ke. Bacchon ka school kitni door hai, raat ko market khula rehta hai ya nahi — kuch pata nahi.',
+    title: '"Very close to transport" can mean anything at all',
+    body: 'The listing says walking distance. On the visit it turns out to be twenty-two minutes, with no pavement for most of it. How far the schools are, whether the shops stay open after dark — none of it is anywhere.',
     bullets: [
-      'Distance hamesha "paas" likha hota hai, number kabhi nahi',
-      'Raat ki safety ka koi andaza nahi lagta',
-      'Daily commute ka sach rent ke baad samajh aata hai'
+      'Distance is always described as "close", never given as a number',
+      'There is no way to judge how the area feels after dark',
+      'The real commute only becomes clear once you have signed'
     ]
   },
   solution: {
-    title: 'Har property ka locality scorecard',
-    body: 'Map pe property ka exact point, aur uske around ka scorecard — metro kitne minute, nearest school, market, hospital, ATM. Saath me paani supply, power cut aur night safety rating. Guess nahi, numbers.'
+    title: 'A scorecard for every neighbourhood',
+    body: 'The property\'s exact point on the map, with a scorecard around it — minutes to transport, to the nearest school, shops, hospital and cash machine. Plus water supply, power reliability and a night-safety rating. Numbers rather than adjectives.'
   },
   outcomes: [
-    { metric: '6 landmark', label: 'Har property ke around measured' },
-    { metric: 'Minute me', label: 'Distance, "paas hai" nahi' },
-    { metric: 'Night score', label: 'Raat ki safety alag se rated' }
+    { metric: '6 landmarks', label: 'Measured around every property' },
+    { metric: 'In minutes', label: 'Real distances, not "nearby"' },
+    { metric: 'Night score', label: 'After-dark safety rated separately' }
   ],
   steps: [
-    { title: 'Property pin', body: 'Har listing ka exact lat-long, approximate area nahi.' },
-    { title: 'Landmark scan', body: 'Metro, school, hospital, market, ATM, bus stop — walking minutes.' },
-    { title: 'Utility score', body: 'Paani ka supply, power backup, power cut history.' },
-    { title: 'Safety rating', body: 'Gated hai, guard hai, street light hai — night safety score.' }
+    { title: 'Pin the property', body: 'Exact coordinates for every listing, not a vague area.' },
+    { title: 'Scan the landmarks', body: 'Transport, schools, hospitals, shops, cash machines and bus stops — in walking minutes.' },
+    { title: 'Score the utilities', body: 'Water supply pattern, backup power, and the area\'s outage history.' },
+    { title: 'Rate the safety', body: 'Gated access, security presence and street lighting combine into a night-safety score.' }
   ],
   capabilities: [
-    { icon: 'fa-train-subway', title: 'Metro walk time', body: 'Asli walking minutes, seedhi line nahi.' },
-    { icon: 'fa-school', title: 'School & college', body: 'Family ke liye sabse bada factor.' },
-    { icon: 'fa-cart-shopping', title: 'Market & delivery', body: 'Daily needs aur delivery time.' },
-    { icon: 'fa-droplet', title: 'Paani supply', body: '24h, timed ya tanker — saaf likha.' },
-    { icon: 'fa-plug-circle-bolt', title: 'Power cut record', body: 'Backup hai ya nahi, cut kitna aata hai.' },
-    { icon: 'fa-shield-halved', title: 'Night safety score', body: 'Gated, guard, lighting ka combined score.' }
+    { icon: 'fa-train-subway', title: 'Transport walk time', body: 'Real walking minutes, not a straight line on a map.' },
+    { icon: 'fa-school', title: 'Schools and colleges', body: 'The single biggest factor for families.' },
+    { icon: 'fa-cart-shopping', title: 'Shops and delivery', body: 'Daily essentials and how long delivery takes.' },
+    { icon: 'fa-droplet', title: 'Water supply', body: 'Continuous, scheduled or tankered — stated plainly.' },
+    { icon: 'fa-plug-circle-bolt', title: 'Power reliability', body: 'Whether there is backup, and how often supply drops.' },
+    { icon: 'fa-shield-halved', title: 'Night-safety score', body: 'Gating, security and lighting as one combined score.' }
   ],
   demo: { type: 'map' },
   faqs: [
-    { q: 'Exact address public ho jaayega?', a: 'Nahi. Map pe approximate circle dikhta hai. Exact address visit confirm hone ke baad hi share hota hai — owner ki privacy ke liye.' },
-    { q: 'Ye distance kahan se aate hain?', a: 'Agent verification ke waqt record karta hai, aur map data se cross-check hota hai.' }
+    { q: 'Does the exact address become public?', a: 'No. The map shows an approximate circle. The full address is shared only once a visit is confirmed, to protect the owner\'s privacy.' },
+    { q: 'Where do these distances come from?', a: 'The agent records them during verification, and they are cross-checked against map data.' }
   ],
   related: ['property-search', 'price-intelligence', 'video-tours']
 },
@@ -148,44 +151,45 @@ module.exports = [
   name: 'Price Intelligence',
   group: 'discover',
   icon: 'fa-chart-simple',
-  tagline: 'Is society me 2BHK ka average ₹13,500 hai. Ye flat ₹12,000 me sasta hai.',
-  personas: ['tenant', 'landlord', 'rental-broker', 'resale-dealer'],
+  tagline: 'The average here is 13,500 a month. This one is listed at 12,000 — and that is why.',
+  hi: { name: 'प्राइस इंटेलिजेंस', tagline: 'इस इलाके का औसत किराया क्या है, और ये प्रॉपर्टी उससे कितनी सस्ती या महंगी है।' },
+  personas: ['buyer-seller', 'tenant', 'landlord', 'rental-broker', 'sales-agent'],
   problem: {
-    title: 'Rent sahi hai ya zyada — kisi ko nahi pata',
-    body: 'Tenant ko nahi pata ki ₹14,000 is society ke liye zyada hai ya normal. Owner ko nahi pata ki uska flat 20 din se khali kyun hai. Dono guess kar rahe hain, aur dono ka nuksaan ho raha hai.',
+    title: 'Nobody knows whether the price is fair',
+    body: 'The renter cannot tell whether the asking price is high or normal for the building. The owner cannot tell why their property has sat empty for twenty days. Both are guessing, and both are losing money doing it.',
     bullets: [
-      'Owner over-price karke mahine bhar flat khali rakhta hai',
-      'Tenant bargain nahi kar paata kyunki base rate pata nahi',
-      'Broker ko dono ko convince karne me hafta lag jaata hai'
+      'Owners overprice and leave a property empty for a month',
+      'Renters cannot negotiate because they have no idea what the baseline is',
+      'Agents spend a week talking both sides into the same number'
     ]
   },
   solution: {
-    title: 'Society ka asli rate sabko dikha do',
-    body: 'Har listing pe uske society/locality ka average rent uss BHK ke liye. Flat sasta hai to green "Below Market" badge, mehenga hai to honest warning. Owner ko bhi wahi number dikhta hai — isliye pricing ki behas 2 minute me khatam ho jaati hai.'
+    title: 'Show everyone the real local rate',
+    body: 'Every listing shows the median for that building and property size. Priced below it, the listing earns a "Below Market" badge; above it, an honest warning. The owner sees exactly the same number — which ends the pricing argument in about two minutes.'
   },
   outcomes: [
-    { metric: 'Below/Above', label: 'Market badge har listing pe' },
-    { metric: '₹500', label: 'Ki suggestion jo vacancy 3 din me bharti hai' },
-    { metric: 'Sale bhi', label: 'Rate per sqft benchmark plots ke liye' }
+    { metric: 'Below/Above', label: 'A market badge on every listing' },
+    { metric: 'Small cuts', label: 'Fill a vacancy in days rather than weeks' },
+    { metric: 'Sales too', label: 'Rate-per-unit-area benchmarks for land and resale' }
   ],
   steps: [
-    { title: 'Area baseline', body: 'Us locality aur BHK ki saari active + recently rented listings ka median.' },
-    { title: 'Listing comparison', body: 'Ye flat us median se kitna upar/neeche, percentage me.' },
-    { title: 'Owner suggestion', body: 'Flat zyada din khali rahe to concrete suggestion — "₹500 kam karo, 3 din me bhar jaayega".' },
-    { title: 'Sale benchmark', body: 'Plot aur resale ke liye rate/sqft, circle rate ke saath.' }
+    { title: 'Build the baseline', body: 'The median of all active and recently-let listings of that size in that area.' },
+    { title: 'Compare the listing', body: 'How far above or below the median this one sits, as a percentage.' },
+    { title: 'Suggest to the owner', body: 'If a property sits empty, a concrete number — not "try lowering it a bit".' },
+    { title: 'Benchmark sales', body: 'Rate per unit area for land and resale, alongside the official guideline value.' }
   ],
   capabilities: [
-    { icon: 'fa-scale-balanced', title: 'Market median', body: 'Society aur BHK wise, guess nahi.' },
-    { icon: 'fa-tag', title: 'Below-market badge', body: 'Sasta flat turant dikhta hai, zyada visits aate hain.' },
-    { icon: 'fa-lightbulb', title: 'Price suggestion', body: 'Khali flat pe concrete number, "thoda kam karo" nahi.' },
-    { icon: 'fa-ruler-combined', title: 'Rate per sqft', body: 'Sale properties ke liye alag benchmark.' },
-    { icon: 'fa-arrow-trend-up', title: 'Trend', body: 'Pichhle 6 mahine me area ka rent kidhar gaya.' },
-    { icon: 'fa-handshake-angle', title: 'Bargain range', body: 'Tenant ko realistic negotiation range.' }
+    { icon: 'fa-scale-balanced', title: 'Market median', body: 'By building and property size. Measured, not estimated.' },
+    { icon: 'fa-tag', title: 'Below-market badge', body: 'Well-priced properties stand out and get more visits.' },
+    { icon: 'fa-lightbulb', title: 'Price suggestions', body: 'A specific figure for an empty property, not vague advice.' },
+    { icon: 'fa-ruler-combined', title: 'Rate per unit area', body: 'A separate benchmark for properties being sold.' },
+    { icon: 'fa-arrow-trend-up', title: 'Six-month trend', body: 'Which way prices in the area have actually moved.' },
+    { icon: 'fa-handshake-angle', title: 'Negotiation range', body: 'A realistic band for the renter to work within.' }
   ],
   demo: { type: 'bar' },
   faqs: [
-    { q: 'Ye data kahan se aata hai?', a: 'Platform pe hui actual rentings aur active listings se. Jitni zyada deals, utna sahi number. Jahan data kam hai, wahan "limited data" likha aata hai — fake confidence nahi.' },
-    { q: 'Owner ko ye dikhana nuksaan nahi?', a: 'Ulta fayda hai. 15 din khali flat ka nuksaan ₹6,000 hota hai. ₹500 kam karke 3 din me bhar jaana sasta sauda hai.' }
+    { q: 'Where does this data come from?', a: 'Actual lettings and active listings on the platform. The more deals, the sharper the number. Where data is thin the page says "limited data" rather than inventing confidence.' },
+    { q: 'Does showing this hurt owners?', a: 'It helps them. Two weeks of an empty property costs far more than a modest price cut, and filling it in three days is the cheaper outcome.' }
   ],
   related: ['vacancy-intelligence', 'compare-properties', 'resale-plots']
 }

@@ -41,7 +41,7 @@ function head({ title, desc, rel, canonical, jsonld }) {
 <link rel="manifest" href="${rel}manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,800&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="${rel}assets/css/rm.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
@@ -54,6 +54,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 function tail(rel) {
   return `<div id="rm-footer-slot"></div>
 <script src="${rel}assets/js/rm-catalog.js"></script>
+<script src="${rel}assets/js/rm-i18n.js"></script>
 <script src="${rel}assets/js/rm-shell.js"></script>
 <script src="${rel}assets/js/rm-demos.js"></script>
 <script src="${rel}assets/js/rm-engine.js"></script>
@@ -75,8 +76,8 @@ function ctaBlock(title, body) {
 <h2 class="rm-h2">${esc(title)}</h2>
 <p>${esc(body)}</p>
 <div class="rm-cta__btns">
-<a class="rm-btn rm-btn--wa" href="${wa('Namaste ' + BRAND.agentName + '! Mujhe demo dekhna hai.')}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp par demo lein</a>
-<button class="rm-btn rm-btn--ghost" onclick="RM.openAssistant()"><i class="fa-solid fa-comments"></i> Mitraa se poochhein</button>
+<a class="rm-btn rm-btn--wa" href="${wa('Hello! I would like to see a demo.')}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Book a demo</a>
+<button class="rm-btn rm-btn--ghost" onclick="RM.openAssistant()"><i class="fa-solid fa-comments"></i> Ask Mitraa</button>
 <a class="rm-btn rm-btn--ghost" href="tel:${BRAND.phone}"><i class="fa-solid fa-phone"></i> ${esc(BRAND.phoneDisplay)}</a>
 </div></div></div></section>`;
 }
@@ -85,8 +86,8 @@ function faqBlock(faqs) {
   if (!faqs || !faqs.length) return '';
   return `<section class="rm-section rm-section--cream"><div class="rm-wrap-sm">
 <div class="rm-center" style="margin-bottom:34px">
-<span class="rm-eyebrow"><i class="fa-solid fa-circle-question"></i> Aksar poochhe jaane wale sawaal</span>
-<h2 class="rm-h2" style="margin-top:12px">Jo aap poochhna chahte the</h2></div>
+<span class="rm-eyebrow"><i class="fa-solid fa-circle-question"></i> Frequently asked</span>
+<h2 class="rm-h2" style="margin-top:12px">The questions you were going to ask</h2></div>
 ${faqs.map(f => `<div class="rm-faq rm-reveal">
 <button class="rm-faq__q" aria-expanded="false">${esc(f.q)}<i class="fa-solid fa-chevron-down"></i></button>
 <div class="rm-faq__a"><p>${esc(f.a)}</p></div></div>`).join('')}
@@ -137,8 +138,8 @@ ${crumbs([['Home', '../index.html'], ['Features', 'index.html'], [f.name]])}
   <h1 class="rm-h1">${esc(f.name)}</h1>
   <p class="rm-lead">${esc(f.tagline)}</p>
   <div class="rm-hero__cta">
-    <a class="rm-btn rm-btn--primary" href="${wa(`Namaste! Mujhe "${f.name}" ke baare me jaanna hai.`)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Demo maangein</a>
-    <a class="rm-btn rm-btn--ghost" href="#rm-how"><i class="fa-solid fa-list-check"></i> Kaise kaam karta hai</a>
+    <a class="rm-btn rm-btn--primary" href="${wa(`Hello! I would like to know more about "${f.name}".`)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Request a demo</a>
+    <a class="rm-btn rm-btn--ghost" href="#rm-how"><i class="fa-solid fa-list-check"></i> How it works</a>
   </div>
   <div class="rm-stats">
     ${f.outcomes.map(o => `<div class="rm-stat"><div class="rm-stat__n">${esc(o.metric)}</div><div class="rm-stat__l">${esc(o.label)}</div></div>`).join('')}
@@ -152,7 +153,7 @@ ${crumbs([['Home', '../index.html'], ['Features', 'index.html'], [f.name]])}
       <span class="rm-demo__live">LIVE DEMO</span>
     </div>
     <div class="rm-demo__body" data-demo="${esc(f.demo.type)}"></div>
-    <div class="rm-demo__note"><i class="fa-solid fa-hand-pointer"></i> Chalakar dekhiye — ye sample data hai, par flow bilkul asli hai.</div>
+    <div class="rm-demo__note"><i class="fa-solid fa-hand-pointer"></i> Try it — the data is sample, but the flow is exactly the real one.</div>
   </div>
 </div>
 </div></div></section>
@@ -180,7 +181,7 @@ ${crumbs([['Home', '../index.html'], ['Features', 'index.html'], [f.name]])}
 
 <section class="rm-section rm-section--cream" id="rm-how"><div class="rm-wrap">
 <div class="rm-center" style="margin-bottom:38px">
-  <span class="rm-eyebrow"><i class="fa-solid fa-route"></i> Kaise kaam karta hai</span>
+  <span class="rm-eyebrow"><i class="fa-solid fa-route"></i> How it works</span>
   <h2 class="rm-h2" style="margin-top:12px">${f.steps.length} step, bas</h2>
 </div>
 <div class="rm-steps rm-steps--${f.steps.length === 3 ? '3' : '4'}">
@@ -190,7 +191,7 @@ ${crumbs([['Home', '../index.html'], ['Features', 'index.html'], [f.name]])}
 
 <section class="rm-section"><div class="rm-wrap">
 <div class="rm-center" style="margin-bottom:38px">
-  <span class="rm-eyebrow"><i class="fa-solid fa-grip"></i> Isme kya-kya hai</span>
+  <span class="rm-eyebrow"><i class="fa-solid fa-grip"></i> What is included</span>
   <h2 class="rm-h2" style="margin-top:12px">${f.capabilities.length} cheezein jo aapko milti hain</h2>
 </div>
 <div class="rm-caps">
@@ -203,7 +204,7 @@ ${crumbs([['Home', '../index.html'], ['Features', 'index.html'], [f.name]])}
 ${personaList.length ? `<section class="rm-section rm-section--cream"><div class="rm-wrap">
 <div class="rm-center" style="margin-bottom:34px">
   <span class="rm-eyebrow"><i class="fa-solid fa-users"></i> Kiske liye</span>
-  <h2 class="rm-h2" style="margin-top:12px">Ye feature inke kaam ka hai</h2>
+  <h2 class="rm-h2" style="margin-top:12px">Who this is for</h2>
 </div>
 <div class="rm-grid rm-grid--${Math.min(personaList.length, 3)}">
   ${personaList.map(p => `<div class="rm-card rm-card--hover rm-reveal">
@@ -230,7 +231,7 @@ ${related.length ? `<section class="rm-section"><div class="rm-wrap">
 </div>
 </div></section>` : ''}
 
-${ctaBlock(`${f.name} chalu karna hai?`, `${BRAND.agentName} ko WhatsApp karein ya Mitraa se poochhein — 10 minute me pata chal jaayega ki ye aapke business me fit hota hai ya nahi.`)}
+${ctaBlock(`Want to switch on ${f.name}?`, `Message the team or ask Mitraa — ten minutes is enough to tell whether this fits your business.`)}
 
 </main>
 ` + tail(rel);
@@ -252,7 +253,7 @@ ${crumbs([['Home', '../index.html'], ['Features']])}
 <div class="rm-center" style="max-width:720px;margin:0 auto">
   <span class="rm-eyebrow"><i class="fa-solid fa-grip"></i> Poora feature list</span>
   <h1 class="rm-h1" style="margin:14px 0 16px">${FEATURES.length} features, ${GROUPS.length} hisso me</h1>
-  <p class="rm-lead">Har feature ka apna page hai — problem kya thi, solution kya hai, aur ek live demo jo aap abhi chalakar dekh sakte ho.</p>
+  <p class="rm-lead">Every feature has its own page — the problem it addresses, how it solves it, and a live demo you can try right now.</p>
 </div>
 </div></section>
 
@@ -276,7 +277,7 @@ ${GROUPS.map(g => `<section class="rm-section rm-section--tight rm-gsec" data-g=
 </div>
 </div></section>`).join('')}
 
-${ctaBlock('Kaunsa feature aapke kaam ka hai?', 'Apni dikkat bataiye — Mitraa bata dega ki kaunsa feature usko theek karta hai, ya seedha ' + BRAND.agentName + ' se baat karwa dega.')}
+${ctaBlock('Not sure which feature you need?', 'Describe the problem in your own words. Mitraa will tell you which feature solves it, or connect you to a human.')}
 </main>
 <script>
 (function(){
@@ -304,7 +305,7 @@ function solutionsPage() {
   const total = PILLARS.reduce((a, p) => a + p.problems.length, 0);
   return head({
     title: `Solutions — har problem ka jawab | ${BRAND.name}`,
-    desc: `Property business ki ${total} asli dikkatein aur har ek ka solution — trust, paisa, shift ke baad aur scale.`,
+    desc: `${total} real problems in the property business and the solution to each — trust, money, life after the move, and scale.`,
     rel, canonical: '/solutions.html'
   }) + `
 <main id="rm-main">
@@ -312,8 +313,8 @@ function solutionsPage() {
 ${crumbs([['Home', 'index.html'], ['Solutions']])}
 <div class="rm-center" style="max-width:760px;margin:0 auto">
   <span class="rm-eyebrow"><i class="fa-solid fa-lightbulb"></i> Problem &rarr; Solution</span>
-  <h1 class="rm-h1" style="margin:14px 0 16px">${total} dikkatein jo har property wale ko aati hain</h1>
-  <p class="rm-lead">Har problem ke saamne uska solution, aur us solution ko chalane wala feature. Koi jargon nahi — jo sach me hota hai wahi likha hai.</p>
+  <h1 class="rm-h1" style="margin:14px 0 16px">${total} problems every property business runs into</h1>
+  <p class="rm-lead">Each problem next to its solution, and the feature that delivers it. No jargon — just what actually happens.</p>
 </div>
 <div class="rm-stats" style="max-width:700px;margin:34px auto 0;grid-template-columns:repeat(4,1fr)">
   ${PILLARS.map(p => `<div class="rm-stat rm-center"><div class="rm-stat__n">${p.problems.length}</div><div class="rm-stat__l">${esc(p.name)}</div></div>`).join('')}
@@ -349,7 +350,7 @@ ${p.problems.map(pr => `<div class="rm-solve rm-reveal">
 </div>`).join('')}
 </div></section>`).join('')}
 
-${ctaBlock('Aapki problem is list me nahi hai?', 'Koi baat nahi. Apne shabdon me bataiye — hum woh flow aapke business ke liye bana denge.')}
+${ctaBlock('Your problem is not on this list?', 'Describe it in your own words and we will build that flow for your business.')}
 </main>
 <script>
 (function(){
@@ -372,30 +373,50 @@ ${ctaBlock('Aapki problem is list me nahi hai?', 'Koi baat nahi. Apne shabdon me
 /* ------------------------------------------------------------------ */
 const PLANS = [
   {
-    name: 'Starter', price: 1199, tag: 'Naya shuru kar rahe ho',
-    bullets: ['1 property', 'Unlimited tenants us property me', 'Monthly billing + rent tracking',
-      'WhatsApp reminders — 10/din', 'PDF invoice aur receipt share', 'Core dashboard'],
-    missing: ['Excel export', 'Multi-owner payouts', 'Team logins']
+    name: 'Starter', price: 1199, tag: 'Just getting started',
+    bullets: ['1 property', 'Unlimited tenants on it', 'Monthly billing and rent tracking',
+      'Automated reminders — 10 a day', 'PDF invoices and receipt sharing', 'Core dashboard'],
+    missing: ['Spreadsheet export', 'Multi-owner payouts', 'Team logins']
   },
   {
-    name: 'Basic', price: 2399, tag: 'Sabse zyada liya jaata hai', popular: true,
-    bullets: ['3 properties', 'Sab Starter wala', 'WhatsApp reminders — unlimited', 'Excel export',
-      'Expense tracker + receipts', 'Electricity billing with photo', 'Tenant self-service portal'],
+    name: 'Basic', price: 2399, tag: 'Most popular', popular: true,
+    bullets: ['3 properties', 'Everything in Starter', 'Unlimited automated reminders', 'Spreadsheet export',
+      'Expense tracker with receipts', 'Electricity billing with meter photos', 'Tenant self-service portal'],
     missing: ['Multi-owner payouts', 'Team logins']
   },
   {
-    name: 'Pro', price: 4799, tag: 'PG aur multi-property ke liye',
-    bullets: ['10 properties', 'Sab Basic wala', 'PG floor/room/bed management', 'Multi-owner split & payouts',
-      'Maintenance desk + mistri directory', 'Price & vacancy intelligence', 'n8n WhatsApp automation flows'],
+    name: 'Pro', price: 4799, tag: 'Co-living and multi-property',
+    bullets: ['10 properties', 'Everything in Basic', 'Floor, room and bed management', 'Multi-owner split and payouts',
+      'Maintenance desk and trades directory', 'Price and vacancy intelligence', 'n8n automation flows'],
     missing: ['Team logins']
   },
   {
-    name: 'Business', price: 8999, tag: 'Brokerage firms ke liye',
-    bullets: ['Unlimited properties', 'Sab Pro wala', 'Team logins — har agent ka apna', 'Broker CRM + commission ledger',
-      'Resale, plots aur sale listings', 'Owner subscriptions aur listing boost bechein', 'Priority support'],
+    name: 'Business', price: 8999, tag: 'For agencies',
+    bullets: ['Unlimited properties', 'Everything in Pro', 'Team logins, one per agent', 'Agent CRM and commission ledger',
+      'Resale, land and sale listings', 'Resell owner subscriptions and promotion', 'Priority support'],
     missing: []
   }
 ];
+
+/* Prices are set and billed in INR. Other currencies are shown as an
+   approximate guide only, using the clearly-labelled rates in BRAND.fxApprox
+   — edit those when you set real regional pricing. Nothing here converts at a
+   live rate, because a stale rate presented as fact is worse than none. */
+function priceIn(amountInr, cur) {
+  const fx = (BRAND.fxApprox || {})[cur.code];
+  if (!fx || cur.code === 'INR') return cur.symbol + amountInr.toLocaleString('en-IN');
+  const v = Math.round(amountInr * fx);
+  return cur.symbol + v.toLocaleString(cur.locale || 'en-US');
+}
+
+function currencyNote() {
+  const others = (BRAND.currencies || []).filter(c => c.code !== 'INR');
+  if (!others.length) return '';
+  return `<p class="rm-tiny rm-center" style="margin-top:18px;color:var(--rm-stone-500)">
+    Billed in INR. Approximate equivalents: ` +
+    others.map(c => `<strong>${esc(c.code)}</strong> ${esc(priceIn(PLANS[1].price, c))}`).join(' &middot; ') +
+    ` for the Basic plan. These are a guide, not a quote.</p>`;
+}
 
 function pricingPage() {
   const rel = './';
@@ -409,7 +430,7 @@ function pricingPage() {
   };
   return head({
     title: `Pricing & Plans — ${BRAND.name}`,
-    desc: 'Saare plans 1 saal ke. Starter ₹1,199 se Business ₹8,999 tak — properties, reminders aur export plan ke hisaab se.',
+    desc: 'All plans run for one year, from Starter to Business — scaled by properties, reminders and export.',
     rel, canonical: '/pricing.html', jsonld
   }) + `
 <main id="rm-main">
@@ -417,55 +438,56 @@ function pricingPage() {
 ${crumbs([['Home', 'index.html'], ['Pricing']])}
 <div class="rm-center" style="max-width:700px;margin:0 auto">
   <span class="rm-eyebrow"><i class="fa-solid fa-tag"></i> Pricing</span>
-  <h1 class="rm-h1" style="margin:14px 0 16px">Saaf pricing, chhupa hua kuch nahi</h1>
-  <p class="rm-lead">Saare plans <strong>1 saal</strong> ke hain. Jo plan me likha hai wahi milta hai — aur jo nahi milta woh bhi saaf likha hai.</p>
+  <h1 class="rm-h1" style="margin:14px 0 16px">Clear pricing, nothing hidden</h1>
+  <p class="rm-lead">Every plan runs for <strong>one year</strong>. You get exactly what the plan lists — and what it does not include is listed just as plainly.</p>
 </div>
 </div></section>
 
 <section class="rm-section rm-section--tight"><div class="rm-wrap">
 <div class="rm-grid rm-grid--4">
 ${PLANS.map(p => `<div class="rm-card rm-reveal" style="${p.popular ? 'border:2px solid var(--rm-terra-700);position:relative' : ''};display:flex;flex-direction:column">
-  ${p.popular ? '<span class="rm-badge rm-badge--terra" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%)">Sabse popular</span>' : ''}
+  ${p.popular ? '<span class="rm-badge rm-badge--terra" style="position:absolute;top:-12px;left:50%;transform:translateX(-50%)">Most popular</span>' : ''}
   <h3 class="rm-h3">${esc(p.name)}</h3>
   <p class="rm-tiny" style="margin-bottom:14px">${esc(p.tag)}</p>
   <div style="margin-bottom:18px">
     <span style="font-family:var(--rm-serif);font-size:2rem;font-weight:800;color:var(--rm-terra-700)">₹${p.price.toLocaleString('en-IN')}</span>
-    <span class="rm-muted"> / saal</span>
+    <span class="rm-muted"> / year</span>
   </div>
   <ul style="display:grid;gap:9px;margin-bottom:18px">
     ${p.bullets.map(b => `<li style="display:flex;gap:9px;font-size:.85rem;color:var(--rm-stone-700);line-height:1.5"><i class="fa-solid fa-check" style="color:var(--rm-olive-700);margin-top:4px;font-size:.75rem"></i><span>${esc(b)}</span></li>`).join('')}
     ${p.missing.map(b => `<li style="display:flex;gap:9px;font-size:.85rem;color:var(--rm-stone-400);line-height:1.5"><i class="fa-solid fa-xmark" style="margin-top:4px;font-size:.75rem"></i><span>${esc(b)}</span></li>`).join('')}
   </ul>
-  <a class="rm-btn ${p.popular ? 'rm-btn--primary' : 'rm-btn--ghost'} rm-btn--block" style="margin-top:auto" href="${wa(`Namaste! Mujhe ${p.name} plan chahiye.`)}" target="_blank" rel="noopener">${esc(p.name)} lein</a>
+  <a class="rm-btn ${p.popular ? 'rm-btn--primary' : 'rm-btn--ghost'} rm-btn--block" style="margin-top:auto" href="${wa(`Hello! I am interested in the ${p.name} plan.`)}" target="_blank" rel="noopener">Choose ${esc(p.name)}</a>
 </div>`).join('')}
 </div>
+${currencyNote()}
 </div></section>
 
 <section class="rm-section rm-section--cream"><div class="rm-wrap">
 <div class="rm-center" style="margin-bottom:34px">
   <span class="rm-eyebrow"><i class="fa-solid fa-coins"></i> Add-ons</span>
-  <h2 class="rm-h2" style="margin-top:12px">Plan ke upar, jab zarurat ho</h2>
+  <h2 class="rm-h2" style="margin-top:12px">On top of a plan, when you need it</h2>
 </div>
 <div class="rm-grid rm-grid--2" style="max-width:800px;margin:0 auto">
   <div class="rm-card rm-reveal"><div class="rm-card__icon"><i class="fa-solid fa-crown"></i></div>
-    <h3 class="rm-h4">Owner Subscription — ₹599/saal</h3>
-    <p>Owner apna account leta hai aur khud apne flats ka rent, bill aur tenant manage karta hai. Aapke liye recurring income, uske liye control.</p></div>
+    <h3 class="rm-h4">Owner Subscription</h3>
+    <p>The owner takes their own account and manages rent, bills and tenants themselves. Recurring income for you, control for them. Easiest to sell to owners who already found a tenant through you.</p></div>
   <div class="rm-card rm-reveal"><div class="rm-card__icon"><i class="fa-solid fa-rocket"></i></div>
-    <h3 class="rm-h4">Listing Boost — ₹499 / 7 din</h3>
-    <p>Khali flat ko 7 din top placement. Average 3x zyada views milte hain — par ye placement hai, result ki guarantee nahi.</p></div>
+    <h3 class="rm-h4">Listing Promotion</h3>
+    <p>Seven days of top placement for an empty property. Typically around three times the views — but this buys placement, not a guaranteed result.</p></div>
 </div>
 </div></section>
 
 ${faqBlock([
-  { q: 'Plan ki validity kitni hai?', a: 'Saare plans 1 saal ke hain. Monthly option abhi nahi hai — saal bhar ka lena hi sasta padta hai.' },
-  { q: 'Beech saal me upgrade kar sakte hain?', a: 'Haan. Bacha hua amount adjust ho jaata hai, sirf difference dena hota hai.' },
-  { q: 'Kya platform rent collect karta hai?', a: 'Nahi. Platform bill banata hai, reminder bhejta hai aur payment record karta hai. Paisa seedha aapke UPI/bank me aata hai — platform beech me nahi hota, aur bank transaction verify nahi karta.' },
-  { q: 'WhatsApp automation ke liye extra kharcha?', a: 'n8n self-host karo to free. WhatsApp Business API ka kharcha Meta/BSP ka apna hota hai, jo aapke message volume pe depend karta hai. Platform uspe koi margin nahi leta.' },
-  { q: 'Data export kar sakte hain agar chhodna ho?', a: 'Haan. Basic plan se upar poora data Excel me export hota hai. Aapka data aapka hai.' },
-  { q: 'Trial milta hai?', a: BRAND.agentName + ' ke saath 20 minute ka live walkthrough free hai — apne hi data pe. Uske baad hi plan lein.' }
+  { q: 'How long does a plan run?', a: 'All plans run for one year. There is no monthly option — the annual price is deliberately the better deal.' },
+  { q: 'Can I upgrade mid-year?', a: 'Yes. The unused balance is credited and you pay only the difference.' },
+  { q: 'Does the platform collect rent?', a: 'No. The platform raises the bill, sends the reminder and records the payment. The money goes directly to your own account — the platform is never in the middle, and it does not verify bank transactions.' },
+  { q: 'Does messaging automation cost extra?', a: 'Self-hosting n8n is free. The business messaging API is billed by your provider based on message volume. The platform takes no margin on it.' },
+  { q: 'Can I export my data if I leave?', a: 'Yes. From the Basic plan upwards everything exports to a spreadsheet. Your data is yours.' },
+  { q: 'Is there a trial?', a: 'A 20-minute live walkthrough on your own data, free. Decide on a plan after that, not before.' }
 ])}
 
-${ctaBlock('Kaunsa plan aapke liye sahi hai?', 'Bataiye kitni properties hain aur kya problem hai — hum seedha bata denge ki Starter kaafi hai ya Pro chahiye. Upar bechne ki koshish nahi karenge.')}
+${ctaBlock('Which plan is right for you?', 'Tell us how many properties you have and what the problem is. We will say plainly whether Starter is enough or you need Pro. We will not try to sell you up.')}
 </main>
 ` + tail(rel);
 }

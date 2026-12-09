@@ -1,4 +1,4 @@
-/** Group: booking — Visit, Token & Agreement */
+/** Group: booking — Visits, Booking & Agreements */
 module.exports = [
 
 {
@@ -6,46 +6,47 @@ module.exports = [
   name: 'Total Move-in Cost',
   group: 'booking',
   icon: 'fa-receipt',
-  tagline: 'Rent ₹12,000 nahi — shift karne ka poora kharcha ₹26,000 hai. Pehle hi dikhao.',
-  priority: 1,
-  personas: ['tenant', 'rental-broker', 'landlord'],
+  tagline: 'The rent is not the cost. Show the whole number before anyone books a visit.',
+  hi: { name: 'कुल मूव-इन खर्च', tagline: 'किराया ही पूरा खर्च नहीं है। पूरा नंबर पहले दिखाइए।' },
+  priority: 2,
+  personas: ['buyer-seller', 'tenant', 'rental-broker', 'landlord'],
   problem: {
-    title: '₹12,000 wala flat asal me ₹26,000 maangta hai',
-    body: 'Listing pe bada bada ₹12,000/month likha hai. Tenant budget bana leta hai. Phir agreement ke din pata chalta hai — 2 mahine deposit, ek mahina brokerage, maintenance alag, agreement charges alag. Deal wahin toot jaati hai, aur dono ka 3 hafta barbaad.',
+    title: 'The advertised rent is less than half of what moving in actually costs',
+    body: 'The listing shows a monthly figure in large type. The renter budgets around it. Then, on signing day, the rest arrives: two months of deposit, a month of agency fee, maintenance billed separately, agreement charges on top. The deal collapses there, and three weeks are gone for everyone.',
     bullets: [
-      'Deposit 1, 2 ya 3 mahine — kabhi pehle nahi bataya jaata',
-      'Maintenance "included hai" bolke baad me alag maanga jaata hai',
-      'Brokerage, agreement aur police verification ka kharcha hamesha surprise'
+      'Deposits run from one to three months and are almost never stated upfront',
+      'Maintenance is described as included, then invoiced separately',
+      'Agency fees, agreement costs and verification charges are always a surprise'
     ]
   },
   solution: {
-    title: 'Pehli screen pe hi poora hisaab',
-    body: 'Har listing pe ek breakdown card — rent, maintenance, security deposit, brokerage, agreement charges, aur neeche mota-mota TOTAL MOVE-IN COST. Jo tenant ye number dekhkar aage badhta hai, woh sach me serious hota hai. Yahi ek cheez aapko har dusre broker se alag kar deti hai.',
+    title: 'Put the whole calculation on the first screen',
+    body: 'Every listing carries a breakdown card — rent, maintenance, security deposit, agency fee, agreement charges — and underneath, in heavy type, the TOTAL MOVE-IN COST. Anyone who proceeds past that number is genuinely serious. This single feature is the clearest thing separating you from every competitor.'
   },
   outcomes: [
-    { metric: '₹26,000', label: 'Ek number, jo sach bolta hai' },
-    { metric: '0 surprise', label: 'Agreement ke din koi nayi cheez nahi' },
-    { metric: '2x', label: 'Serious tenants, time-waster kam' }
+    { metric: 'One number', label: 'That tells the whole truth' },
+    { metric: 'No surprises', label: 'Nothing new appears on signing day' },
+    { metric: '2x', label: 'More serious enquiries, far fewer time-wasters' }
   ],
   steps: [
-    { title: 'Owner har charge bharta hai', body: 'Listing banate waqt har line item alag — rent, maintenance, deposit months, brokerage. Blank chhodna allowed nahi.' },
-    { title: 'Total auto-calculate', body: 'Platform jodh ke ek bada TOTAL dikhata hai. Chhupane ki koi jagah nahi.' },
-    { title: 'Tenant slider ghumaye', body: 'Tenant deposit months badal ke dekh sakta hai total kaise badalta hai — negotiation se pehle hi clarity.' },
-    { title: 'Agreement me wahi number', body: 'Jo total dikha tha, agreement me exactly wahi aata hai. Mismatch ho to token 100% refund.' }
+    { title: 'The owner enters every charge', body: 'Each line is separate at listing time — rent, maintenance, deposit months, agency fee. Leaving a field blank is not permitted, because a blank makes the total a lie.' },
+    { title: 'The total calculates itself', body: 'The platform adds it up and displays one large TOTAL. There is nowhere to hide a cost.' },
+    { title: 'The renter runs the numbers', body: 'Adjusting the deposit months shows how the total moves — clarity before the negotiation rather than after it.' },
+    { title: 'The agreement matches', body: 'The total shown is the total in the agreement. If they differ, the booking amount is refunded in full.' }
   ],
   capabilities: [
-    { icon: 'fa-list-ol', title: 'Line-by-line breakdown', body: 'Rent, maintenance, deposit, brokerage, agreement — sab alag.' },
-    { icon: 'fa-indian-rupee-sign', title: 'Bada TOTAL number', body: 'Shift karne ka poora kharcha, ek line me.' },
-    { icon: 'fa-percent', title: 'Zero brokerage badge', body: 'Jahan brokerage nahi, wahan bada green badge.' },
-    { icon: 'fa-sliders', title: 'What-if calculator', body: 'Deposit 1 mahina ya 2 — total turant badalta hai.' },
-    { icon: 'fa-file-shield', title: 'Agreement guarantee', body: 'Dikhaya gaya total hi agreement me. Warna refund.' },
-    { icon: 'fa-share-nodes', title: 'Breakdown share', body: 'Poora hisaab WhatsApp pe, family discussion ke liye.' }
+    { icon: 'fa-list-ol', title: 'Line-by-line breakdown', body: 'Rent, maintenance, deposit, agency fee and agreement costs, each on its own line.' },
+    { icon: 'fa-sack-dollar', title: 'One large total', body: 'The entire cost of moving in, on a single line.' },
+    { icon: 'fa-percent', title: 'Zero-fee badge', body: 'Listings with no agency fee carry a prominent badge.' },
+    { icon: 'fa-sliders', title: 'What-if calculator', body: 'Change the deposit months and watch the total move.' },
+    { icon: 'fa-file-shield', title: 'Agreement guarantee', body: 'The displayed total is contractual. Otherwise, a refund.' },
+    { icon: 'fa-share-nodes', title: 'Shareable breakdown', body: 'Send the full calculation to whoever else is deciding.' }
   ],
   demo: { type: 'movein-cost' },
   faqs: [
-    { q: 'Agar owner baad me extra charge maange?', a: 'Agreement me dikhaya gaya total hi final hota hai. Extra maanga gaya to tenant ka token 100% refund hota hai aur owner ke trust score pe asar padta hai.' },
-    { q: 'Brokerage har jagah hoti hai kya?', a: 'Nahi. Jahan zero brokerage hai wahan bada green badge lagta hai — aur wahi listings sabse zyada click hoti hain.' },
-    { q: 'Deposit negotiate ho sakta hai?', a: 'Haan. Calculator me deposit months badal ke dekho total kitna hoga, phir usi number pe baat karo.' }
+    { q: 'What if the owner asks for more later?', a: 'The total shown in the agreement is final. Anything extra means the booking amount is refunded in full, and it affects the owner\'s trust score.' },
+    { q: 'Is there always an agency fee?', a: 'No. Listings without one carry a prominent badge — and those are consistently the most-clicked listings on the platform.' },
+    { q: 'Is the deposit negotiable?', a: 'Often. Use the calculator to see what different deposit terms do to the total, then negotiate against that number.' }
   ],
   related: ['token-lock', 'digital-agreement', 'compare-properties']
 },
@@ -55,191 +56,197 @@ module.exports = [
   name: 'Visit Booking with Slots',
   group: 'booking',
   icon: 'fa-calendar-check',
-  tagline: 'Calendar, slot, VISIT-ID aur agent ka naam-photo — WhatsApp pe confirm.',
-  priority: 2,
-  personas: ['tenant', 'rental-broker', 'resale-dealer'],
+  tagline: 'A calendar, a slot, a visit reference and the agent\'s name and photo — confirmed in writing.',
+  hi: { name: 'स्लॉट के साथ विज़िट बुकिंग', tagline: 'कैलेंडर, स्लॉट, विज़िट आईडी और एजेंट का नाम-फोटो — लिखित कन्फर्मेशन।' },
+  priority: 7,
+  personas: ['tenant', 'rental-broker', 'sales-agent'],
   problem: {
-    title: '"Kal 11 baje aa jao" — aur kal koi nahi aata',
-    body: 'Visit ka plan WhatsApp pe hota hai. Na koi ID, na reminder, na confirmation. Tenant pahunchta hai to chabi wala nahi hota. Agent waiting karta hai to tenant nahi aata. Dono ka din barbaad, dono ka bharosa kam.',
+    title: '"Come at eleven tomorrow" — and tomorrow nobody comes',
+    body: 'Visits get arranged in a chat thread. No reference, no reminder, no confirmation. The visitor arrives and nobody has the keys. The agent waits and nobody turns up. Two days wasted and trust gone on both sides.',
     bullets: [
-      'Koi booking ID nahi — "maine to bola tha" wali situation',
-      'Agent kaun aayega, kaisa dikhta hai, kuch pata nahi',
-      'No-show ka koi record nahi, isliye aadat nahi sudharti'
+      'No booking reference, so it becomes one person\'s word against another\'s',
+      'No idea who is coming, what they look like, or how to reach them',
+      'No-shows are never recorded, so the habit never changes'
     ]
   },
   solution: {
-    title: 'Visit ko booking banao, baatcheet nahi',
-    body: 'Tenant calendar se date aur slot chunta hai. Turant VISIT-ID generate hoti hai, WhatsApp pe confirmation jaata hai jisme agent ka naam, photo aur number hota hai. Visit se 2 ghante pehle auto-reminder. Visit ke baad tenant agent ko rating deta hai.'
+    title: 'Make a visit a booking, not a conversation',
+    body: 'The visitor picks a date and a slot from a calendar. A visit reference is generated immediately and a confirmation goes out carrying the agent\'s name, photo and number. Both sides get an automatic reminder two hours before. Afterwards, the visitor rates the agent.'
   },
   outcomes: [
-    { metric: 'VISIT-1024', label: 'Har visit ki apni ID' },
-    { metric: '2 ghante', label: 'Pehle auto reminder dono ko' },
-    { metric: '45%', label: 'Kam no-shows' }
+    { metric: 'Reference', label: 'Every visit has its own ID' },
+    { metric: '2 hours', label: 'Automatic reminder to both sides' },
+    { metric: '45%', label: 'Fewer no-shows' }
   ],
   steps: [
-    { title: 'Slot chuno', body: 'Calendar pe date, phir available time slots. Jo slot bhara hai woh grey.' },
-    { title: 'VISIT-ID milti hai', body: 'Confirm karte hi ID generate — WhatsApp aur SMS dono pe.' },
-    { title: 'Agent card', body: 'Kaun aayega — naam, photo, number aur uski rating. Ajnabi se nahi milna padta.' },
-    { title: 'Visit ke baad rating', body: 'Visit complete mark hone pe tenant agent ko rate karta hai. Service quality measurable ban jaati hai.' }
+    { title: 'Pick a slot', body: 'Choose a date, then an available time. Slots already taken are greyed out.' },
+    { title: 'Get the reference', body: 'Confirming generates an ID, sent by message and SMS.' },
+    { title: 'See who is coming', body: 'Name, photo, number and rating, in advance. Nobody has to meet a stranger.' },
+    { title: 'Rate afterwards', body: 'Once a visit is marked complete the visitor rates the agent, which makes service quality measurable.' }
   ],
   capabilities: [
-    { icon: 'fa-calendar-days', title: 'Real calendar', body: 'Aaj se 14 din, har din ke available slots.' },
-    { icon: 'fa-hashtag', title: 'VISIT-ID', body: 'Har booking ka unique number, dono ke paas.' },
-    { icon: 'fa-id-badge', title: 'Agent ka card', body: 'Naam, photo, number aur rating pehle hi.' },
-    { icon: 'fa-bell', title: 'Auto reminder', body: '2 ghante pehle WhatsApp, dono taraf.' },
-    { icon: 'fa-route', title: 'Multi-property visit', body: 'Ek hi trip me 3 flat, slots back-to-back.' },
-    { icon: 'fa-star', title: 'Post-visit rating', body: 'Agent ki service ka honest feedback.' }
+    { icon: 'fa-calendar-days', title: 'Real calendar', body: 'Fourteen days ahead, with genuine availability per day.' },
+    { icon: 'fa-hashtag', title: 'Visit reference', body: 'A unique number held by both sides.' },
+    { icon: 'fa-id-badge', title: 'Agent card', body: 'Name, photo, number and rating, shared in advance.' },
+    { icon: 'fa-bell', title: 'Automatic reminders', body: 'Two hours before, to both parties.' },
+    { icon: 'fa-route', title: 'Multi-property trips', body: 'Three properties in one journey, with back-to-back slots.' },
+    { icon: 'fa-star', title: 'Post-visit rating', body: 'Honest feedback on how the visit actually went.' }
   ],
   demo: { type: 'slots' },
   faqs: [
-    { q: 'Tenant slot cancel kare to?', a: 'Ek tap me cancel. Slot turant free ho jaata hai aur agent ko notification chala jaata hai.' },
-    { q: 'Ek din me kitne visit book ho sakte hain?', a: 'Plan pe depend karta hai. Starter me 10/din, Basic se upar unlimited.' },
-    { q: 'Sale property ke site visit bhi isi se?', a: 'Haan — plot aur resale site visits bhi isi system me, bas form me sqft aur loan-interest ke field extra aate hain.' }
+    { q: 'What if the visitor cancels?', a: 'One tap. The slot frees immediately and the agent is notified.' },
+    { q: 'How many visits can be booked in a day?', a: 'It depends on the plan. Starter allows ten a day; Basic and above are unlimited.' },
+    { q: 'Does this work for sale viewings too?', a: 'Yes. Land and resale viewings run through the same system, with extra fields for area and finance details.' }
   ],
   related: ['token-lock', 'video-tours', 'broker-crm']
 },
 
 {
   slug: 'token-lock',
-  name: 'Token Lock with Receipt',
+  name: 'Booking Lock with Receipt',
   group: 'booking',
   icon: 'fa-lock',
-  tagline: '₹2,000 token, instant PDF receipt, 24-ghante ka countdown aur likhit refund policy.',
-  priority: 2,
+  tagline: 'A holding payment, an instant PDF receipt, a 24-hour countdown and a refund policy in writing.',
+  hi: { name: 'रसीद के साथ बुकिंग लॉक', tagline: 'टोकन, तुरंत पीडीएफ रसीद, 24-घंटे का काउंटडाउन और लिखित रिफंड पॉलिसी।' },
+  priority: 5,
   personas: ['tenant', 'rental-broker', 'landlord'],
   problem: {
-    title: 'Token dene ke baad tenant ko sirf dua hoti hai',
-    body: 'Tenant ₹2,000 UPI karta hai. Badle me kuch nahi milta — na receipt, na likhit guarantee ki flat hold hai. Agle din pata chalta hai ki flat kisi aur ko de diya gaya. Paisa wapas maangne pe "aap ne hi late kiya".',
+    title: 'After paying a holding amount, all you have is hope',
+    body: 'The renter transfers the money and receives nothing back — no receipt, no written guarantee that the property is held. The next day they learn it went to somebody else. Asking for the money back gets them blamed for being slow.',
     bullets: [
-      'Koi receipt nahi — payment ka proof sirf UPI screenshot',
-      'Flat hold hai ya nahi, likhit kuch nahi',
-      'Refund policy mooh-zubani, aur hamesha badal jaati hai'
+      'No receipt — the only proof is a payment screenshot',
+      'Nothing in writing says the property is actually held',
+      'The refund policy is verbal, and it changes to suit the moment'
     ]
   },
   solution: {
-    title: 'Token ko contract banao',
-    body: 'Payment hote hi 3 cheezein turant: PDF receipt WhatsApp pe, flat ka status "Locked" (listing pe dusron ko bhi dikhta hai), aur ek live countdown — "ye flat 24 ghante aapke liye locked hai". Refund policy receipt pe hi chhapi hoti hai: flat pasand nahi aaya to 24 ghante me 100% wapas.'
+    title: 'Turn the holding payment into a contract',
+    body: 'The moment payment lands, three things happen: a PDF receipt is sent, the listing switches to "Locked" where everyone can see it, and a live countdown starts — this property is held for you for 24 hours. The refund policy is printed on the receipt itself: change your mind within 24 hours and it is returned in full.'
   },
   outcomes: [
-    { metric: '24 ghante', label: 'Live countdown, flat sach me locked' },
-    { metric: '100%', label: 'Refund, likhit policy receipt pe' },
-    { metric: '10 second', label: 'Me PDF receipt WhatsApp pe' }
+    { metric: '24 hours', label: 'A live countdown on a genuinely locked property' },
+    { metric: '100%', label: 'Refund, with the policy printed on the receipt' },
+    { metric: '10 seconds', label: 'From payment to receipt in hand' }
   ],
   steps: [
-    { title: 'UPI se token', body: 'Tenant ₹2,000 UPI karta hai. Reference number system me record.' },
-    { title: 'Instant receipt', body: 'PDF receipt generate — token amount, flat ID, refund policy, dono ke naam. WhatsApp pe turant.' },
-    { title: 'Flat lock', body: 'Listing ka status "Locked" ho jaata hai. Doosra koi token nahi de sakta. Sabko dikhta hai.' },
-    { title: 'Countdown aur refund', body: 'Timer chalta hai. Tenant aage badhe to token rent me adjust. Mana kare to 24h me 100% refund, apne aap process.' }
+    { title: 'Pay the holding amount', body: 'The transfer reference is recorded against the booking.' },
+    { title: 'Receive the receipt', body: 'A PDF is generated immediately — amount, property reference, refund policy and both names — and delivered straight away.' },
+    { title: 'Lock the listing', body: 'The status becomes "Locked" publicly. No second holding payment can be taken on it.' },
+    { title: 'Count down, then settle', body: 'If the deal proceeds the amount is set against the first month. If not, the full refund is triggered automatically within 24 hours.' }
   ],
   capabilities: [
-    { icon: 'fa-file-pdf', title: 'Instant PDF receipt', body: 'WhatsApp pe 10 second me, official format.' },
-    { icon: 'fa-hourglass-start', title: 'Live countdown', body: 'Kitna time bacha, dono ko dikhta hai.' },
-    { icon: 'fa-lock', title: 'Real listing lock', body: 'Status public — koi aur token nahi de sakta.' },
-    { icon: 'fa-rotate-left', title: 'Likhit refund policy', body: 'Receipt pe hi chhapi, baad me badal nahi sakti.' },
-    { icon: 'fa-right-left', title: 'Rent me adjust', body: 'Deal pakki to token pehle mahine ke rent me adjust.' },
-    { icon: 'fa-bell', title: 'Expiry alert', body: '4 ghante bache to dono ko reminder.' }
+    { icon: 'fa-file-pdf', title: 'Instant PDF receipt', body: 'Delivered within seconds, in a proper format.' },
+    { icon: 'fa-hourglass-start', title: 'Live countdown', body: 'Time remaining, visible to both parties.' },
+    { icon: 'fa-lock', title: 'A real listing lock', body: 'The status is public — nobody else can hold it.' },
+    { icon: 'fa-rotate-left', title: 'Written refund policy', body: 'Printed on the receipt, so it cannot be rewritten later.' },
+    { icon: 'fa-right-left', title: 'Set against rent', body: 'If the deal completes, it comes off the first month.' },
+    { icon: 'fa-bell', title: 'Expiry alerts', body: 'Both sides are reminded with four hours remaining.' }
   ],
   demo: { type: 'countdown' },
   faqs: [
-    { q: 'Token refund kitne din me aata hai?', a: 'Policy 24 ghante ki hai aur refund usi UPI ID pe apne aap trigger hota hai. Bank ke hisaab se paisa 1-3 working days me dikhta hai.' },
-    { q: 'Agar owner mana kar de token lene ke baad?', a: 'Tenant ko 100% refund milta hai, aur owner ke trust score pe penalty lagti hai. Ye record public hota hai.' },
-    { q: '24 ghante kam hain, extend ho sakta hai?', a: 'Haan — tenant ek baar 24 ghante extend maang sakta hai. Owner approve kare to timer reset ho jaata hai.' },
-    { q: 'Ye payment gateway hai kya?', a: 'Nahi. Token UPI se seedha jaata hai, platform payment collect nahi karta. Platform record, receipt aur lock manage karta hai.' }
+    { q: 'How quickly does a refund arrive?', a: 'The policy is 24 hours, and the refund is triggered automatically to the account it came from. Banks typically take one to three working days to show it.' },
+    { q: 'What if the owner backs out after taking the money?', a: 'The renter gets a full refund and the owner takes a penalty on their trust score. That record is public.' },
+    { q: 'Can the 24 hours be extended?', a: 'Yes — the renter can request one extension of 24 hours. If the owner approves, the timer resets.' },
+    { q: 'Is this a payment gateway?', a: 'No. The money moves directly between the two parties; the platform never holds it. What the platform manages is the record, the receipt and the lock. If you intend to guarantee refunds yourself, read the note in docs/SUGGESTIONS.md before advertising that promise.' }
   ],
   related: ['transparent-pricing', 'digital-agreement', 'visit-booking']
 },
 
 {
   slug: 'digital-agreement',
-  name: 'Digital Rent Agreement',
+  name: 'Digital Rental Agreement',
   group: 'booking',
   icon: 'fa-file-signature',
-  tagline: 'E-stamp, Aadhaar e-Sign, owner + tenant + witness — sab ghar baithe.',
+  tagline: 'Stamping, digital signatures, owner, tenant and witness — all without anyone travelling.',
+  hi: { name: 'डिजिटल रेंट एग्रीमेंट', tagline: 'ई-स्टाम्प, डिजिटल सिग्नेचर, मालिक + किराएदार + गवाह — सब घर बैठे।' },
   personas: ['tenant', 'landlord', 'rental-broker', 'pg-owner'],
   problem: {
-    title: 'Agreement ke liye 2 din aur 3 chakkar',
-    body: 'Stamp paper lao, typist ke paas jao, owner ka time lo, tenant ka time lo, gawah dhoondo, notary ke chakkar lagao. 2 din, ₹1,500 aur bahut jhanjhat — har ek deal pe.',
+    title: 'Two days and three journeys for one agreement',
+    body: 'Buy the stamp paper, visit the typist, find a window when the owner is free, find another when the tenant is, locate a witness, then chase a notary. Two days and a meaningful fee — for every single deal.',
     bullets: [
-      'Owner aur tenant ka ek saath free hona hi sabse bada challenge',
-      'Typist ki galtiyan baad me mehengi padti hain',
-      'Agreement ki copy 6 mahine baad kisi ko nahi milti'
+      'Getting both parties free at the same time is the hardest part',
+      'Typing errors turn into expensive problems months later',
+      'Six months on, nobody can find their copy'
     ]
   },
   solution: {
-    title: 'Poora agreement, ghar baithe, 20 minute me',
-    body: 'Template platform pe already hai — jo rent, deposit aur policy listing me thi wahi auto-fill ho jaati hai. E-stamp online kharidta hai. Owner, tenant aur witness Aadhaar e-Sign se OTP daal ke sign karte hain. Final PDF teeno ke paas WhatsApp pe, aur hamesha portal me.'
+    title: 'The whole agreement in twenty minutes, from wherever everyone is',
+    body: 'The template already exists on the platform, and the rent, deposit and policy from the listing fill it automatically. Stamping is purchased online. Owner, tenant and witness each sign using a verified digital signature. The final PDF goes to all three and stays in the portal permanently.'
   },
   outcomes: [
-    { metric: '20 min', label: '2 din ki jagah' },
-    { metric: '3 sign', label: 'Owner, tenant, witness — sab remote' },
-    { metric: 'Hamesha', label: 'PDF portal me, kabhi gum nahi hota' }
+    { metric: '20 min', label: 'Instead of two days' },
+    { metric: '3 signatures', label: 'Owner, tenant and witness, all remote' },
+    { metric: 'Permanent', label: 'The PDF stays in the portal and cannot be lost' }
   ],
   steps: [
-    { title: 'Auto-fill', body: 'Listing ka rent, deposit, maintenance aur policy seedha agreement me. Typist ki galti ka chance zero.' },
-    { title: 'E-stamp', body: 'Sahi value ka e-stamp paper online. Stamp number agreement pe print.' },
-    { title: 'Aadhaar e-Sign', body: 'Teeno party ko link jaata hai. Aadhaar OTP se legally valid signature.' },
-    { title: 'PDF delivery', body: 'Signed PDF WhatsApp pe teeno ko. Portal me permanent copy. Renewal reminder 30 din pehle.' }
+    { title: 'Fill from the listing', body: 'Rent, deposit, maintenance and policy flow straight in. There is no opportunity for a typing error.' },
+    { title: 'Stamp it online', body: 'The correct value is purchased digitally and the reference printed on the agreement.' },
+    { title: 'Sign digitally', body: 'Each party gets a link and signs with a legally valid electronic signature.' },
+    { title: 'Deliver and remind', body: 'The signed PDF goes to all three, a permanent copy stays in the portal, and renewal is flagged 30 days ahead.' }
   ],
   capabilities: [
-    { icon: 'fa-stamp', title: 'Online e-stamp', body: 'Sahi denomination, stamp number agreement pe.' },
-    { icon: 'fa-fingerprint', title: 'Aadhaar e-Sign', body: 'OTP based, legally valid.' },
-    { icon: 'fa-users', title: 'Witness flow', body: 'Gawah bhi remote sign kar sakta hai.' },
-    { icon: 'fa-wand-magic-sparkles', title: 'Auto-fill from listing', body: 'Jo dikha tha wahi likha jaata hai.' },
-    { icon: 'fa-pen-nib', title: 'Draw signature', body: 'Aadhaar na ho to canvas pe signature + ID proof.' },
-    { icon: 'fa-calendar-xmark', title: 'Renewal alert', body: '30 din pehle dono ko reminder.' }
+    { icon: 'fa-stamp', title: 'Online stamping', body: 'Correct value, with the reference printed on the agreement.', region: 'IN' },
+    { icon: 'fa-fingerprint', title: 'Verified e-signature', body: 'OTP-based and legally valid where supported.', region: 'IN' },
+    { icon: 'fa-users', title: 'Remote witness', body: 'The witness signs from wherever they are.' },
+    { icon: 'fa-wand-magic-sparkles', title: 'Auto-fill from listing', body: 'What was advertised is what gets written down.' },
+    { icon: 'fa-pen-nib', title: 'Drawn signature fallback', body: 'Where e-signature is unavailable, sign on canvas with ID proof attached.' },
+    { icon: 'fa-calendar-xmark', title: 'Renewal alerts', body: 'Both parties reminded 30 days before expiry.' }
   ],
   demo: { type: 'agreement' },
   faqs: [
-    { q: 'Ye court me valid hai?', a: 'Aadhaar e-Sign IT Act ke under legally valid electronic signature hai, aur e-stamp genuine stamp duty hai. Dono milke agreement valid banate hain.' },
-    { q: 'Owner ke paas Aadhaar linked mobile nahi hai?', a: 'Phir draw-signature mode use hota hai — canvas pe signature plus ID proof upload. Thoda kam strong, par kaam chalta hai.' },
-    { q: '11 mahine se zyada ka agreement?', a: 'Haan, par 12 mahine se upar registration mandatory ho jaata hai. System aapko warn karta hai aur registration ka process bata deta hai.' }
+    { q: 'Is this legally valid?', a: 'Where OTP-based e-signature and digital stamping are recognised, yes — the signature is a valid electronic signature and the stamping is genuine duty. In regions where they are not, the platform produces the full agreement for wet signing instead.' },
+    { q: 'What if a party cannot use e-signature?', a: 'They sign on a canvas and upload ID proof. It is a little weaker evidentially, but it works.' },
+    { q: 'Can the term exceed a year?', a: 'Yes, though longer terms often make registration mandatory. The system warns you and explains the process rather than letting you create an unenforceable document.' }
   ],
   related: ['police-verification', 'token-lock', 'move-in-checklist']
 },
 
 {
   slug: 'police-verification',
-  name: 'Police Verification Auto-Fill',
+  name: 'Tenant Background Check Forms',
   group: 'booking',
   icon: 'fa-building-shield',
-  tagline: 'Tenant verification form apne aap bhara hua, bas print aur submit.',
+  tagline: 'The verification form, filled in from data you already hold. Review, print, submit.',
+  hi: { name: 'टेनेंट वेरिफिकेशन फॉर्म', tagline: 'वेरिफिकेशन फॉर्म अपने आप भरा हुआ — बस रिव्यू और सबमिट।' },
+  region: 'IN',
   personas: ['landlord', 'rental-broker', 'pg-owner'],
   problem: {
-    title: 'Legal requirement jise sab ignore karte hain',
-    body: 'Delhi-NCR me tenant police verification legally zaroori hai, par 90% log nahi karte — kyunki form lambi hai, thana door hai, aur kisi ko process pata nahi. Phir kuch galat hone pe poora ilzaam owner pe.',
+    title: 'A legal requirement that almost everybody ignores',
+    body: 'In many jurisdictions tenant verification is a legal obligation on the owner. Most owners skip it, because the form is long, the office is far and nobody explains the process. If something goes wrong afterwards, the liability lands squarely on the owner.',
     bullets: [
-      'Form me 30 field, sab haath se bharni padti hain',
-      'Owner ko pata hi nahi ki uski legal zimmedari hai',
-      'Kuch galat ho jaaye to owner legally phansta hai'
+      'Around thirty fields, all filled in by hand',
+      'Most owners do not know the obligation is theirs',
+      'When something does go wrong, it is the owner who is exposed'
     ]
   },
   solution: {
-    title: 'Jo data already hai, usse form bhar do',
-    body: 'Tenant ka naam, ID, permanent address, photo — sab onboarding me already liya ja chuka hai. Police verification form usi se auto-fill ho jaata hai. Owner sirf review karke print karta hai, ya online portal pe submit kar deta hai.'
+    title: 'Fill the form from the data you already collected',
+    body: 'Name, identity document, permanent address and photograph were all captured during onboarding. The verification form is populated from exactly that. The owner reviews it, signs, and either prints it or submits it through the relevant online portal.'
   },
   outcomes: [
-    { metric: '30 field', label: 'Apne aap bhare hue' },
-    { metric: '2 minute', label: 'Review aur print' },
-    { metric: 'Record', label: 'Submission ka proof portal me' }
+    { metric: '30 fields', label: 'Completed automatically' },
+    { metric: '2 minutes', label: 'To review and print' },
+    { metric: 'On record', label: 'Proof of submission kept in the portal' }
   ],
   steps: [
-    { title: 'Data already hai', body: 'Tenant onboarding me jo ID, photo aur address liya tha, wahi use hota hai.' },
-    { title: 'Form generate', body: 'State ka sahi format chuno, form bhara hua PDF ban jaata hai.' },
-    { title: 'Review & sign', body: 'Owner padhke sign kare. Galti ho to seedha edit.' },
-    { title: 'Submit & record', body: 'Online portal pe submit ya thane me jama. Acknowledgement portal me save.' }
+    { title: 'Reuse existing data', body: 'The identity document, photo and address captured at onboarding are used directly.' },
+    { title: 'Generate the form', body: 'Choose the correct regional format and a completed PDF is produced.' },
+    { title: 'Review and sign', body: 'The owner reads it through and corrects anything inline before signing.' },
+    { title: 'Submit and record', body: 'Submitted online or in person, with the acknowledgement saved to the portal.' }
   ],
   capabilities: [
-    { icon: 'fa-file-lines', title: 'State-wise format', body: 'Delhi, UP, Haryana — sahi form apne aap.' },
-    { icon: 'fa-wand-magic-sparkles', title: 'Auto-fill', body: 'Tenant data se 30 field bhare hue.' },
-    { icon: 'fa-image-portrait', title: 'Photo & ID attach', body: 'Uploaded documents form ke saath.' },
-    { icon: 'fa-print', title: 'Print-ready PDF', body: 'Sahi size, sahi margin, seedha print.' },
-    { icon: 'fa-circle-check', title: 'Acknowledgement', body: 'Submission ka proof portal me permanently.' },
-    { icon: 'fa-triangle-exclamation', title: 'Pending alert', body: 'Move-in ke 7 din baad tak na ho to reminder.' }
+    { icon: 'fa-file-lines', title: 'Region-specific formats', body: 'The correct form for the jurisdiction, selected automatically.' },
+    { icon: 'fa-wand-magic-sparkles', title: 'Auto-fill', body: 'Around thirty fields populated from tenant data.' },
+    { icon: 'fa-image-portrait', title: 'Photo and ID attached', body: 'Uploaded documents travel with the form.' },
+    { icon: 'fa-print', title: 'Print-ready PDF', body: 'Correct size and margins, ready to print as-is.' },
+    { icon: 'fa-circle-check', title: 'Acknowledgement record', body: 'Proof of submission stored permanently.' },
+    { icon: 'fa-triangle-exclamation', title: 'Pending alerts', body: 'A reminder if it is still outstanding a week after move-in.' }
   ],
   demo: { type: 'form' },
   faqs: [
-    { q: 'Platform police ko submit karta hai?', a: 'Nahi. Platform form bharta hai aur print/submit ready banata hai. Submission owner ko karni hoti hai — ye uski legal zimmedari hai.' },
-    { q: 'PG ke har tenant ka karna padta hai?', a: 'Haan, legally har tenant ka. Isi liye PG owners ke liye bulk generate ka option hai — 20 tenants ka form ek click me.' }
+    { q: 'Does the platform submit this to the authorities?', a: 'No. The platform fills the form and makes it ready to print or submit. The submission itself is the owner\'s legal responsibility and stays with them.' },
+    { q: 'Is it needed for every resident of a shared property?', a: 'Legally, yes, for each one. That is why bulk generation exists — twenty residents\' forms in a single action.' },
+    { q: 'Is this available outside its home region?', a: 'The auto-filled statutory forms are region-specific. Elsewhere the same data produces a general background-check pack you can hand to a local provider.' }
   ],
   related: ['digital-agreement', 'move-in-checklist', 'tenant-portal']
 },
@@ -249,45 +256,46 @@ module.exports = [
   name: 'Move-in & Move-out Checklist',
   group: 'booking',
   icon: 'fa-clipboard-check',
-  tagline: 'Meter reading, inventory aur chabi handover ki photo — deposit ka jhagda khatam.',
+  tagline: 'Meter readings, inventory and a photo of the keys changing hands. The deposit argument ends here.',
+  hi: { name: 'मूव-इन और मूव-आउट चेकलिस्ट', tagline: 'मीटर रीडिंग, इन्वेंट्री और चाबी हैंडओवर की फोटो — डिपॉज़िट का झगड़ा खत्म।' },
   personas: ['tenant', 'landlord', 'pg-owner', 'rental-broker'],
   problem: {
-    title: 'Deposit ka jhagda hamesha move-out pe hota hai',
-    body: 'Owner kehta hai deewar pe nishan the nahi, ab hain. Tenant kehta hai pehle se the. Meter reading kisi ne note nahi ki. Nateeja — deposit ka 30% kat jaata hai aur rishta kharab.',
+    title: 'The deposit argument always happens on the way out',
+    body: 'The owner says the marks on the wall are new. The tenant says they were always there. Nobody wrote down the meter reading. The result is a third of the deposit withheld and a relationship ruined.',
     bullets: [
-      'Move-in ki halat ka koi record nahi hota',
-      'Bijli ka final bill kiska, ye hamesha vivad',
-      'Geyser, AC, almari — kya tha kya nahi, yaad pe chalta hai'
+      'No record exists of what condition the property was in on day one',
+      'Whose final utility bill it is becomes a dispute every time',
+      'Appliances and fittings are tracked entirely by memory'
     ]
   },
   solution: {
-    title: 'Dono taraf se photo, dono taraf se sign',
-    body: 'Move-in ke din ek digital checklist — har kamre ki photo, meter ka close-up reading, inventory list (AC, geyser, fan, almari) aur chabi handover ki photo. Dono sign karte hain. Move-out pe wahi checklist side-by-side khulti hai. Jhagda karne ko kuch bachta hi nahi.'
+    title: 'Photographed by both sides, signed by both sides',
+    body: 'On move-in day, a digital checklist: a photo of every room, a close-up of the meter reading, an inventory of appliances and fittings, and a photo of the keys being handed over. Both parties sign. On the way out the same checklist opens side by side. There is simply nothing left to argue about.'
   },
   outcomes: [
-    { metric: 'Before/After', label: 'Har item ki do photo' },
-    { metric: 'Meter', label: 'Reading timestamp ke saath' },
-    { metric: '0 jhagda', label: 'Deposit settlement proof pe' }
+    { metric: 'Before/after', label: 'Two photographs of every item' },
+    { metric: 'Meters', label: 'Readings captured with a timestamp' },
+    { metric: 'No disputes', label: 'Deposit settled against evidence' }
   ],
   steps: [
-    { title: 'Move-in capture', body: 'Har kamra, meter, aur inventory item — photo khinchte jao, app list banata jaata hai.' },
-    { title: 'Dono sign', body: 'Owner aur tenant dono checklist pe digital sign karte hain. PDF dono ke paas.' },
-    { title: 'Move-out compare', body: 'Nikalte waqt wahi checklist dobara. Side-by-side before/after.' },
-    { title: 'Deposit settlement', body: 'Jo sach me badla hai sirf uska deduction. Baaki deposit turant wapas.' }
+    { title: 'Capture on move-in', body: 'Photograph each room, the meters and every inventory item. The app builds the list as you go.' },
+    { title: 'Both parties sign', body: 'Owner and tenant sign the checklist digitally, and both receive the PDF.' },
+    { title: 'Compare on move-out', body: 'The same checklist runs again, presented side by side with the original.' },
+    { title: 'Settle the deposit', body: 'Deductions only for what genuinely changed. The rest is returned immediately.' }
   ],
   capabilities: [
-    { icon: 'fa-camera-retro', title: 'Room-wise photos', body: 'Har kamre ki condition, timestamp ke saath.' },
-    { icon: 'fa-gauge', title: 'Meter reading photo', body: 'Bijli aur paani ka reading, close-up proof.' },
-    { icon: 'fa-list-check', title: 'Inventory list', body: 'AC, geyser, fan, almari — kitne aur kis halat me.' },
-    { icon: 'fa-key', title: 'Key handover proof', body: 'Kitni chabiyan di, photo ke saath.' },
-    { icon: 'fa-images', title: 'Before/after view', body: 'Move-out pe side-by-side comparison.' },
-    { icon: 'fa-file-invoice-dollar', title: 'Deposit calculation', body: 'Deduction sirf proof ke saath, line by line.' }
+    { icon: 'fa-camera-retro', title: 'Room-by-room photos', body: 'Condition of every room, timestamped.' },
+    { icon: 'fa-gauge', title: 'Meter photographs', body: 'Close-up proof of electricity and water readings.' },
+    { icon: 'fa-list-check', title: 'Inventory list', body: 'Every appliance and fitting, with its condition noted.' },
+    { icon: 'fa-key', title: 'Key handover proof', body: 'How many keys were handed over, photographed.' },
+    { icon: 'fa-images', title: 'Before/after view', body: 'Side-by-side comparison at move-out.' },
+    { icon: 'fa-file-invoice-dollar', title: 'Deposit calculation', body: 'Line by line, every deduction backed by evidence.' }
   ],
   demo: { type: 'checklist' },
   faqs: [
-    { q: 'Kitni photos chahiye hoti hain?', a: 'Minimum har kamre ki ek, meter ki ek, aur chabi ki ek. Zyada ho to behtar — app suggest karta rehta hai.' },
-    { q: 'Purane tenant jinka move-in checklist nahi tha?', a: 'Aaj ki date ka "current condition" checklist bana lo. Woh move-out ke liye baseline ban jaayega.' },
-    { q: 'PG beds ke liye bhi?', a: 'Haan — bed level pe. Har bed ka almari, mattress aur fittings ka record alag.' }
+    { q: 'How many photos are needed?', a: 'At minimum one per room, one of each meter and one of the keys. More is better, and the app keeps prompting.' },
+    { q: 'What about existing tenants with no move-in record?', a: 'Create a "current condition" checklist today. It becomes the baseline for their eventual move-out.' },
+    { q: 'Does this work for individual rooms and beds?', a: 'Yes, right down to bed level — storage, mattress and fittings recorded separately for each.' }
   ],
   related: ['digital-agreement', 'vacate-management', 'maintenance-desk']
 }

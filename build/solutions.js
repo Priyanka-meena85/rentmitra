@@ -2,134 +2,140 @@
  * RentMitraa — Problem → Solution catalog.
  * Drives /solutions.html and feeds the AI assistant's objection handling.
  * Every `fix` must reference a real feature slug from build/features/.
+ *
+ * English is the source language; `hi` carries the Hindi name and headline
+ * used by the language switcher.
  */
 
 const PILLARS = [
   {
     slug: 'trust',
-    name: 'Bharosa (Trust)',
+    name: 'Trust',
     icon: 'fa-shield-halved',
-    headline: 'Log aaj bhi broker pe bharosa nahi karte',
-    summary: 'Fake photo, purani listing aur chhupe hue charges — teeno milke har deal se pehle shak paida karte hain. Trust technical problem nahi hai, par iska solution technical hai: har daava verify karo aur verification dikhao.',
+    headline: 'People still do not believe what an agent tells them',
+    hi: { name: 'भरोसा', headline: 'लोग आज भी एजेंट पर भरोसा नहीं करते' },
+    summary: 'Stale photographs, expired listings and undisclosed charges combine to create doubt before any deal begins. Trust is not a technical problem, but the solution to it is: verify every claim, and then show the verification.',
     problems: [
       {
-        p: 'Listing ki photo purani hai ya kisi aur flat ki',
-        why: 'Tenant 3 ghante travel karke pahunchta hai aur 4 minute me samajh jaata hai ki dhoka hua.',
-        s: 'Har photo pe burn-in date stamp aur GPS-verified visit. Badge 7 din me khud expire ho jaata hai.',
+        p: 'The photos are old, or they belong to a different property',
+        why: 'Someone travels across the city and works out within minutes that they have been misled.',
+        s: 'A burned-in date stamp on every photo and a GPS-verified visit behind it. The badge expires by itself after seven days.',
         fix: ['verified-listings', 'video-tours']
       },
       {
-        p: 'Owner asli hai ya sub-broker, confirm karne ka tarika nahi',
-        why: 'Deal ke beech me pata chalta hai ki jo "owner" tha woh bhi ek broker tha.',
-        s: 'Aadhaar ya RERA se ek baar ID verification, phir har listing pe verified-owner tick.',
+        p: 'There is no way to confirm whether this is the owner or another agent',
+        why: 'It emerges mid-deal that the person described as the owner was an intermediary too.',
+        s: 'Identity verified once against official documents, then a verified-owner check on every listing they post.',
         fix: ['verified-listings', 'trust-score']
       },
       {
-        p: 'Testimonials fake lagte hain — sab 5-star, koi date nahi',
-        why: 'Sab 5-star hona hi sabse bada red flag hai. Koi padhta hi nahi.',
-        s: 'Review sirf us tenant ka jiska agreement us flat pe register hai. Move-in month aur property name ke saath. 2-star bhi public.',
+        p: 'Testimonials read as fabricated — all five stars, never a date',
+        why: 'Uniformly perfect reviews are the clearest warning sign there is, so nobody reads them.',
+        s: 'Reviews only from people whose agreement is registered against that property, shown with the move-in month. Low ratings stay public.',
         fix: ['real-reviews']
       },
       {
-        p: 'Owner deposit ka 30-40% kaat leta hai, tenant kuch nahi kar sakta',
-        why: 'Bharosa sirf ek taraf se maanga jaata hai — tenant ko parakha jaata hai, owner ko nahi.',
-        s: 'Dono ka public trust score. Owner ka score deposit refund speed aur repair response se banta hai.',
+        p: 'Owners withhold a large share of the deposit and tenants have no recourse',
+        why: 'Trust is demanded in one direction only — the tenant is assessed, the owner never is.',
+        s: 'A public score on both sides. The owner\'s is built from deposit return speed and repair response times.',
         fix: ['trust-score', 'move-in-checklist']
       },
       {
-        p: 'Photo dekhkar visit, aur visit pe nirasha',
-        why: 'Wide-angle photo kamre ko dugna dikhati hai. Seelan kabhi photo me nahi aati.',
-        s: '360° tour jisme tenant khud corner tak dekhe, aur live video call tour agent ke saath.',
+        p: 'Book a visit from photos, then be disappointed by the visit',
+        why: 'Wide-angle photography doubles the apparent size of a room, and damp never photographs at all.',
+        s: 'A 360° tour the visitor controls themselves, plus a live video call with the agent on request.',
         fix: ['video-tours', 'locality-map']
       }
     ]
   },
   {
     slug: 'money',
-    name: 'Paisa (Money Flow)',
-    icon: 'fa-indian-rupee-sign',
-    headline: 'Token ke baad kya hota hai — kisi ko clear nahi',
-    summary: 'Paisa jahan involve hota hai wahan sabse zyada confusion hai. Kitna lagega, kab lagega, wapas milega ya nahi — teeno sawaalon ka jawab abhi mooh-zubani milta hai. Har jawab likhit aur automatic hona chahiye.',
+    name: 'Money Flow',
+    icon: 'fa-sack-dollar',
+    headline: 'Nobody is clear about what happens after money changes hands',
+    hi: { name: 'पैसा', headline: 'पैसा देने के बाद क्या होता है — किसी को साफ नहीं' },
+    summary: 'Money is where the confusion concentrates. How much, when, and whether it comes back are all answered verbally today. Every one of those answers should be written down and automatic.',
     problems: [
       {
-        p: '₹12,000 wala flat asal me ₹26,000 maangta hai',
-        why: 'Deposit, maintenance, brokerage aur agreement charges hamesha baad me bataye jaate hain. Deal wahin toot ti hai.',
-        s: 'Pehli screen pe hi Total Move-in Cost ka breakdown. Jo dikha, wahi agreement me — warna token 100% refund.',
+        p: 'The advertised rent is less than half of what moving in actually costs',
+        why: 'Deposit, maintenance, agency fee and agreement charges are always disclosed afterwards. That is where deals collapse.',
+        s: 'A Total Move-in Cost breakdown on the first screen. What was shown is what goes in the agreement — or the booking amount is refunded in full.',
         fix: ['transparent-pricing', 'compare-properties']
       },
       {
-        p: 'Token dene ke baad sirf UPI screenshot milta hai',
-        why: 'Na receipt, na likhit guarantee ki flat hold hai. Agle din flat kisi aur ko.',
-        s: 'Instant PDF receipt WhatsApp pe, listing pe public "Locked" status, aur 24-ghante ka live countdown.',
+        p: 'A holding payment buys you nothing but a payment screenshot',
+        why: 'No receipt, nothing in writing that the property is held. The next day it has gone to somebody else.',
+        s: 'An instant PDF receipt, a publicly visible "Locked" status on the listing, and a live 24-hour countdown.',
         fix: ['token-lock']
       },
       {
-        p: 'Refund policy har baar badal jaati hai',
-        why: 'Jo baat likhi nahi gayi, woh baad me kabhi yaad nahi aati.',
-        s: 'Refund policy receipt pe hi chhapi hoti hai — flat pasand nahi aaya to 24 ghante me 100% wapas.',
+        p: 'The refund policy changes every time it is mentioned',
+        why: 'What was never written down is never remembered the same way twice.',
+        s: 'The refund policy is printed on the receipt itself — change your mind within 24 hours and it comes back in full.',
         fix: ['token-lock', 'digital-agreement']
       },
       {
-        p: 'Rent ka hisaab diary aur yaadasht pe chalta hai',
-        why: '12 tenants, 12 due dates, aadha cash aadha UPI — mahine ke end me kuch clear nahi hota.',
-        s: 'Collected, pending aur overdue live. Partial payment bhi sahi track. Receipt ek tap me.',
+        p: 'Rent is tracked in a notebook and in somebody\'s head',
+        why: 'Twelve tenants, twelve due dates, half in cash and half by transfer — nothing is clear by month end.',
+        s: 'Collected, pending and overdue, live. Part-payments tracked correctly. Receipts in one tap.',
         fix: ['rent-collection', 'monthly-billing']
       },
       {
-        p: 'Bijli ka hisaab har PG ka sabse bada jhagda hai',
-        why: 'Reading kisi ne note nahi ki, rate pe behas, aur koi proof nahi.',
-        s: 'Meter reading ya direct units, custom per-unit rate, aur meter ki photo bill ke saath attach.',
+        p: 'Electricity is the biggest recurring argument in shared housing',
+        why: 'Nobody recorded the reading, the rate is disputed, and there is no proof either way.',
+        s: 'Meter readings or direct units, your own per-unit rate, and a photo of the meter attached to the bill.',
         fix: ['electricity-billing', 'monthly-billing']
       },
       {
-        p: 'Rent to pata hai, bachaa kitna — kabhi pata nahi',
-        why: 'Plumber, safai, tanker — sab cash me jaata hai aur kahin likha nahi jaata.',
-        s: 'Category-wise expense tracking receipt attach ke saath, aur property-wise aaya/gaya/bacha.',
+        p: 'You know what came in. You never know what is left.',
+        why: 'Tradespeople, cleaning and deliveries are all paid in cash and recorded nowhere.',
+        s: 'Categorised expense tracking with receipts attached, and a per-property view of in, out and remaining.',
         fix: ['expense-tracker', 'owner-payouts']
       }
     ]
   },
   {
     slug: 'after-shift',
-    name: 'Shift Ke Baad (Retention)',
+    name: 'After the Move',
     icon: 'fa-house-chimney-user',
-    headline: 'Tenant shift ho gaya, aur broker gayab ho gaya',
-    summary: 'Yahi wo jagah hai jahan har broker fail hota hai aur jahan asli business chhupa hai. Deal ek baar hoti hai, par rent 11 mahine aata hai. Jo broker shift ke baad bhi kaam ka rehta hai, usi ko dobara call aata hai.',
+    headline: 'The tenant moves in and the agent disappears',
+    hi: { name: 'शिफ्ट के बाद', headline: 'किराएदार शिफ्ट हो गया, और एजेंट गायब' },
+    summary: 'This is where every agent loses, and where the real business is hiding. The deal happens once; the rent happens every month for a year. The agent who is still useful after the move is the one who gets called again.',
     problems: [
       {
-        p: 'Chabi mili, commission mila, baat khatam',
-        why: 'Deal ke baad koi relationship nahi bachta. Agli baar tenant kisi aur ko call karta hai.',
-        s: 'Tenant portal — bill, UPI payment, receipt aur complaint. Broker shift ke baad bhi beech me rehta hai.',
+        p: 'Keys handed over, commission paid, relationship over',
+        why: 'Nothing survives the transaction, so next time the tenant calls somebody else.',
+        s: 'A tenant portal with bills, payment, receipts and complaints. The agent stays in the relationship after the move.',
         fix: ['tenant-portal', 'maintenance-desk']
       },
       {
-        p: 'Har mahine "bill bhejo" ka reminder tenant ko dena padta hai',
-        why: 'Bill WhatsApp pe type hota hai, 40 baar, har mahine.',
-        s: 'Bill auto-draft, review karke generate, aur portal me hamesha available.',
+        p: 'The tenant has to chase for a bill every month',
+        why: 'Bills get typed out by hand, forty times over, every month.',
+        s: 'Bills draft themselves, you review and generate, and they stay permanently in the portal.',
         fix: ['monthly-billing', 'tenant-portal']
       },
       {
-        p: 'Complaint phone pe aati hai aur phone pe hi mar jaati hai',
-        why: 'Koi ticket nahi, koi accountability nahi. Teen din baad tenant dobara call karta hai.',
-        s: 'Ticket system photo ke saath, mistri assignment, after-photo proof, aur kharcha auto expense me.',
+        p: 'Complaints arrive by phone and die by phone',
+        why: 'No ticket means no accountability, so three days later the same call happens again.',
+        s: 'Ticketing with photos, tradesperson assignment, after-photo proof, and the cost recorded automatically.',
         fix: ['maintenance-desk', 'expense-tracker']
       },
       {
-        p: 'Rent reminder manually bhejne me har mahine 90 minute',
-        why: '40 tenants ko ek-ek karke message karna — aur phir bhi kuch chhoot jaate hain.',
-        s: 'n8n flow jo due se 3 din pehle, due date pe aur overdue pe apne aap WhatsApp bhejta hai, UPI link ke saath.',
+        p: 'Sending rent reminders by hand costs ninety minutes a month',
+        why: 'Forty tenants messaged one at a time — and some still get missed.',
+        s: 'A scheduled flow that messages three days before, on the due date and once overdue, each with a payment link.',
         fix: ['whatsapp-automation', 'rent-collection']
       },
       {
-        p: 'Deposit ka jhagda hamesha move-out pe hota hai',
-        why: 'Move-in ki halat ka koi record hi nahi tha.',
-        s: 'Move-in checklist — har kamre ki photo, meter reading, inventory. Move-out pe side-by-side comparison.',
+        p: 'The deposit argument always happens on the way out',
+        why: 'No record was ever made of the condition on day one.',
+        s: 'A move-in checklist with room photos, meter readings and inventory, compared side by side on move-out.',
         fix: ['move-in-checklist', 'vacate-management']
       },
       {
-        p: 'Tenant delete kiya to uske purane bills bhi chale gaye',
-        why: 'Purane records ki zarurat kabhi bhi pad sakti hai — tax, dispute, reference.',
-        s: 'Vacate hone pe tenant read-only history me jaata hai. Billing records hamesha available.',
+        p: 'Deleting a tenant takes their billing history with them',
+        why: 'Old records can be needed at any time — for tax, for a dispute, for a reference.',
+        s: 'On vacating, the tenant moves into read-only history. The billing records stay available.',
         fix: ['vacate-management', 'reports-invoices']
       }
     ]
@@ -138,43 +144,44 @@ const PILLARS = [
     slug: 'scale',
     name: 'Scale & Business',
     icon: 'fa-arrow-trend-up',
-    headline: 'Business broker ki capacity pe atak jaata hai',
-    summary: 'Ek aadmi din me 10 listing verify kar sakta hai, 20 lead handle kar sakta hai, aur bas. Jab tak har kaam manual hai, business kabhi 50 listings se aage nahi badhega. Automation hi growth hai.',
+    headline: 'The business is capped by one team\'s capacity',
+    hi: { name: 'स्केल और बिज़नेस', headline: 'बिज़नेस एजेंट की कैपेसिटी पर अटक जाता है' },
+    summary: 'One person can verify about ten listings and handle about twenty leads in a day, and that is the ceiling. While every task is manual the business never gets past a few dozen listings. Automation is the only route to growth.',
     problems: [
       {
-        p: 'Har listing agent khud banata hai — 40 minute ek ki',
-        why: 'Listings agent ke time pe depend karti hain. Isi liye 50 hain, 500 nahi.',
-        s: 'Owner self-listing — owner 2 minute me daale, agent 5 minute me verify kare.',
+        p: 'Every listing is built by an agent, at around forty minutes each',
+        why: 'Listings depend on agent time. That is precisely why there are fifty of them rather than five hundred.',
+        s: 'Owner self-listing — two minutes of the owner\'s time, five minutes of verification. This is the highest-leverage change available, because it increases how many listings exist rather than how well the existing ones convert.',
         fix: ['owner-self-listing', 'verified-listings']
       },
       {
-        p: 'Raat 11 baje aaya lead subah tak kisi aur ke paas chala jaata hai',
-        why: 'Pehla reply dene wala hi deal leta hai. Aap so rahe the.',
-        s: 'n8n lead auto-responder — 10 second me reply, CRM me entry, aur aapko alert.',
+        p: 'A lead that arrives late at night is gone by morning',
+        why: 'Whoever replies first takes the deal, and you were asleep.',
+        s: 'An auto-responder that replies within ten seconds, creates the CRM entry and alerts you.',
         fix: ['whatsapp-automation', 'broker-crm']
       },
       {
-        p: 'Teen din baad yaad hi nahi rehta ki kisne kya poocha tha',
-        why: 'Lead WhatsApp me hai, follow-up sirf yaad pe. 60% lead marr jaati hai.',
-        s: 'Pipeline — New se Rented tak 5 stage, har stage pe auto follow-up reminder.',
+        p: 'Three days on, nobody remembers who asked what',
+        why: 'Leads sit in a chat thread and follow-up runs on memory, so most of them die.',
+        s: 'A five-stage pipeline from new enquiry to closed, with an automatic follow-up reminder at each stage.',
         fix: ['broker-crm']
       },
       {
-        p: 'Support ke wahi 10 sawaal roz baar-baar type karne padte hain',
-        why: 'Har client wahi poochta hai, aur har baar aapka waqt jaata hai.',
-        s: 'Mitraa assistant jo aapke data pe trained hai — jawab turant, aur mushkil sawaal aap tak handover.',
+        p: 'The same ten support questions get typed out every day',
+        why: 'Every customer asks the same things, and every one costs you time.',
+        s: 'An assistant trained on your own data — instant answers, with hard questions handed over to you.',
         fix: ['ai-assistant', 'whatsapp-automation']
       },
       {
-        p: 'Income sirf commission pe — deal nahi to kamai zero',
-        why: 'Mahine ka kharcha fix hai, income har mahine alag.',
-        s: 'Owner subscription ₹599/saal aur listing boost ₹499 — recurring revenue commission ke upar.',
+        p: 'Income is commission only, so a month without a deal earns nothing',
+        why: 'Costs are fixed while income swings month to month.',
+        s: 'Owner subscriptions and paid listing promotion, as recurring revenue on top of commission.',
         fix: ['subscription-plans', 'owner-self-listing']
       },
       {
-        p: 'Khali flat ka nuksaan dikhta hi nahi, isliye action nahi hota',
-        why: 'Owner ko ye nahi dikhta ki har din ₹400 ja rahe hain.',
-        s: 'Vacancy loss alert rupay me, aur concrete suggestion — "₹500 kam karo, 3 din me bhar jaayega".',
+        p: 'The cost of an empty property is invisible, so nothing is done about it',
+        why: 'The owner cannot see the money leaving every single day.',
+        s: 'A vacancy loss alert expressed in money, with a concrete suggestion and a button that applies it.',
         fix: ['vacancy-intelligence', 'price-intelligence']
       }
     ]

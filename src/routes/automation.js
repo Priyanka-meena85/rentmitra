@@ -41,7 +41,7 @@ function agentWaLink(text) {
 function upiLink(amount, note) {
   // Standard UPI deep link. The payee VPA comes from env so it is never hard-coded.
   const vpa = process.env.UPI_VPA || 'sharmarentals@upi';
-  const name = encodeURIComponent(process.env.UPI_NAME || BRAND.legal);
+  const name = encodeURIComponent(process.env.UPI_NAME || BRAND.name);
   return `upi://pay?pa=${vpa}&pn=${name}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
 }
 
@@ -191,10 +191,10 @@ module.exports = async function handleAutomation(req, res, pathname, method, par
       const phone = digits(t && t.phone);
 
       const msg = kind === 'upcoming'
-        ? `Namaste ${name} ji, yaad dila raha hoon — ${r.dueDate} ko ${inr(pending)} ka rent due hai. ${r.property} ke liye. Koi dikkat ho to bata dijiye. — ${BRAND.legal}`
+        ? `Hello ${name}, a reminder that ${inr(pending)} of rent is due on ${r.dueDate} for ${r.property}. Let us know if anything is a problem. — ${BRAND.name}`
         : kind === 'due-today'
-          ? `Namaste ${name} ji, aaj rent ka din hai. ${inr(pending)} pending hai (${r.property}). Already bhej diya ho to ignore kar dijiye. — ${BRAND.legal}`
-          : `Namaste ${name} ji, ${Math.abs(diff)} din ho gaye — ${inr(pending)} abhi tak pending hai (${r.property}). Koi problem ho to bata dijiye, baat kar lete hain. — ${BRAND.legal}`;
+          ? `Hello ${name}, rent is due today. ${inr(pending)} is outstanding for ${r.property}. If you have already sent it, please ignore this. — ${BRAND.name}`
+          : `Hello ${name}, this is ${Math.abs(diff)} days past due — ${inr(pending)} is still outstanding for ${r.property}. If there is a problem, tell us and we will work it out. — ${BRAND.name}`;
 
       return {
         rentId: r.id,

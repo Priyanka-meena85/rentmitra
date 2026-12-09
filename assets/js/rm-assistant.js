@@ -23,10 +23,10 @@
     var fab = document.createElement('button');
     fab.className = 'rm-ai-fab';
     fab.id = 'rmAiFab';
-    fab.setAttribute('aria-label', 'Mitraa se baat karein');
+    fab.setAttribute('aria-label', 'Chat with ' + B.assistantName);
     fab.innerHTML =
       '<span class="rm-ai-fab__av"><i class="fa-solid fa-comment-dots"></i></span>' +
-      '<span><span class="rm-ai-fab__t">' + B.assistantName + ' se poochhein</span>' +
+      '<span><span class="rm-ai-fab__t">Ask ' + B.assistantName + '</span>' +
       '<span class="rm-ai-fab__s">Online</span></span>';
 
     var panel = document.createElement('div');
@@ -38,8 +38,8 @@
       '<div class="rm-ai-head">' +
         '<span class="rm-ai-head__av">M</span>' +
         '<span><span class="rm-ai-head__n">' + B.assistantName + '</span>' +
-        '<span class="rm-ai-head__s">' + B.agentName + ' ka assistant</span></span>' +
-        '<button class="rm-ai-x" id="rmAiX" aria-label="Band karein"><i class="fa-solid fa-xmark"></i></button>' +
+        '<span class="rm-ai-head__s">Assistant</span></span>' +
+        '<button class="rm-ai-x" id="rmAiX" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>' +
       '</div>' +
       '<div class="rm-ai-log" id="rmAiLog"></div>' +
       '<div class="rm-ai-sug" id="rmAiSug"></div>' +
@@ -83,8 +83,8 @@
   }
 
   function greeting() {
-    return 'Namaste! Main ' + B.assistantName + ' hoon, ' + B.agentName + ' ka assistant.\n\n' +
-      'Ghar dhoondhna hai, ya apni property manage karni hai? Bataiye.';
+    return 'Hello! I am ' + B.assistantName + ', the assistant for ' + B.teamName + '.\n\n' +
+      'Looking for a property, or managing one you already own? Tell me which.';
   }
 
   /* ---------------- rendering ---------------- */
@@ -140,7 +140,7 @@
     if (!actions || !actions.length) return;
     var html = actions.map(function (a) {
       if (a.type === 'wa') {
-        return '<a href="' + RM.waLink('Namaste ' + B.agentName + '! ' +
+        return '<a href="' + RM.waLink('Hello! ' +
           (history.length ? history[history.length - 2] && history[history.length - 2][1] : '')) +
           '" target="_blank" rel="noopener">' + RM.esc(a.label) + '</a>';
       }
@@ -163,12 +163,12 @@
       bot(r.reply);
       actionRow(r.actions);
       if (r.handover) {
-        sys('<i class="fa-solid fa-user-tie"></i> ' + B.agentName + ' ko aapka message bhej diya gaya hai.');
+        sys('<i class="fa-solid fa-user-tie"></i> Your message has been passed to the team.');
       }
       chips();
     }).catch(function (e) {
       t.remove();
-      bot('Abhi thodi dikkat aa rahi hai. Seedha ' + B.agentName + ' se baat kar lijiye — ' + B.phoneDisplay + '.');
+      bot('Something is not working on my side just now. Please contact the team directly on ' + B.phoneDisplay + '.');
       console.error('[rm-assistant]', e);
     }).then(function () {
       busy = false;
@@ -204,9 +204,9 @@
   function local(text) {
     if (!window.RMEngine || !window.RM_KB) {
       return {
-        reply: 'Mere paas abhi poora data load nahi hua. Seedha ' + B.agentName +
-          ' se baat kar lijiye — ' + B.phoneDisplay + '.',
-        handover: true, confidence: 0, actions: [{ label: 'WhatsApp karein', type: 'wa' }]
+        reply: 'My knowledge base has not finished loading. Please contact the team directly on '
+          + B.phoneDisplay + '.',
+        handover: true, confidence: 0, actions: [{ label: 'Message us', type: 'wa' }]
       };
     }
     var r = RMEngine.ask(text, window.RM_KB, window.RM_PERSONA);
