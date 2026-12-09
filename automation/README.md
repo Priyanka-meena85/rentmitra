@@ -1,34 +1,34 @@
 # WhatsApp Automation (n8n)
 
-Chaar ready workflows. n8n me import karo, do credentials daalo, chalu.
+Four ready-made workflows. Import them into n8n, add your credentials, and switch them on.
 
-| File | Kya karta hai | Trigger |
+| File | What it does | Trigger |
 |---|---|---|
-| `01-lead-autoresponder.json` | Naya WhatsApp message → Mitraa ka reply 10 sec me + CRM me lead + mushkil sawaal par agent ko alert | WhatsApp inbound |
-| `02-rent-reminders.json` | Due se 3 din pehle, due date par, aur overdue par reminder + UPI link | Cron, roz 10:00 AM |
-| `03-support-assistant.json` | Support sawaal — confident ho to auto reply, warna insaan ko transfer | Webhook |
-| `04-visit-followup.json` | Visit se 2 ghante pehle reminder, visit ke 3 ghante baad feedback | Cron, har ghante |
+| `01-lead-autoresponder.json` | New WhatsApp message → Mitraa replies within 10 sec + lead lands in the CRM + agent is alerted on tricky questions | WhatsApp inbound |
+| `02-rent-reminders.json` | Reminder + UPI link 3 days before due, on the due date, and when overdue | Cron, daily 10:00 AM |
+| `03-support-assistant.json` | Support question — auto reply when confident, otherwise hands over to a human | Webhook |
+| `04-visit-followup.json` | Reminder 2 hours before a visit, feedback request 3 hours after | Cron, hourly |
 
 ---
 
-## Pehle ye samajh lo
+## Understand this first
 
-**Platform khud WhatsApp message nahi bhejta.** Do mode hain:
+**The platform itself does not send WhatsApp messages.** There are two modes:
 
-1. **Automatic** — WhatsApp Business API (Meta Cloud API ya koi BSP) + n8n. Tabhi messages sach me apne aap jaate hain.
-2. **Prepare and send** — API ke bina. Platform message draft karta hai, WhatsApp khulta hai, aap recipient dekhkar Send dabate ho.
+1. **Automatic** — WhatsApp Business API (Meta Cloud API or a BSP) + n8n. Only then do messages actually go out on their own.
+2. **Prepare and send** — without the API. The platform drafts the message, WhatsApp opens, you check the recipient and press Send.
 
-Ye workflows mode 1 ke liye hain. Mode 2 me aap `/api/automation/rent-reminders` ka output dekhkar manually bhej sakte ho — har reminder ke saath `whatsAppLink` already bana hua aata hai.
+These workflows are for mode 1. In mode 2 you can look at the output of `/api/automation/rent-reminders` and send manually — every reminder already comes with a ready-made `whatsAppLink`.
 
 ---
 
-## Setup — 30 minute
+## Setup — 30 minutes
 
-### 1. Server chalu karo
+### 1. Start the server
 
 ```bash
-npm install     # koi dependency nahi hai, bas npm ko khush rakhne ke liye
-npm run build   # pages generate
+npm install     # no real dependencies, this just keeps npm happy
+npm run build   # generate pages
 npm start
 ```
 
@@ -36,64 +36,64 @@ Check: `http://localhost:4000/api/automation/health`
 
 ### 2. Environment variables
 
-Server start karne se pehle set karo:
+Set these before starting the server:
 
 ```bash
-# ZAROORI agar server public hai — warna koi bhi aapka data padh lega
-AUTOMATION_TOKEN=koi-lamba-random-string
+# REQUIRED if the server is public — otherwise anyone can read your data
+AUTOMATION_TOKEN=some-long-random-string
 
-# Rent reminder me UPI link ke liye
-UPI_VPA=aapka-vpa@bank
-UPI_NAME=Sharma Rentals
+# For the UPI link in rent reminders
+UPI_VPA=your-vpa@bank
+UPI_NAME=RentMitraa
 
-# Optional: assistant ke jawab ki bhasha behtar karne ke liye.
-# Facts phir bhi knowledge base se hi aate hain, model se nahi.
+# Optional: improves the phrasing of the assistant's answers.
+# Facts still come from the knowledge base, never from the model.
 CLAUDE_API_KEY=sk-ant-...
 CLAUDE_MODEL=claude-haiku-5-5
 ```
 
-PowerShell me:
+In PowerShell:
 ```powershell
-$env:AUTOMATION_TOKEN = "koi-lamba-random-string"
-$env:UPI_VPA = "aapka-vpa@bank"
+$env:AUTOMATION_TOKEN = "some-long-random-string"
+$env:UPI_VPA = "your-vpa@bank"
 npm start
 ```
 
-### 3. n8n me import
+### 3. Import into n8n
 
-1. n8n kholo → **Workflows** → **Import from File**
-2. Chaaron JSON import karo
-3. Har workflow me `localhost:4000` ko apne server ke URL se badlo (agar n8n alag machine par hai)
+1. Open n8n → **Workflows** → **Import from File**
+2. Import all four JSON files
+3. In each workflow, replace `localhost:4000` with your server's URL (if n8n runs on a different machine)
 
-### 4. n8n ke environment variables
+### 4. n8n environment variables
 
-n8n me ye set karo (Settings → Variables, ya `.env`):
+Set these in n8n (Settings → Variables, or `.env`):
 
-| Variable | Kya |
+| Variable | What it is |
 |---|---|
-| `AUTOMATION_TOKEN` | wahi jo server par set kiya |
-| `WHATSAPP_PHONE_NUMBER_ID` | Meta ke WhatsApp Business account se |
-| `AGENT_WHATSAPP_NUMBER` | Sharma Ji ka number, `919876543210` format me |
+| `AUTOMATION_TOKEN` | the same value you set on the server |
+| `WHATSAPP_PHONE_NUMBER_ID` | from your Meta WhatsApp Business account |
+| `AGENT_WHATSAPP_NUMBER` | the agent's number, in `919876543210` format |
 
 ### 5. WhatsApp credential
 
-n8n ke WhatsApp node me apna Meta Cloud API credential lagao. Meta Business Manager se:
+Put your Meta Cloud API credential in n8n's WhatsApp node. From Meta Business Manager:
 - Phone Number ID
 - Permanent Access Token
 
 ### 6. Activate
 
-Har workflow ka toggle **Active** karo. Pehle ek test message bhejkar dekho.
+Toggle each workflow to **Active**. Send a test message first to check it works.
 
 ---
 
-## API endpoints (jo workflows use karte hain)
+## API endpoints (used by the workflows)
 
-Sab par `X-Automation-Token` header lagta hai, agar `AUTOMATION_TOKEN` set hai.
+All of these require the `X-Automation-Token` header, if `AUTOMATION_TOKEN` is set.
 
 ### `POST /api/automation/whatsapp/inbound`
 ```json
-{ "from": "919812345678", "name": "Ankit", "message": "2bhk indirapuram kitne ka hai" }
+{ "from": "919812345678", "name": "Ankit", "message": "What's the rent for a 2BHK?" }
 ```
 Returns:
 ```json
@@ -107,52 +107,52 @@ Returns:
   "agentWhatsApp": "https://wa.me/..."
 }
 ```
-Naya number pehli baar likhe to lead apne aap CRM me `New` stage par aa jaata hai.
+The first time a new number writes in, the lead automatically lands in the CRM at the `New` stage.
 
 ### `GET /api/automation/rent-reminders?window=3`
-Jin tenants ka rent `window` din me due hai, due aaj hai, ya overdue hai — unki list, ready message aur UPI link ke saath.
+Tenants whose rent is due within `window` days, due today, or overdue — with the ready-made message and UPI link.
 
 ### `GET /api/automation/leads`
-Pipeline snapshot, stage-wise count ke saath.
+A pipeline snapshot, with a count per stage.
 
 ### `POST /api/automation/delivery-log`
-n8n batata hai kya sach me bheja gaya. `GET` se pichhle 100 dekh sakte ho.
+n8n reports what was actually sent. `GET` shows the last 100.
 
 ---
 
-## Mitraa ko train karna
+## Training Mitraa
 
-Jo sawaal Mitraa answer nahi kar paaya, unki list:
+The list of questions Mitraa couldn't answer:
 
 ```
 GET /api/assistant/training
 ```
 
-Jo sawaal baar-baar aa rahe hain, unhe `src/assistant/knowledge.js` ke `CUSTOM_QA` me add karo:
+Add the questions that keep coming up to `CUSTOM_QA` in `src/assistant/knowledge.js`:
 
 ```js
 {
   id: 'parking-charge',
-  match: ['parking', 'gaadi khadi', 'car parking charge', 'scooter'],
-  answer: 'Parking ka charge listing me alag line item hota hai...',
+  match: ['parking', 'car parking charge', 'scooter parking', 'vehicle parking'],
+  answer: 'Parking charges appear as a separate line item on the listing...',
   feature: 'transparent-pricing'
 }
 ```
 
-Phir `npm run build && npm test`. Bas — ab Mitraa ye seekh gaya, web par bhi aur WhatsApp par bhi.
+Then `npm run build && npm test`. That's it — Mitraa has now learned it, on the web and on WhatsApp both.
 
-**Kabhi mat bhoolo:** jo baat platform sach me nahi karta, uska `answer` me saaf "nahi" likho. `POLICY` array usi ke liye hai, aur woh baaki sab answers se upar chalti hai.
+**Never forget:** for anything the platform genuinely doesn't do, say so plainly in the `answer` — a clear "no". That's what the `POLICY` array is for, and it takes priority over every other answer.
 
 ---
 
-## Spam se bacho
+## Avoid getting banned
 
-WhatsApp par ban lag jaana asaan hai. Rules:
+It's easy to get banned on WhatsApp. Rules:
 
-- Sirf apne tenants aur apne leads ko bhejo — jinhone aapko pehle message kiya ho ya consent diya ho
-- Template messages Meta se approve karao (promotional content ke liye zaroori)
-- Rate limit: `02-rent-reminders.json` me 3-second wait node already hai
-- Starter plan par din me 10 reminder se zyada mat bhejo
-- Opt-out ("STOP" / "band karo") hamesha honour karo
+- Only message your own tenants and leads — people who've messaged you first or given consent
+- Get template messages approved by Meta (required for promotional content)
+- Rate limit: `02-rent-reminders.json` already has a 3-second wait node
+- On the Starter plan, don't send more than 10 reminders a day
+- Always honour opt-out ("STOP")
 
-Meta ke apne rate limits alag hain aur woh aapke quality rating par depend karte hain.
+Meta has its own separate rate limits, and they depend on your quality rating.

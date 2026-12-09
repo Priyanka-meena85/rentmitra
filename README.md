@@ -1,6 +1,7 @@
-# RentMitraa — Sharma Rentals
+# RentMitraa
 
-Property platform for **rental brokers, PG owners, landlords, resale/plot dealers, builders and tenants**.
+Property platform for **rental brokers, sales & resale agents, landlords, co-living/PG operators,
+developers, buyers & sellers, and tenants** — for any property type, anywhere.
 Verified listings, transparent move-in pricing, rent collection, WhatsApp automation and a trained assistant.
 
 ---
@@ -27,7 +28,7 @@ d:\tenant\
 │   └── index.html          GENERATED — feature directory with group filter
 │
 ├── build/                  THE CONTENT LIVES HERE
-│   ├── catalog.js          brand, 6 personas, 8 groups
+│   ├── catalog.js          brand, 7 personas, 8 groups
 │   ├── features/*.js       32 features, one file per group
 │   ├── solutions.js        4 pillars, 23 problems → feature mapping
 │   ├── template.js         page templates + the 4 plans
@@ -81,18 +82,21 @@ A new feature needs a `demo.type`. If it reuses an existing one (`movein-cost`, 
 
 ## Mitraa — the assistant
 
-Trained on this platform's own catalog: 163 knowledge entries built from the 32 features,
+Trained on this platform's own catalog: 165 knowledge entries built from the 32 features,
 their FAQs, the 23 mapped problems, hand-written Q&A, and **6 policy entries that override
 everything else**.
 
 Design decisions worth knowing:
 
 - **It never invents a number.** Prices come from knowledge entries, not from a model.
-- **Policies outrank everything.** "Rent apne aap collect hota hai?" always gets the honest no.
+- **Policies outrank everything.** "Does rent get collected automatically?" always gets the
+  honest no.
 - **It hands over rather than guesses.** Below a confidence floor of 0.26 it routes to a human.
-  An evidence gate stops a single stray word matching — `"cricket match ka score batao"` hands
-  over instead of answering with a rent formula.
-- **It doesn't pretend to be human.** Asked directly, it says it is Sharma Ji's digital assistant.
+  An evidence gate stops a single stray word matching — a question like `"what's the cricket
+  score"` hands over instead of answering with a rent formula.
+- **It understands Hinglish too.** English is the answer language; a question typed in Hinglish
+  (romanised Hindi mixed with English) still resolves to the same answer.
+- **It doesn't pretend to be human.** Asked directly, it says it is RentMitraa's digital assistant.
 - **Same engine both sides.** `src/assistant/engine.js` is UMD and is copied to the browser at
   build time, so the web widget and the WhatsApp bot answer identically — and the widget still
   works with the server down or the page opened from disk.
@@ -126,6 +130,8 @@ See [automation/README.md](automation/README.md) for the n8n setup.
 
 ## Before you deploy
 
+- [ ] **Agent Portal authentication.** The dashboard in `index.html` has no login — anyone who
+      finds the page sees every tenant's name, phone and ID reference. Not optional before launch.
 - [ ] `AUTOMATION_TOKEN` set — without it the automation endpoints are **open to anyone**
 - [ ] `UPI_VPA` and `UPI_NAME` set, or reminders carry a placeholder UPI id
 - [ ] `npm run check` passes

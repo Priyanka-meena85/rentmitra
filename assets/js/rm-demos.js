@@ -122,9 +122,9 @@
           '<span class="rm-badge rm-badge--olive" style="margin-left:auto"><i class="fa-solid fa-circle-check"></i>Verified move-in</span>' +
         '</div>' +
         '<p style="font-size:.86rem;color:var(--rm-stone-700);line-height:1.6">' + r.tx + '</p>' +
-        '<div style="font-size:.72rem;color:var(--rm-stone-500);margin-top:6px">' + r.fl + ' &middot; shift kiya ' + r.mo + '</div>' +
+        '<div style="font-size:.72rem;color:var(--rm-stone-500);margin-top:6px">' + r.fl + ' &middot; moved in ' + r.mo + '</div>' +
       '</div>';
-    }).join('') + note('3-star review bhi public hai. Negative hide karne ka option kisi ke paas nahi — isi se baaki reviews pe bharosa banta hai.');
+    }).join('') + note('A 3-star review stays public too. Nobody has the option to hide a negative one — that is exactly why the rest of the reviews can be trusted.');
   };
 
   /* ---------------- DISCOVER ---------------- */
@@ -132,9 +132,9 @@
     var all = [
       { t: '1 bed, Riverside Court', r: 12000, a: 'Bachelor Allowed', nv: true, pet: false },
       { t: '2 bed, Maple Heights', r: 14500, a: 'Family / Bachelor Both', nv: true, pet: true },
-      { t: '2BHK Shipra Suncity', r: 16000, a: 'Family Only', nv: false, pet: false },
+      { t: '2BHK Parkside Residency', r: 16000, a: 'Family Only', nv: false, pet: false },
       { t: 'Women-only shared room, Oak Street', r: 7500, a: 'Women Only', nv: false, pet: false },
-      { t: '3BHK ATS Pristine', r: 24000, a: 'Family Only', nv: true, pet: true }
+      { t: '3BHK Pristine Residences', r: 24000, a: 'Family Only', nv: true, pet: true }
     ];
     var filters = { a: null, nv: false, pet: false, max: 30000 };
     n.innerHTML =
@@ -158,10 +158,10 @@
             return row('<i class="fa-solid fa-house" style="color:var(--rm-terra-700)"></i> ' + p.t +
               ' <span class="rm-badge rm-badge--cream">' + p.a + '</span>', inr(p.r) + '/mo');
           }).join('') + '<div style="margin-top:12px;font-size:.8rem;color:var(--rm-olive-700);font-weight:700">' +
-            '<i class="fa-solid fa-circle-check"></i> ' + out.length + ' flat mile — ' + (5 - out.length) + ' chhant gaye</div>'
+            '<i class="fa-solid fa-circle-check"></i> ' + out.length + ' matches found — ' + (5 - out.length) + ' filtered out</div>'
         : '<div style="padding:22px;text-align:center;color:var(--rm-stone-500);font-size:.86rem">' +
           '<i class="fa-solid fa-bell" style="font-size:1.4rem;color:var(--rm-terra-600);margin-bottom:9px;display:block"></i>' +
-          'Koi match nahi. Search save karein — naya flat aate hi WhatsApp pe alert.</div>';
+          'No matches. Save this search — get a WhatsApp alert the moment a new flat is listed.</div>';
     }
     n.querySelector('#sRange').addEventListener('input', function (e) {
       filters.max = +e.target.value;
@@ -215,15 +215,15 @@
       '<td style="padding:14px 8px;text-align:right;font-weight:800;font-family:var(--rm-serif);font-size:1.1rem;color:var(--rm-h-300)">' + inr(tot(a)) + '</td>' +
       '<td style="padding:14px 8px;text-align:right;font-weight:800;font-family:var(--rm-serif);font-size:1.1rem">' + inr(tot(b)) + '</td></tr>' +
       '</tbody></table></div>' +
-      note('Rent me sirf ₹2,500 ka farak tha — shift karne ke kharche me ' + inr(tot(b) - tot(a)) + ' ka nikla.');
+      note('The rent difference was only ₹2,500 — but the total move-in cost differed by ' + inr(tot(b) - tot(a)) + '.');
   };
 
   D.map = function (n) {
     var pts = [
-      ['fa-train-subway', 'Vaishali Metro', '6 min walk'],
+      ['fa-train-subway', 'Metro Station', '6 min walk'],
       ['fa-school', 'St. Andrews School', '11 min'],
-      ['fa-cart-shopping', 'Shipra Mall', '8 min'],
-      ['fa-hospital', 'Yashoda Hospital', '14 min'],
+      ['fa-cart-shopping', 'City Mall', '8 min'],
+      ['fa-hospital', 'City Hospital', '14 min'],
       ['fa-building-columns', 'ATM / Bank', '4 min'],
       ['fa-bus', 'Bus Stop', '3 min']
     ];
@@ -234,13 +234,13 @@
         '<div style="width:44px;height:44px;border-radius:50%;background:var(--rm-terra-700);color:#fff;' +
         'display:grid;place-items:center;box-shadow:0 0 0 10px rgba(55,48,163,.16)"><i class="fa-solid fa-house"></i></div>' +
         '<span style="position:absolute;bottom:9px;left:11px;font-size:.68rem;color:var(--rm-stone-600);' +
-        'background:rgba(255,255,255,.9);padding:3px 9px;border-radius:99px">Approx location — exact address visit confirm hone par</span>' +
+        'background:rgba(255,255,255,.9);padding:3px 9px;border-radius:99px">Approx location — exact address shared once the visit is confirmed</span>' +
       '</div>' +
       pts.map(function (p) {
         return row('<i class="fa-solid ' + p[0] + '" style="color:var(--rm-terra-700);width:16px"></i> ' + p[1], p[2]);
       }).join('') +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">' +
-        '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-droplet"></i>24h paani</span>' +
+        '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-droplet"></i>24h water</span>' +
         '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-plug-circle-bolt"></i>Zero power cut</span>' +
         '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-shield-halved"></i>Night safety 9.2/10</span>' +
       '</div>';
@@ -249,16 +249,16 @@
   D.bar = function (n) {
     n.innerHTML = bars([
       { l: 'Society average (2BHK)', v: 13500, t: inr(13500), c: '' },
-      { l: 'Ye flat', v: 12000, t: inr(12000) + ' ↓ 11%', c: 'rm-bar__fill--olive' },
-      { l: 'Sabse mehenga is society me', v: 16500, t: inr(16500), c: 'rm-bar__fill--maroon' }
+      { l: 'This flat', v: 12000, t: inr(12000) + ' ↓ 11%', c: 'rm-bar__fill--olive' },
+      { l: 'Most expensive in this society', v: 16500, t: inr(16500), c: 'rm-bar__fill--maroon' }
     ]) +
     '<div style="margin-top:18px;padding:16px;background:var(--rm-olive-50);border:1px solid rgba(67,56,202,.24);' +
     'border-radius:14px;display:flex;gap:12px;align-items:flex-start">' +
       '<i class="fa-solid fa-tag" style="color:var(--rm-olive-700);margin-top:3px"></i>' +
       '<div><strong style="font-size:.88rem;color:var(--rm-olive-700)">Below Market</strong>' +
-      '<p style="font-size:.83rem;color:var(--rm-stone-600);margin-top:3px">Is society me 2BHK ka average rent ' + inr(13500) +
-      ' hai. Ye flat ' + inr(12000) + ' me hai — ' + inr(1500) + ' sasta.</p></div></div>' +
-      note('Jahan is area ka data kam hota hai, wahan "limited data" likha aata hai — guess ko sach ki tarah pesh nahi kiya jaata.');
+      '<p style="font-size:.83rem;color:var(--rm-stone-600);margin-top:3px">The average rent for a 2BHK in this society is ' + inr(13500) +
+      '. This flat is ' + inr(12000) + ' — ' + inr(1500) + ' cheaper.</p></div></div>' +
+      note('Where data for an area is thin, it says "limited data" — a guess is never presented as fact.');
   };
 
   /* ---------------- BOOKING ---------------- */
@@ -267,18 +267,18 @@
     n.innerHTML =
       '<label class="rm-field"><span>Monthly rent: <b id="mcR">' + inr(rent) + '</b></span>' +
       '<input class="rm-slider" type="range" id="mcRent" min="5000" max="40000" step="500" value="12000"></label>' +
-      '<label class="rm-field"><span>Security deposit: <b id="mcDm">1 mahina</b></span>' +
+      '<label class="rm-field"><span>Security deposit: <b id="mcDm">1 month</b></span>' +
       '<input class="rm-slider" type="range" id="mcDep" min="0" max="3" step="1" value="1"></label>' +
       '<div id="mcRows" style="margin-top:6px"></div>' +
-      '<div class="rm-total"><span class="rm-total__l">Shift karne ka total</span>' +
+      '<div class="rm-total"><span class="rm-total__l">Total move-in cost</span>' +
       '<span class="rm-total__v" id="mcTot">₹0</span></div>' +
-      note('Yahi number agreement me aata hai. Agar owner baad me kuch extra maange, tenant ka token 100% refund hota hai.');
+      note('This is the exact number that appears in the agreement. If an owner asks for anything extra later, the tenant\'s token is 100% refundable.');
     function calc() {
       var d = rent * dep;
       n.querySelector('#mcRows').innerHTML =
-        row('Pehle mahine ka rent', inr(rent)) +
+        row('First month rent', inr(rent)) +
         row('Maintenance', inr(maint)) +
-        row('Security deposit (' + dep + ' mahina)', inr(d)) +
+        row('Security deposit (' + dep + ' month/s)', inr(d)) +
         row('Brokerage', brok ? inr(brok) : '<span style="color:var(--rm-olive-700)">ZERO</span>') +
         row('Agreement + e-stamp', inr(agree));
       n.querySelector('#mcTot').textContent = inr(rent + maint + d + brok + agree);
@@ -288,7 +288,7 @@
     });
     n.querySelector('#mcDep').addEventListener('input', function (e) {
       dep = +e.target.value;
-      n.querySelector('#mcDm').textContent = dep === 0 ? 'Zero deposit' : dep + ' mahina';
+      n.querySelector('#mcDm').textContent = dep === 0 ? 'Zero deposit' : dep + ' month/s';
       calc();
     });
     calc();
@@ -301,15 +301,15 @@
       '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:9px;margin-bottom:16px" id="slDays"></div>' +
       '<div class="rm-chips" id="slTimes" style="margin-bottom:16px"></div>' +
       '<div id="slOut"></div>' +
-      '<button class="rm-btn rm-btn--primary rm-btn--block" id="slGo" disabled>Slot chunein</button>';
-    var days = ['Aaj', 'Kal', 'Parsū', 'Shukr', 'Shani'], dsel = 0;
+      '<button class="rm-btn rm-btn--primary rm-btn--block" id="slGo" disabled>Select a slot</button>';
+    var days = ['Today', 'Tomorrow', 'Day 3', 'Day 4', 'Day 5'], dsel = 0;
     n.querySelector('#slDays').innerHTML = days.map(function (d, i) {
       return '<button class="rm-chip' + (i === 0 ? ' is-on' : '') + '" data-d="' + i + '" style="flex-shrink:0">' + d + '</button>';
     }).join('');
     n.querySelector('#slTimes').innerHTML = slots.map(function (s) {
       var t = taken.indexOf(s) > -1;
       return '<button class="rm-chip" data-s="' + s + '"' + (t ? ' disabled style="opacity:.4;cursor:not-allowed"' : '') + '>' +
-        s + (t ? ' <span style="font-size:.66rem">(bhara)</span>' : '') + '</button>';
+        s + (t ? ' <span style="font-size:.66rem">(booked)</span>' : '') + '</button>';
     }).join('');
     n.querySelectorAll('#slDays .rm-chip').forEach(function (c) {
       c.addEventListener('click', function () {
@@ -323,7 +323,7 @@
         n.querySelectorAll('#slTimes .rm-chip').forEach(function (x) { x.classList.remove('is-on'); });
         c.classList.add('is-on'); picked = c.getAttribute('data-s');
         n.querySelector('#slGo').disabled = false;
-        n.querySelector('#slGo').textContent = 'Visit confirm karein';
+        n.querySelector('#slGo').textContent = 'Confirm visit';
       });
     });
     n.querySelector('#slGo').addEventListener('click', function () {
@@ -333,11 +333,11 @@
           '<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px">' +
           '<i class="fa-solid fa-circle-check" style="color:var(--rm-olive-700)"></i>' +
           '<strong style="font-size:.9rem">' + id + ' confirm</strong></div>' +
-          row('Kab', days[dsel] + ', ' + picked) +
+          row('When', days[dsel] + ', ' + picked) +
           row('Agent', '<strong>R. Mehta</strong> ★ 4.8') +
           row('Number', '98765 43210') +
           '<div style="font-size:.76rem;color:var(--rm-stone-600);margin-top:11px">' +
-          '<i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Confirmation WhatsApp pe gaya. Reminder 2 ghante pehle.</div>' +
+          '<i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Confirmation sent on WhatsApp. Reminder 2 hours before.</div>' +
         '</div>';
       RM.toast(id + ' booked.');
     });
@@ -348,9 +348,9 @@
     n.innerHTML =
       '<div style="text-align:center;padding:22px;background:var(--rm-char-900);border-radius:16px;color:#fff;margin-bottom:18px">' +
         '<div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rm-cream-400);font-weight:800">' +
-        'Ye flat aapke liye locked hai</div>' +
+        'This flat is locked for you</div>' +
         '<div id="cdT" style="font-family:var(--rm-serif);font-size:2.5rem;font-weight:800;margin:9px 0;font-variant-numeric:tabular-nums">--:--:--</div>' +
-        '<div style="font-size:.76rem;color:#94A3B8">Is dauraan koi aur token nahi de sakta</div>' +
+        '<div style="font-size:.76rem;color:#94A3B8">No one else can place a token during this time</div>' +
       '</div>' +
       '<div style="border:1px dashed var(--rm-line);border-radius:14px;padding:18px;background:#fff">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
@@ -358,10 +358,10 @@
         '<span class="rm-badge rm-badge--olive">TKN-2048</span></div>' +
         row('Flat', 'Riverside Court, 1 bed') +
         row('Token amount', '<strong>' + inr(2000) + '</strong>') +
-        row('Set against first month', 'Haan') +
-        row('Refund policy', '<span style="color:var(--rm-olive-700)">24h me 100%</span>') +
+        row('Set against first month', 'Yes') +
+        row('Refund policy', '<span style="color:var(--rm-olive-700)">100% within 24h</span>') +
         '<button class="rm-btn rm-btn--wa rm-btn--block" style="margin-top:14px" id="cdSend">' +
-        '<i class="fa-brands fa-whatsapp"></i> Receipt WhatsApp pe bhejein</button>' +
+        '<i class="fa-brands fa-whatsapp"></i> Send receipt on WhatsApp</button>' +
       '</div>';
     function tick() {
       var d = Math.max(0, end - Date.now());
@@ -377,9 +377,9 @@
   D.agreement = function (n) {
     var steps = [
       ['fa-wand-magic-sparkles', 'Auto-fill', 'Rent, deposit and policy flow from the listing', 'done'],
-      ['fa-stamp', 'E-stamp', '₹100 ka e-stamp — IN-DL98237465', 'done'],
+      ['fa-stamp', 'E-stamp', 'e-stamp of ₹100 — IN-DL98237465', 'done'],
       ['fa-fingerprint', 'Owner e-Sign', 'Sunil Gupta — Aadhaar OTP verified', 'done'],
-      ['fa-fingerprint', 'Tenant e-Sign', 'Rahul Verma — OTP ka intezaar', 'wait'],
+      ['fa-fingerprint', 'Tenant e-Sign', 'Rahul Verma — awaiting OTP', 'wait'],
       ['fa-user-check', 'Witness e-Sign', 'Link sent', 'pending']
     ];
     n.innerHTML = steps.map(function (s) {
@@ -393,27 +393,27 @@
     }).join('') +
     '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">' +
       '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-shield-halved"></i>IT Act valid e-Sign</span>' +
-      '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-clock"></i>Ab tak 14 minute</span>' +
-    '</div>' + note('Aadhaar-linked mobile na ho to draw-signature mode use hota hai — canvas signature plus ID proof.');
+      '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-clock"></i>14 minutes so far</span>' +
+    '</div>' + note('If there is no Aadhaar-linked mobile, draw-signature mode is used instead — a canvas signature plus ID proof.');
   };
 
   D.form = function (n) {
-    var f = [['Tenant ka naam', 'Rahul Verma'], ['Pita ka naam', 'Suresh Verma'], ['Permanent address', 'Village Rampur, Dist. Sitapur, UP'],
+    var f = [["Tenant's name", 'Rahul Verma'], ["Father's name", 'Suresh Verma'], ['Permanent address', 'Village Rampur, Dist. Sitapur, UP'],
       ['ID type', 'Aadhaar'], ['ID number', 'XXXX XXXX 4821'], ['Mobile', '98111 22334'],
       ['Rented property', 'Unit 204, Maple Heights'], ['Owner', 'Sunil Gupta'], ['Move-in date', '01 Dec 2026']];
     n.innerHTML =
       '<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">' +
-      '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-wand-magic-sparkles"></i>9 of 30 fields dikha rahe hain</span>' +
+      '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-wand-magic-sparkles"></i>Showing 9 of 30 fields</span>' +
       '<span class="rm-badge rm-badge--terra">Region-specific format</span></div>' +
       f.map(function (x) { return row(x[0], '<span style="color:var(--rm-olive-700)">' + x[1] + '</span>'); }).join('') +
       '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">' +
       '<button class="rm-btn rm-btn--ghost rm-btn--sm"><i class="fa-solid fa-print"></i> Print PDF</button>' +
       '<button class="rm-btn rm-btn--primary rm-btn--sm"><i class="fa-solid fa-pen"></i> Review & edit</button></div>' +
-      note('Platform form bharta hai, submit nahi karta — thane ya portal pe jama karna owner ki legal zimmedari hai.');
+      note('The platform fills the form, it does not submit it — filing it at the police station or portal is the owner\'s legal responsibility.');
   };
 
   D.checklist = function (n) {
-    var items = [['Hall', 'ok'], ['Bedroom 1', 'ok'], ['Kitchen', 'ok'], ['Bathroom', 'note'], ['Bijli meter', 'ok'], ['Chabi (3 nos)', 'ok']];
+    var items = [['Hall', 'ok'], ['Bedroom 1', 'ok'], ['Kitchen', 'ok'], ['Bathroom', 'note'], ['Electricity meter', 'ok'], ['Keys (3 nos)', 'ok']];
     n.innerHTML =
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin-bottom:18px">' +
       items.map(function (i) {
@@ -423,11 +423,11 @@
           '<i class="fa-solid fa-camera" style="color:var(--rm-stone-400);font-size:1.1rem"></i>' +
           '<div style="font-size:.75rem;font-weight:700;margin-top:7px">' + i[0] + '</div>' +
           '<div style="font-size:.66rem;color:' + (warn ? 'var(--rm-maroon-800)' : 'var(--rm-olive-700)') + ';margin-top:2px">' +
-          (warn ? 'Nishan noted' : 'Theek') + '</div></div>';
+          (warn ? 'Noted' : 'OK') + '</div></div>';
       }).join('') + '</div>' +
-      row('Bijli meter reading', '<strong>4,281 units</strong>') +
+      row('Electricity meter reading', '<strong>4,281 units</strong>') +
       row('Inventory items', 'AC 1, Geyser 1, Fan 4, Almari 2') +
-      row('Dono ke sign', '<span style="color:var(--rm-olive-700)">Ho gaye</span>') +
+      row('Both signatures', '<span style="color:var(--rm-olive-700)">Done</span>') +
       note('The same checklist opens side by side at move-out. Deductions apply only to what genuinely changed.');
   };
 
@@ -454,9 +454,9 @@
         var st = rem === 0 ? ['Paid', 'var(--rm-olive-700)'] : t.over ? [t.over + ' days overdue', 'var(--rm-maroon-800)'] : ['Partial', 'var(--rm-terra-700)'];
         return row('<span style="width:7px;height:7px;border-radius:50%;background:' + st[1] + ';display:inline-block"></span> ' +
           t.nm + ' <span style="font-size:.73rem;color:' + st[1] + '">' + st[0] + '</span>',
-          inr(t.paid) + ' / ' + inr(t.bill) + (rem ? ' <span style="color:' + st[1] + ';font-size:.78rem">(' + inr(rem) + ' baaki)</span>' : ''));
+          inr(t.paid) + ' / ' + inr(t.bill) + (rem ? ' <span style="color:' + st[1] + ';font-size:.78rem">(' + inr(rem) + ' remaining)</span>' : ''));
       }).join('') +
-      note('Partial payment bhi theek track hota hai. Rent apne aap collect nahi hota — paisa milne ke baad aap record karte ho.');
+      note('Partial payments are tracked properly too. Rent is not auto-collected — you record it once the money reaches you.');
   };
 
   D.invoice = function (n) {
@@ -469,10 +469,10 @@
           '<span class="rm-badge rm-badge--terra">INV-1204</span>' +
         '</div>' +
         row('Rent', inr(6000)) +
-        row('Bijli (112 units @ ₹7)', inr(784)) +
-        row('Paani', inr(150)) +
+        row('Electricity (112 units @ ₹7)', inr(784)) +
+        row('Water', inr(150)) +
         row('Maintenance', inr(200)) +
-        row('Khaana (mess)', inr(2500)) +
+        row('Food (mess)', inr(2500)) +
         '<div style="display:flex;justify-content:space-between;padding:13px 0;margin-top:5px;border-top:2px solid var(--rm-char-900)">' +
         '<strong style="font-size:.95rem">Total</strong><strong style="font-size:1.05rem;font-family:var(--rm-serif)">' + inr(9634) + '</strong></div>' +
         row('Paid', '<span style="color:var(--rm-olive-700)">' + inr(5000) + '</span>') +
@@ -490,17 +490,17 @@
       '<button class="rm-chip is-on" data-m="meter">Meter reading</button>' +
       '<button class="rm-chip" data-m="units">Direct units</button></div>' +
       '<div id="elFields"></div>' +
-      '<div class="rm-total"><span class="rm-total__l">Bijli ka bill</span>' +
+      '<div class="rm-total"><span class="rm-total__l">Electricity bill</span>' +
       '<span class="rm-total__v" id="elTot">₹0</span></div>' +
       '<div style="margin-top:14px;display:flex;align-items:center;gap:10px;padding:11px 14px;' +
       'background:var(--rm-cream-200);border:1px dashed var(--rm-line);border-radius:12px">' +
       '<i class="fa-solid fa-camera" style="color:var(--rm-terra-700)"></i>' +
-      '<span style="font-size:.79rem;color:var(--rm-stone-600)">Meter ki photo attach — bill ke saath tenant ko bhi jaati hai</span></div>';
+      '<span style="font-size:.79rem;color:var(--rm-stone-600)">Attach a photo of the meter — it goes to the tenant along with the bill</span></div>';
     var mode = 'meter';
     function fields() {
       n.querySelector('#elFields').innerHTML = mode === 'meter'
-        ? '<label class="rm-field"><span>Pichhla reading</span><input class="rm-input" type="number" id="elP" value="' + prev + '"></label>' +
-          '<label class="rm-field"><span>Naya reading</span><input class="rm-input" type="number" id="elC" value="' + cur + '"></label>' +
+        ? '<label class="rm-field"><span>Previous reading</span><input class="rm-input" type="number" id="elP" value="' + prev + '"></label>' +
+          '<label class="rm-field"><span>New reading</span><input class="rm-input" type="number" id="elC" value="' + cur + '"></label>' +
           '<label class="rm-field"><span>Per unit rate (₹)</span><input class="rm-input" type="number" id="elR" value="' + rate + '"></label>'
         : '<label class="rm-field"><span>Units</span><input class="rm-input" type="number" id="elU" value="' + (cur - prev) + '"></label>' +
           '<label class="rm-field"><span>Per unit rate (₹)</span><input class="rm-input" type="number" id="elR" value="' + rate + '"></label>';
@@ -527,7 +527,7 @@
   };
 
   D.expense = function (n) {
-    var ex = [['Plumbing repair', 'Repair', 1500], ['Safai staff', 'Staff', 3000], ['Paani tanker', 'Paani', 2000],
+    var ex = [['Plumbing repair', 'Repair', 1500], ['Cleaning staff', 'Staff', 3000], ['Water tanker', 'Water', 2000],
       ['Society maintenance', 'Maintenance', 1200], ['Paint touch-up', 'Repair', 2400]];
     var spent = ex.reduce(function (a, e) { return a + e[2]; }, 0), got = 80000;
     n.innerHTML = ex.map(function (e) {
@@ -535,22 +535,22 @@
         ' <span class="rm-badge rm-badge--cream">' + e[1] + '</span>', inr(e[2]));
     }).join('') +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px">' +
-    [['Rent aaya', got, 'var(--rm-olive-700)'], ['Kharcha gaya', spent, 'var(--rm-maroon-800)'], ['Bacha', got - spent, 'var(--rm-terra-700)']]
+    [['Rent received', got, 'var(--rm-olive-700)'], ['Expenses', spent, 'var(--rm-maroon-800)'], ['Balance', got - spent, 'var(--rm-terra-700)']]
       .map(function (x) {
         return '<div style="background:var(--rm-cream-200);border:1px solid var(--rm-line);border-radius:13px;padding:14px;text-align:center">' +
           '<div style="font-family:var(--rm-serif);font-size:1.15rem;font-weight:800;color:' + x[2] + '">' + inr(x[1]) + '</div>' +
           '<div style="font-size:.7rem;color:var(--rm-stone-500);margin-top:3px">' + x[0] + '</div></div>';
       }).join('') + '</div>' +
-    note('Expense records rent bills se alag hain. ' + inr(1500) + ' ka plumbing repair tenant ke bill me apne aap nahi judta.');
+    note('Expense records are kept separate from rent bills. A ' + inr(1500) + ' plumbing repair does not automatically get added to a tenant\'s bill.');
   };
 
   D.payout = function (n) {
     var rent = 29000, exp = 4500;
     var owners = [['Sunil Gupta', 60, exp], ['Rakesh Gupta', 40, 0]];
     n.innerHTML =
-      row('Is mahine ka rent', inr(rent)) +
-      row('Kul kharcha', '<span style="color:var(--rm-maroon-800)">− ' + inr(exp) + '</span>') +
-      row('Batne layak', '<strong>' + inr(rent - exp) + '</strong>') +
+      row("This month's rent", inr(rent)) +
+      row('Total expenses', '<span style="color:var(--rm-maroon-800)">− ' + inr(exp) + '</span>') +
+      row('Available to split', '<strong>' + inr(rent - exp) + '</strong>') +
       '<div style="margin-top:18px">' + owners.map(function (o) {
         var share = (rent - exp) * o[1] / 100 + (o[2] ? o[2] : 0) * 0;
         var credit = o[2];
@@ -560,12 +560,12 @@
           '<strong style="font-size:.9rem">' + o[0] + '</strong>' +
           '<span class="rm-badge rm-badge--terra">' + o[1] + '%</span></div>' +
           row('Share', inr(share)) +
-          (credit ? row('Kharcha credit', '<span style="color:var(--rm-olive-700)">+ ' + inr(credit) + '</span>') : '') +
+          (credit ? row('Expense credit', '<span style="color:var(--rm-olive-700)">+ ' + inr(credit) + '</span>') : '') +
           '<div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:6px;border-top:1px solid var(--rm-line)">' +
           '<strong style="font-size:.84rem">Payout</strong>' +
           '<strong style="font-family:var(--rm-serif);font-size:1.02rem;color:var(--rm-terra-700)">' + inr(share + credit) + '</strong></div></div>';
       }).join('') + '</div>' +
-      note('Platform hisaab karta hai aur statement banata hai. Transfer aap apne bank/UPI se karte ho, phir record kar dete ho.');
+      note('The platform calculates the split and generates the statement. You transfer the money from your own bank/UPI, then record it.');
   };
 
   /* ---------------- MANAGE ---------------- */
@@ -575,21 +575,21 @@
       'border-radius:14px;color:#fff;margin-bottom:16px">' +
         '<div style="width:38px;height:38px;border-radius:50%;background:var(--rm-terra-700);display:grid;place-items:center;font-weight:800">R</div>' +
         '<div><div style="font-weight:700;font-size:.9rem">Rahul Verma</div>' +
-        '<div style="font-size:.72rem;color:#94A3B8">Flat 204 &middot; OTP se login</div></div>' +
+        '<div style="font-size:.72rem;color:#94A3B8">Flat 204 &middot; Logged in via OTP</div></div>' +
         '<span class="rm-badge rm-badge--dark" style="margin-left:auto">Dec 2026</span>' +
       '</div>' +
-      row('Is mahine ka bill', '<strong>' + inr(7000) + '</strong>') +
-      row('Bijli (meter photo)', inr(800) + ' <i class="fa-solid fa-image" style="color:var(--rm-terra-700)"></i>') +
-      row('Pay ho chuka', '<span style="color:var(--rm-olive-700)">' + inr(4000) + '</span>') +
-      row('Baaki', '<span style="color:var(--rm-maroon-800)">' + inr(3000) + '</span>') +
+      row("This month's bill", '<strong>' + inr(7000) + '</strong>') +
+      row('Electricity (meter photo)', inr(800) + ' <i class="fa-solid fa-image" style="color:var(--rm-terra-700)"></i>') +
+      row('Already paid', '<span style="color:var(--rm-olive-700)">' + inr(4000) + '</span>') +
+      row('Remaining', '<span style="color:var(--rm-maroon-800)">' + inr(3000) + '</span>') +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">' +
-        '<button class="rm-btn rm-btn--primary rm-btn--sm" id="pPay"><i class="fa-solid fa-qrcode"></i> UPI se bharein</button>' +
+        '<button class="rm-btn rm-btn--primary rm-btn--sm" id="pPay"><i class="fa-solid fa-qrcode"></i> Pay via UPI</button>' +
         '<button class="rm-btn rm-btn--ghost rm-btn--sm" id="pCom"><i class="fa-solid fa-screwdriver-wrench"></i> Complaint</button>' +
       '</div><div id="pOut"></div>';
     n.querySelector('#pPay').addEventListener('click', function () {
       n.querySelector('#pOut').innerHTML = '<div style="margin-top:14px;padding:15px;background:var(--rm-olive-50);' +
         'border:1px solid rgba(67,56,202,.26);border-radius:13px;font-size:.84rem">' +
-        '<i class="fa-solid fa-circle-check" style="color:var(--rm-olive-700)"></i> UPI app khulega. Payment ke baad owner confirm karega, phir receipt apne aap ban jaayegi.</div>';
+        '<i class="fa-solid fa-circle-check" style="color:var(--rm-olive-700)"></i> The UPI app will open. Once the owner confirms the payment, the receipt is generated automatically.</div>';
     });
     n.querySelector('#pCom').addEventListener('click', function () {
       n.querySelector('#pOut').innerHTML = '<div style="margin-top:14px;padding:15px;background:var(--rm-cream-200);' +
@@ -611,15 +611,15 @@
       '<div style="padding:17px;background:var(--rm-maroon-50);border:1px solid rgba(100,116,139,.24);border-radius:14px">' +
         '<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">' +
         '<i class="fa-solid fa-triangle-exclamation" style="color:var(--rm-maroon-800)"></i>' +
-        '<strong style="font-size:.89rem;color:var(--rm-maroon-800)">Flat 302 &mdash; 15 din khali</strong></div>' +
-        '<p style="font-size:.84rem;color:var(--rm-stone-700);line-height:1.6">Ab tak ' + inr(6000) + ' ka nuksaan. ' +
-        'Is society ka average ' + inr(13500) + ' hai, aapka rent ' + inr(14000) + '.</p>' +
+        '<strong style="font-size:.89rem;color:var(--rm-maroon-800)">Flat 302 &mdash; 15 days vacant</strong></div>' +
+        '<p style="font-size:.84rem;color:var(--rm-stone-700);line-height:1.6">A loss of ' + inr(6000) + ' so far. ' +
+        'The society average is ' + inr(13500) + ', your rent is ' + inr(14000) + '.</p>' +
         '<div style="margin-top:12px;padding:12px;background:var(--rm-cream-50);border-radius:11px;font-size:.84rem">' +
-        '<i class="fa-solid fa-lightbulb" style="color:var(--rm-terra-700)"></i> <strong>Rent ' + inr(500) +
-        ' kam karo</strong> — is area me aise flats 3 din me bhar jaate hain.</div>' +
+        '<i class="fa-solid fa-lightbulb" style="color:var(--rm-terra-700)"></i> <strong>Lower the rent by ' + inr(500) +
+        '</strong> — flats like this in the area fill up within 3 days.</div>' +
         '<div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">' +
-        '<button class="rm-btn rm-btn--primary rm-btn--sm" id="dbFix">Rent ' + inr(13500) + ' karein</button>' +
-        '<button class="rm-btn rm-btn--ghost rm-btn--sm">Boost lein — ' + inr(499) + '</button></div>' +
+        '<button class="rm-btn rm-btn--primary rm-btn--sm" id="dbFix">Set rent to ' + inr(13500) + '</button>' +
+        '<button class="rm-btn rm-btn--ghost rm-btn--sm">Get a boost — ' + inr(499) + '</button></div>' +
       '</div>';
     n.querySelector('#dbFix').addEventListener('click', function () { RM.toast('Rent updated. The listing is refreshing.'); });
   };
@@ -654,8 +654,8 @@
 
   D.tickets = function (n) {
     var ts = [
-      ['TKT-401', 'Dripping tap in the main bathroom', 'Plumbing', 'Raju Mistri', 'In Progress', 'var(--rm-terra-700)'],
-      ['TKT-402', 'Balcony light socket is sparking', 'Electricity', 'Sonu Wireman', 'Done', 'var(--rm-olive-700)'],
+      ['TKT-401', 'Dripping tap in the main bathroom', 'Plumbing', 'Raju', 'In Progress', 'var(--rm-terra-700)'],
+      ['TKT-402', 'Balcony light socket is sparking', 'Electricity', 'Sonu', 'Done', 'var(--rm-olive-700)'],
       ['TKT-403', 'Water heater is not heating', 'Plumbing', 'Assign pending', 'New', 'var(--rm-maroon-800)']
     ];
     n.innerHTML = ts.map(function (t) {
@@ -666,12 +666,12 @@
         '<i class="fa-solid fa-image" style="margin-left:auto;color:var(--rm-stone-400);font-size:.8rem"></i></div>' +
         '<div style="font-size:.88rem;font-weight:700;margin-bottom:5px">' + t[1] + '</div>' +
         '<div style="font-size:.78rem;color:var(--rm-stone-500)">' + t[2] + ' &middot; ' + t[3] + '</div></div>';
-    }).join('') + note('Ticket close hote hi mistri ka kharcha apne aap expense tracker me, sahi property ke under.');
+    }).join('') + note('The moment a ticket closes, the technician\'s cost lands automatically in the expense tracker, under the right property.');
   };
 
   D.vacate = function (n) {
     n.innerHTML =
-      row('Notice diya', '12 Nov 2026') +
+      row('Notice given', '12 Nov 2026') +
       row('Notice period', '30 days') +
       row('Vacate date', '12 Dec 2026') +
       '<div style="margin-top:18px;padding:17px;background:var(--rm-cream-200);border:1px solid var(--rm-line);border-radius:14px">' +
@@ -682,14 +682,14 @@
         row('Bathroom tile damage <span style="font-size:.7rem;color:var(--rm-stone-500)">(photo proof)</span>',
             '<span style="color:var(--rm-maroon-800)">− ' + inr(800) + '</span>') +
         '<div style="display:flex;justify-content:space-between;padding-top:12px;margin-top:7px;border-top:2px solid var(--rm-char-900)">' +
-        '<strong style="font-size:.9rem">Wapas milega</strong>' +
+        '<strong style="font-size:.9rem">Refundable amount</strong>' +
         '<strong style="font-family:var(--rm-serif);font-size:1.15rem;color:var(--rm-olive-700)">' + inr(19584) + '</strong></div>' +
-      '</div>' + note('Har deduction ke saath photo proof juda hai. Tenant archive me jaata hai, uske purane bills available rehte hain.');
+      '</div>' + note('Every deduction comes with photo proof. The tenant moves to archive, but their past bills stay available.');
   };
 
   D.listing = function (n) {
-    var steps = [['Photo upload', '4/4', 'done'], ['Rent & deposit', 'Bhar diya', 'done'],
-      ['Allowed-for policy', 'Bachelor Allowed', 'done'], ['Agent verification', 'Queue me — aaj shaam tak', 'wait']];
+    var steps = [['Photo upload', '4/4', 'done'], ['Rent & deposit', 'Filled in', 'done'],
+      ['Allowed-for policy', 'Bachelor Allowed', 'done'], ['Agent verification', 'In queue — by this evening', 'wait']];
     n.innerHTML =
       '<div style="height:8px;background:var(--rm-cream-300);border-radius:99px;overflow:hidden;margin-bottom:18px">' +
       '<div style="width:75%;height:100%;background:var(--rm-terra-600)"></div></div>' +
@@ -702,9 +702,9 @@
           '<span style="font-size:.79rem;color:var(--rm-stone-500)">' + s[1] + '</span></div>';
       }).join('') +
       '<div style="margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
-      '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-clock"></i>Owner ka time: 2 min</span>' +
-      '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-user-check"></i>Agent ka time: 5 min</span></div>' +
-      note('Listing tab tak live nahi hoti jab tak agent verify na kare — isliye self-listing se quality girti nahi.');
+      '<span class="rm-badge rm-badge--terra"><i class="fa-solid fa-clock"></i>Owner\'s time: 2 min</span>' +
+      '<span class="rm-badge rm-badge--olive"><i class="fa-solid fa-user-check"></i>Agent\'s time: 5 min</span></div>' +
+      note('A listing does not go live until an agent verifies it — so self-listing never comes at the cost of quality.');
   };
 
   /* ---------------- SALES ---------------- */
@@ -715,7 +715,7 @@
       '<input class="rm-slider" type="range" id="emPr" min="1000000" max="20000000" step="100000" value="4500000"></label>' +
       '<label class="rm-field"><span>Down payment: <b id="emD">20%</b></span>' +
       '<input class="rm-slider" type="range" id="emDp" min="10" max="60" step="5" value="20"></label>' +
-      '<label class="rm-field"><span>Interest: <b id="emR">8.5%</b> &middot; Tenure: <b id="emY">20 saal</b></span>' +
+      '<label class="rm-field"><span>Interest: <b id="emR">8.5%</b> &middot; Tenure: <b id="emY">20 years</b></span>' +
       '<input class="rm-slider" type="range" id="emRt" min="7" max="12" step="0.25" value="8.5"></label>' +
       '<div id="emRows"></div>' +
       '<div class="rm-total"><span class="rm-total__l">Monthly EMI</span><span class="rm-total__v" id="emE">₹0</span></div>';
@@ -772,20 +772,20 @@
         '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px">' +
         '<strong style="font-size:.95rem">' + p[0] + '</strong>' +
         '<span><strong style="font-family:var(--rm-serif);font-size:1.25rem;color:var(--rm-terra-700)">' + inr(p[1]) + '</strong>' +
-        '<span style="font-size:.74rem;color:var(--rm-stone-500)">/saal</span></span></div>' +
+        '<span style="font-size:.74rem;color:var(--rm-stone-500)">/yr</span></span></div>' +
         '<div style="font-size:.8rem;color:var(--rm-stone-600)">' + p[2] + ' &middot; ' + p[3] + '</div></div>';
     }).join('') +
-    note('Saare plans 1 saal ke hain. Owner subscription ' + inr(599) + '/saal alag hai, aur listing boost ' + inr(499) + ' ka 7 din.');
+    note('All plans are annual. The owner subscription at ' + inr(599) + '/yr is separate, and the listing boost is ' + inr(499) + ' for 7 days.');
   };
 
   /* ---------------- AUTOMATION ---------------- */
   D.flow = function (n) {
     var nodes = [
-      ['fa-brands fa-whatsapp', 'WhatsApp message aaya', '"How much is a 2 bed near the park?"', '#25D366'],
+      ['fa-brands fa-whatsapp', 'WhatsApp message received', '"How much is a 2 bed near the park?"', '#25D366'],
       ['fa-solid fa-diagram-project', 'n8n Webhook', 'Trigger fire — 0.3s', 'var(--rm-terra-600)'],
       ['fa-solid fa-robot', 'Mitraa Assistant', 'Intent: rent enquiry — confidence 0.91', 'var(--rm-char-900)'],
-      ['fa-solid fa-paper-plane', 'Auto reply bheja', '"Two-bed units near the park start at..."', 'var(--rm-olive-600)'],
-      ['fa-solid fa-chart-gantt', 'CRM me lead', 'Stage: New &middot; Source: WhatsApp', 'var(--rm-terra-700)']
+      ['fa-solid fa-paper-plane', 'Auto reply sent', '"Two-bed units near the park start at..."', 'var(--rm-olive-600)'],
+      ['fa-solid fa-chart-gantt', 'Lead in CRM', 'Stage: New &middot; Source: WhatsApp', 'var(--rm-terra-700)']
     ];
     n.innerHTML = nodes.map(function (nd, i) {
       return '<div style="display:flex;gap:13px;align-items:flex-start">' +
@@ -800,8 +800,8 @@
     }).join('') +
     '<div style="margin-top:14px;text-align:center;padding:12px;background:var(--rm-olive-50);' +
     'border:1px solid rgba(67,56,202,.24);border-radius:13px;font-size:.84rem;font-weight:700;color:var(--rm-olive-700)">' +
-    '<i class="fa-solid fa-stopwatch"></i> Total: 10 second &mdash; aap so rahe the</div>' +
-    note('Ye 4 workflows automation/ folder me ready hain. n8n me import karo, WhatsApp token daalo, on kar do.');
+    '<i class="fa-solid fa-stopwatch"></i> Total: 10 seconds &mdash; while you were asleep</div>' +
+    note('These 4 workflows are ready in the automation/ folder. Import them into n8n, add the WhatsApp token, and switch them on.');
   };
 
   D.chat = function (n) {
@@ -844,8 +844,8 @@
       { l: 'Overdue', v: 6500, t: inr(6500), c: 'rm-bar__fill--maroon' }
     ]) +
     '<div style="margin-top:20px">' +
-    row('Bills generate hue', '12') +
-    row('Payments record hue', '9') +
+    row('Bills generated', '12') +
+    row('Payments recorded', '9') +
     row('Occupancy', '83% (10/12)') +
     '</div>' +
     '<div style="display:flex;gap:9px;margin-top:16px;flex-wrap:wrap">' +
@@ -863,18 +863,18 @@
         'Flat 302 &mdash; ' + days + ' days empty</div>' +
         '<div style="font-family:var(--rm-serif);font-size:2.4rem;font-weight:800;color:var(--rm-maroon-800);margin:7px 0">' +
         inr(days * rent / 30) + '</div>' +
-        '<div style="font-size:.8rem;color:var(--rm-stone-600)">ab tak ka nuksaan &middot; roz ' + inr(rent / 30) + ' more</div>' +
+        '<div style="font-size:.8rem;color:var(--rm-stone-600)">loss so far &middot; ' + inr(rent / 30) + ' more each day</div>' +
       '</div>' +
       bars([
         { l: 'Society average', v: 13500, t: inr(13500) },
-        { l: 'Aapka rent', v: 14000, t: inr(14000) + ' ↑ 4%', c: 'rm-bar__fill--maroon' },
+        { l: 'Your rent', v: 14000, t: inr(14000) + ' ↑ 4%', c: 'rm-bar__fill--maroon' },
         { l: 'Suggested', v: 13500, t: inr(13500), c: 'rm-bar__fill--olive' }
       ]) +
       '<div style="margin-top:16px;padding:15px;background:var(--rm-olive-50);border:1px solid rgba(67,56,202,.24);border-radius:13px">' +
       '<i class="fa-solid fa-lightbulb" style="color:var(--rm-olive-700)"></i> ' +
-      '<strong style="font-size:.87rem">Rent ' + inr(500) + ' kam karo</strong>' +
-      '<p style="font-size:.82rem;color:var(--rm-stone-600);margin-top:4px">Is area me ' + inr(13500) +
-      ' wale flats average 3 din me bhar jaate hain. ' + inr(500) + ' chhodna ' + inr(1200) + ' bachane jaisa hai.</p></div>';
+      '<strong style="font-size:.87rem">Lower the rent by ' + inr(500) + '</strong>' +
+      '<p style="font-size:.82rem;color:var(--rm-stone-600);margin-top:4px">In this area, flats at ' + inr(13500) +
+      ' fill up in 3 days on average. Giving up ' + inr(500) + ' saves the equivalent of ' + inr(1200) + '.</p></div>';
   };
 
   /* ---------------- MOUNT ---------------- */
@@ -884,7 +884,7 @@
       var fn = D[t];
       if (fn) {
         try { fn(n); }
-        catch (e) { console.error('[rm-demos] ' + t, e); n.innerHTML = '<p class="rm-muted">Demo load nahi hua.</p>'; }
+        catch (e) { console.error('[rm-demos] ' + t, e); n.innerHTML = '<p class="rm-muted">Demo failed to load.</p>'; }
       } else {
         n.innerHTML = '<p class="rm-muted">A live demo of this feature is shown during the walkthrough with the team.</p>';
       }

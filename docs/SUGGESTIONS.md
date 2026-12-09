@@ -14,7 +14,7 @@ page directly: you edit the catalog and run `npm run build`.
 | You want to change… | Edit this file | Then run |
 |---|---|---|
 | Phone, WhatsApp, email, brand name, domain | `build/catalog.js` → `BRAND` | `npm run build` |
-| Who the platform is for (6 personas) | `build/catalog.js` → `PERSONAS` | `npm run build` |
+| Who the platform is for (7 personas) | `build/catalog.js` → `PERSONAS` | `npm run build` |
 | Mega-menu sections (8 groups) | `build/catalog.js` → `GROUPS` | `npm run build` |
 | **Any feature's text, FAQs, steps** | `build/features/0X-<group>.js` | `npm run build` |
 | **Add a brand-new feature page** | add one object to a `build/features/*.js` | `npm run build` |
@@ -40,7 +40,7 @@ all fail the build with a named error instead of shipping a broken page.
   name: 'Deposit Escrow',
   group: 'money',
   icon: 'fa-vault',
-  tagline: 'Deposit ek neutral account me — dono ko bharosa.',
+  tagline: 'Deposit held in a neutral account — trusted by both sides.',
   personas: ['tenant', 'landlord'],
   problem: { title: '...', body: '...', bullets: ['...', '...', '...'] },
   solution: { title: '...', body: '...' },
@@ -67,13 +67,23 @@ here's why.
 
 | # | Thing | Where |
 |---|---|---|
-| 1 | Total Move-in Cost + refund policy | `features/transparent-pricing.html` |
-| 2 | Token receipt + 24h countdown + lock | `features/token-lock.html` |
-| 3 | Tenant portal: bill + UPI + receipt + complaint | `features/tenant-portal.html` |
-| 4 | Bachelor filter + compare | `features/property-search.html`, `compare-properties.html` |
-| 5 | Owner self-listing | `features/owner-self-listing.html` |
-| — | WhatsApp automation (4 n8n flows) | `automation/` |
-| — | Mitraa assistant, trained + tested | `src/assistant/` |
+| 1 | Owner self-listing | `features/owner-self-listing.html` |
+| 2 | Total Move-in Cost + refund policy | `features/transparent-pricing.html` |
+| 3 | WhatsApp automation (4 n8n flows) | `automation/` |
+| 4 | Tenant portal: bill + UPI + receipt + complaint | `features/tenant-portal.html` |
+| 5 | Token receipt + 24h countdown + lock | `features/token-lock.html` |
+| 6 | Mitraa assistant, trained + tested, bilingual (English + Hinglish) | `src/assistant/` |
+| 7 | Visit booking | `features/visit-booking.html` |
+| 8 | Rent collection | `features/rent-collection.html` |
+| — | Bachelor filter + compare | `features/property-search.html`, `compare-properties.html` |
+
+**The reordering below has since been applied.** `build/features/*.js`'s `priority`
+field now matches this list exactly — owner self-listing leads, with the rest
+following in the order argued for below. This also reflects the move to a
+global, non-location-specific product: no city or neighbourhood names in the
+catalog, English as the primary language with a Hindi toggle, and prices shown
+in multiple currencies (India stays the billing currency; see `BRAND.fxApprox`
+in `build/catalog.js`).
 
 **Important caveat:** these are *designed, documented and demonstrated* — each
 page has a working interactive demo and the data model behind it. They are not
@@ -122,9 +132,12 @@ advertise the refund, not after the first dispute. This is why I ranked token
 below self-listing despite its revenue appeal.
 
 **e-Stamp, Aadhaar e-Sign, police verification.**
-The forms, flows and documents are built. Each needs a provider account —
-e-stamp via a licensed vendor, e-Sign via an ASP/ESP, police verification via
-the state portal. Budget 2-4 weeks of paperwork, not engineering.
+These are now tagged `region: 'IN'` in the catalog and labelled as India-specific
+on their pages, since the platform itself is no longer India-only. The forms,
+flows and documents are built. Each needs a provider account — e-stamp via a
+licensed vendor, e-Sign via an ASP/ESP, police verification via the state
+portal. Budget 2-4 weeks of paperwork, not engineering. Outside India, the
+digital-agreement flow still works without these three steps.
 
 **Trust Score needs data before it means anything.**
 A score over 10 tenants is noise presented as fact. Build it, but keep it

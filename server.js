@@ -1,5 +1,5 @@
 /**
- * RentWala - Sharma Rentals
+ * RentMitraa
  * Senior Full-Stack Production Server
  * Native Node.js HTTP REST API & Static Asset Server
  */
@@ -93,7 +93,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/health' && method === 'GET') {
       return sendJson(res, 200, {
         status: 'online',
-        service: 'RentWala - Sharma Rentals Full-Stack API',
+        service: 'RentMitraa Full-Stack API',
         version: '2.5.0',
         port: PORT,
         uptime: process.uptime(),
@@ -285,7 +285,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log('================================================================');
-  console.log('  RentMitraa - Sharma Rentals  |  Full-Stack Property Platform');
+  console.log('  RentMitraa  |  Full-Stack Property Platform');
   console.log(`  🔗  Web App:  http://localhost:${PORT}                      `);
   console.log(`  📡  REST API: http://localhost:${PORT}/api/health           `);
   console.log('  DB:       data/db.json');

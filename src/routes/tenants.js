@@ -12,7 +12,7 @@ async function handleTenants(req, res, pathname, method, parseBody, sendJson) {
       const body = await parseBody(req);
       const newTenant = {
         id: 'TEN-' + Math.floor(10 + Math.random() * 90),
-        name: body.name || 'Alok Sharma',
+        name: body.name || 'New Tenant',
         property: body.property || 'Flat 204, Royal Palm',
         phone: body.phone || '+91 9876543210',
         rent: parseInt(body.rent) || 14000,

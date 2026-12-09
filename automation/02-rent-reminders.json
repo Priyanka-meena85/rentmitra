@@ -1,14 +1,14 @@
 {
   "name": "RentMitraa — Rent Reminders (Cron)",
   "meta": {
-    "description": "Roz subah 10 baje chalta hai. Due se 3 din pehle, due date par aur overdue par tenants ko WhatsApp reminder bhejta hai — naam, amount aur UPI link ke saath.",
+    "description": "Runs every morning at 10 AM. Sends tenants a WhatsApp reminder 3 days before due, on the due date, and when overdue — with name, amount and a UPI link.",
     "setup": [
-      "1. Schedule Trigger ka time apne hisaab se badlo (default 10:00 AM).",
-      "2. 'Reminders Lao' node ka URL apne server ka daalo.",
-      "3. Server par UPI_VPA aur UPI_NAME env set karo, warna default placeholder UPI aayega.",
-      "4. Starter plan par din me 10 se zyada mat bhejo — Loop node ka limit dekh lo."
+      "1. Change the Schedule Trigger's time to suit you (default 10:00 AM).",
+      "2. Point the 'Fetch Reminders' node's URL at your server.",
+      "3. Set UPI_VPA and UPI_NAME on the server, otherwise a placeholder UPI value is used.",
+      "4. On the Starter plan, don't send more than 10 a day — check the Loop node's limit."
     ],
-    "important": "Ye messages tabhi apne aap jaate hain jab WhatsApp Business API juda ho. Warna reminders list nikaal ke manually bhejni padti hai."
+    "important": "These messages only send automatically once your WhatsApp Business API is connected. Otherwise, pull the reminder list and send it manually."
   },
   "nodes": [
     {
@@ -16,7 +16,7 @@
         "rule": { "interval": [{ "field": "cronExpression", "expression": "0 10 * * *" }] }
       },
       "id": "cron",
-      "name": "Roz Subah 10 Baje",
+      "name": "Every Morning 10 AM",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [220, 300]
@@ -33,7 +33,7 @@
         "options": { "timeout": 15000 }
       },
       "id": "fetch",
-      "name": "Reminders Lao",
+      "name": "Fetch Reminders",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [440, 300]
@@ -41,7 +41,7 @@
     {
       "parameters": { "fieldToSplitOut": "reminders", "options": {} },
       "id": "split",
-      "name": "Ek Ek Karke",
+      "name": "Split One By One",
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [650, 300]
@@ -62,7 +62,7 @@
         }
       },
       "id": "has-phone",
-      "name": "Number Hai?",
+      "name": "Has Phone Number?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [860, 300]
@@ -72,10 +72,10 @@
         "operation": "send",
         "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
         "recipientPhoneNumber": "={{ $json.phone }}",
-        "textBody": "={{ $json.message }}\n\nUPI se bharna ho to: {{ $json.upiLink }}"
+        "textBody": "={{ $json.message }}\n\nPay via UPI: {{ $json.upiLink }}"
       },
       "id": "send",
-      "name": "Reminder Bhejo",
+      "name": "Send Reminder",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [1090, 220]
@@ -83,7 +83,7 @@
     {
       "parameters": { "amount": 3, "unit": "seconds" },
       "id": "throttle",
-      "name": "3 Second Ruko",
+      "name": "Wait 3 Seconds",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [1300, 220],
@@ -102,7 +102,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('Ek Ek Karke').item.json.phone, kind: 'rent-' + $('Ek Ek Karke').item.json.kind, status: 'sent', workflow: 'rent-reminders' }) }}"
+        "jsonBody": "={{ JSON.stringify({ to: $('Split One By One').item.json.phone, kind: 'rent-' + $('Split One By One').item.json.kind, status: 'sent', workflow: 'rent-reminders' }) }}"
       },
       "id": "log",
       "name": "Delivery Log",
@@ -115,27 +115,27 @@
         "operation": "send",
         "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
         "recipientPhoneNumber": "={{ $env.AGENT_WHATSAPP_NUMBER }}",
-        "textBody": "=⚠️ {{ $json.tenant }} ({{ $json.property }}) ka number record me nahi hai — ₹{{ $json.pending }} pending hai. Manually dekh lijiye."
+        "textBody": "=⚠️ No phone number on record for {{ $json.tenant }} ({{ $json.property }}) — ₹{{ $json.pending }} is pending. Please follow up manually."
       },
       "id": "no-phone-alert",
-      "name": "Number Nahi — Agent Ko Batao",
+      "name": "No Number — Alert Agent",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [1090, 400]
     }
   ],
   "connections": {
-    "Roz Subah 10 Baje": { "main": [[{ "node": "Reminders Lao", "type": "main", "index": 0 }]] },
-    "Reminders Lao": { "main": [[{ "node": "Ek Ek Karke", "type": "main", "index": 0 }]] },
-    "Ek Ek Karke": { "main": [[{ "node": "Number Hai?", "type": "main", "index": 0 }]] },
-    "Number Hai?": {
+    "Every Morning 10 AM": { "main": [[{ "node": "Fetch Reminders", "type": "main", "index": 0 }]] },
+    "Fetch Reminders": { "main": [[{ "node": "Split One By One", "type": "main", "index": 0 }]] },
+    "Split One By One": { "main": [[{ "node": "Has Phone Number?", "type": "main", "index": 0 }]] },
+    "Has Phone Number?": {
       "main": [
-        [{ "node": "Reminder Bhejo", "type": "main", "index": 0 }],
-        [{ "node": "Number Nahi — Agent Ko Batao", "type": "main", "index": 0 }]
+        [{ "node": "Send Reminder", "type": "main", "index": 0 }],
+        [{ "node": "No Number — Alert Agent", "type": "main", "index": 0 }]
       ]
     },
-    "Reminder Bhejo": { "main": [[{ "node": "3 Second Ruko", "type": "main", "index": 0 }]] },
-    "3 Second Ruko": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] }
+    "Send Reminder": { "main": [[{ "node": "Wait 3 Seconds", "type": "main", "index": 0 }]] },
+    "Wait 3 Seconds": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] }
   },
   "settings": { "executionOrder": "v1" },
   "pinData": {}

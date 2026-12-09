@@ -1,11 +1,11 @@
 {
-  "name": "RentMitraa — Sharma Rentals",
+  "name": "RentMitraa",
   "short_name": "RentMitraa",
-  "description": "Delhi-NCR Ka Sabse Bharosemand Rental Agent Platform",
+  "description": "The trusted platform to rent, buy, sell and manage property",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFBF5",
-  "theme_color": "#C2410C",
+  "theme_color": "#3730A3",
   "icons": [
     {
       "src": "/logo.png",
@@ -27,7 +27,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Ghar Dhoondo",
+      "name": "Find a Property",
       "url": "/index.html#properties-section"
     },
     {

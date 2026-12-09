@@ -3,8 +3,8 @@
     {
       "id": "FLAT-101",
       "title": "Royal Palm Residency, Garden Facing",
-      "locality": "Indirapuram",
-      "fullAddress": "Flat 204, Tower B, Royal Palm, Vaibhav Khand, Indirapuram, Ghaziabad",
+      "locality": "Riverside",
+      "fullAddress": "Flat 204, Tower B, Royal Palm, Riverside",
       "rent": 14500,
       "deposit": 29000,
       "bhk": "2BHK",
@@ -32,9 +32,9 @@
     },
     {
       "id": "FLAT-102",
-      "title": "Gaur City Luxury Flat, Near Metro",
-      "locality": "Noida Sector 62",
-      "fullAddress": "Flat 302, Gaur City Center, Sector 62, Noida (Near Metro)",
+      "title": "Metro View Luxury Flat, Near Metro",
+      "locality": "Tech Park District",
+      "fullAddress": "Flat 302, Metro View Residences, Tech Park District (Near Metro)",
       "rent": 12000,
       "deposit": 24000,
       "bhk": "1BHK",
@@ -60,9 +60,9 @@
     },
     {
       "id": "FLAT-103",
-      "title": "ATS Pristine 3BHK Penthouse with Balcony",
-      "locality": "Noida Sector 76",
-      "fullAddress": "Tower 4, ATS Pristine, Sector 76, Central Noida",
+      "title": "Pristine Residences 3BHK Penthouse with Balcony",
+      "locality": "North Quarter",
+      "fullAddress": "Tower 4, Pristine Residences, North Quarter",
       "rent": 28000,
       "deposit": 56000,
       "bhk": "3BHK",
@@ -88,9 +88,9 @@
     },
     {
       "id": "FLAT-104",
-      "title": "DLF Phase 5 Corporate Studio / PG",
-      "locality": "Gurgaon DLF Phase 5",
-      "fullAddress": "Studio Suite 12, Golf Course Road, DLF Phase 5, Gurgaon",
+      "title": "Business Bay Corporate Studio / PG",
+      "locality": "Business Bay",
+      "fullAddress": "Studio Suite 12, Business Bay",
       "rent": 9500,
       "deposit": 19000,
       "bhk": "PG",
@@ -117,8 +117,8 @@
     {
       "id": "FLAT-105",
       "title": "Central Market 1st Floor Shop / Office",
-      "locality": "Indirapuram",
-      "fullAddress": "Shop No 14, Aditya Mega Mall Road, Indirapuram, Ghaziabad",
+      "locality": "City Centre",
+      "fullAddress": "Shop No 14, Aditya Mega Mall Road, City Centre",
       "rent": 18000,
       "deposit": 36000,
       "bhk": "Shop",
@@ -127,7 +127,7 @@
       "allowed": "Commercial Use",
       "status": "Available",
       "vacantDays": 8,
-      "owner": "Ramesh Sharma Self",
+      "owner": "Ramesh Self",
       "availableFrom": "Immediate",
       "badge": "Commercial Prime",
       "images": [
@@ -142,9 +142,9 @@
     },
     {
       "id": "FLAT-106",
-      "title": "South Delhi Lajpat Nagar 2BHK Floor",
-      "locality": "Lajpat Nagar",
-      "fullAddress": "C-Block, Lajpat Nagar 2, Near Central Market Metro, New Delhi",
+      "title": "Parkview 2BHK Floor",
+      "locality": "Parkview",
+      "fullAddress": "C-Block, Parkview, Near Central Market Metro",
       "rent": 22000,
       "deposit": 44000,
       "bhk": "2BHK",
@@ -184,7 +184,7 @@
     {
       "id": "TEN-02",
       "name": "Amit Singhal",
-      "property": "Flat 302, Gaur City",
+      "property": "Flat 302, Metro View",
       "phone": "+91 98712 34567",
       "rent": 12000,
       "agreementEnd": "15 Apr 2027",
@@ -197,7 +197,7 @@
     {
       "id": "TEN-03",
       "name": "Col. Rajesh Tyagi",
-      "property": "Tower 4, ATS Pristine",
+      "property": "Tower 4, Pristine Residences",
       "phone": "+91 94120 88990",
       "rent": 28000,
       "agreementEnd": "31 Aug 2027",
@@ -219,7 +219,7 @@
     },
     {
       "id": "RC-02",
-      "property": "Flat 302, Gaur City",
+      "property": "Flat 302, Metro View",
       "tenant": "Amit Singhal",
       "dueDate": "05 Nov 2026",
       "amount": 12200,
@@ -227,7 +227,7 @@
     },
     {
       "id": "RC-03",
-      "property": "Tower 4, ATS Pristine",
+      "property": "Tower 4, Pristine Residences",
       "tenant": "Col. Rajesh Tyagi",
       "dueDate": "05 Dec 2026",
       "amount": 28000,
@@ -235,7 +235,7 @@
     },
     {
       "id": "RC-04",
-      "property": "Studio 12, DLF Phase 5",
+      "property": "Studio 12, Business Bay",
       "tenant": "Deepak Rawat",
       "dueDate": "01 Dec 2026",
       "amount": 9500,
@@ -255,7 +255,7 @@
     {
       "id": "COM-02",
       "date": "20 Nov 2026",
-      "property": "ATS Pristine 3BHK",
+      "property": "Pristine Residences 3BHK",
       "tenant": "Col. Rajesh Tyagi",
       "rent": 28000,
       "commission": 28000,
@@ -264,7 +264,7 @@
     {
       "id": "COM-03",
       "date": "24 Nov 2026",
-      "property": "Studio 12, Gurgaon",
+      "property": "Studio 12, Business Bay",
       "tenant": "Deepak Rawat",
       "rent": 9500,
       "commission": 9500,
@@ -273,7 +273,7 @@
     {
       "id": "COM-04",
       "date": "25 Nov 2026",
-      "property": "Lajpat Nagar 2BHK",
+      "property": "Parkview 2BHK",
       "tenant": "Mrs. Kamla Devi Deal",
       "rent": 22000,
       "commission": 8000,
@@ -294,7 +294,7 @@
       "id": "VISIT-1025",
       "tenant": "Pooja Hegde",
       "phone": "9811199887",
-      "property": "Flat 302, Gaur City",
+      "property": "Flat 302, Metro View",
       "date": "26 Nov 2026",
       "time": "02:00 PM",
       "status": "Token Done"
@@ -303,7 +303,7 @@
       "id": "VISIT-1026",
       "tenant": "Saurabh Mishra",
       "phone": "9988776655",
-      "property": "ATS Pristine 3BHK",
+      "property": "Pristine Residences 3BHK",
       "date": "27 Nov 2026",
       "time": "05:00 PM",
       "status": "New"
@@ -315,10 +315,10 @@
       "date": "24 Nov",
       "tenant": "Rahul Verma",
       "property": "Flat 204",
-      "issue": "Master bathroom ka nal tapak raha hai",
+      "issue": "Master bathroom tap is leaking",
       "category": "Plumbing",
       "photo": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80",
-      "mistri": "Raju Mistri (Plumber - 9811199000)",
+      "mistri": "Raju (Plumber - 9811199000)",
       "status": "In Progress"
     },
     {
@@ -326,10 +326,10 @@
       "date": "22 Nov",
       "tenant": "Amit Singhal",
       "property": "Flat 302",
-      "issue": "Balcony light socket spark kar raha hai",
+      "issue": "Balcony light socket is sparking",
       "category": "Electricity",
       "photo": "https://images.unsplash.com/photo-1558227691-41ea78d1f631?auto=format&fit=crop&w=200&q=80",
-      "mistri": "Sonu Wireman (Electrician)",
+      "mistri": "Sonu (Electrician)",
       "status": "Done"
     }
   ]

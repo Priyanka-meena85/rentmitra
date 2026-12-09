@@ -1,12 +1,12 @@
 {
   "name": "RentMitraa — Lead Auto-Responder",
   "meta": {
-    "description": "Client WhatsApp par message kare -> Mitraa 10 second me reply kare, lead CRM me jaaye, aur mushkil sawaal par Sharma Ji ko alert jaaye.",
+    "description": "Client sends a WhatsApp message -> Mitraa replies within 10 seconds, the lead lands in the CRM, and the agent gets alerted on tricky questions.",
     "setup": [
-      "1. WhatsApp Trigger node me apna WhatsApp Business API credential lagao.",
-      "2. 'Ask Mitraa' node ka URL apne server ka daalo (default http://localhost:4000).",
-      "3. Agar AUTOMATION_TOKEN set kiya hai to header me wahi token daalo.",
-      "4. Workflow Active karo."
+      "1. Put your WhatsApp Business API credential in the WhatsApp Trigger node.",
+      "2. Point the 'Ask Mitraa' node's URL at your server (default http://localhost:4000).",
+      "3. If you've set AUTOMATION_TOKEN, put the same token in the header.",
+      "4. Activate the workflow."
     ]
   },
   "nodes": [
@@ -15,7 +15,7 @@
         "updates": ["messages"]
       },
       "id": "wa-trigger",
-      "name": "WhatsApp Message Aaya",
+      "name": "WhatsApp Message Received",
       "type": "n8n-nodes-base.whatsAppTrigger",
       "typeVersion": 1,
       "position": [220, 300],
@@ -47,11 +47,11 @@
       "parameters": {
         "operation": "send",
         "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
-        "recipientPhoneNumber": "={{ $('WhatsApp Message Aaya').item.json.messages[0].from }}",
+        "recipientPhoneNumber": "={{ $('WhatsApp Message Received').item.json.messages[0].from }}",
         "textBody": "={{ $json.reply }}"
       },
       "id": "send-reply",
-      "name": "Client Ko Reply Bhejo",
+      "name": "Send Reply To Client",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [720, 220]
@@ -72,7 +72,7 @@
         }
       },
       "id": "needs-human",
-      "name": "Insaan Chahiye?",
+      "name": "Needs Human?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [720, 400]
@@ -82,10 +82,10 @@
         "operation": "send",
         "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
         "recipientPhoneNumber": "={{ $env.AGENT_WHATSAPP_NUMBER }}",
-        "textBody": "=🔔 Naya lead chahiye attention\n\n{{ $json.agentNotice }}\n\nConfidence: {{ $json.confidence }}\nIntent: {{ $json.intent }}"
+        "textBody": "=🔔 New lead needs attention\n\n{{ $json.agentNotice }}\n\nConfidence: {{ $json.confidence }}\nIntent: {{ $json.intent }}"
       },
       "id": "alert-agent",
-      "name": "Sharma Ji Ko Alert",
+      "name": "Alert Agent",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [960, 400]
@@ -103,7 +103,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('WhatsApp Message Aaya').item.json.messages[0].from, kind: 'lead-autoreply', status: 'sent', workflow: 'lead-autoresponder' }) }}"
+        "jsonBody": "={{ JSON.stringify({ to: $('WhatsApp Message Received').item.json.messages[0].from, kind: 'lead-autoreply', status: 'sent', workflow: 'lead-autoresponder' }) }}"
       },
       "id": "log-delivery",
       "name": "Delivery Log",
@@ -113,15 +113,15 @@
     }
   ],
   "connections": {
-    "WhatsApp Message Aaya": { "main": [[{ "node": "Ask Mitraa", "type": "main", "index": 0 }]] },
+    "WhatsApp Message Received": { "main": [[{ "node": "Ask Mitraa", "type": "main", "index": 0 }]] },
     "Ask Mitraa": {
       "main": [[
-        { "node": "Client Ko Reply Bhejo", "type": "main", "index": 0 },
-        { "node": "Insaan Chahiye?", "type": "main", "index": 0 }
+        { "node": "Send Reply To Client", "type": "main", "index": 0 },
+        { "node": "Needs Human?", "type": "main", "index": 0 }
       ]]
     },
-    "Client Ko Reply Bhejo": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] },
-    "Insaan Chahiye?": { "main": [[{ "node": "Sharma Ji Ko Alert", "type": "main", "index": 0 }], []] }
+    "Send Reply To Client": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] },
+    "Needs Human?": { "main": [[{ "node": "Alert Agent", "type": "main", "index": 0 }], []] }
   },
   "settings": { "executionOrder": "v1" },
   "pinData": {}

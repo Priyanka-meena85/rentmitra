@@ -1,11 +1,11 @@
 {
   "name": "RentMitraa — Visit Reminder & Follow-up",
   "meta": {
-    "description": "Visit se 2 ghante pehle dono ko reminder, aur visit ke 3 ghante baad tenant se feedback. Jo lead visit ke baad thanda pad jaata tha, woh ab follow ho jaata hai.",
+    "description": "Reminds both sides 2 hours before a visit, and asks the tenant for feedback 3 hours after. Leads that used to go cold after a visit now get followed up automatically.",
     "setup": [
-      "1. Har ghante chalta hai — Schedule Trigger badal sakte ho.",
-      "2. 'Leads Lao' node ka URL apne server ka daalo.",
-      "3. Feedback ka reply 'Support Assistant' workflow ke webhook par aata hai."
+      "1. Runs every hour — the Schedule Trigger can be changed.",
+      "2. Point the 'Fetch Leads' node's URL at your server.",
+      "3. Feedback replies land on the 'Support Assistant' workflow's webhook."
     ]
   },
   "nodes": [
@@ -14,7 +14,7 @@
         "rule": { "interval": [{ "field": "cronExpression", "expression": "0 * * * *" }] }
       },
       "id": "cron",
-      "name": "Har Ghante",
+      "name": "Every Hour",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [220, 300]
@@ -30,7 +30,7 @@
         }
       },
       "id": "fetch",
-      "name": "Leads Lao",
+      "name": "Fetch Leads",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [440, 300]
@@ -38,17 +38,17 @@
     {
       "parameters": { "fieldToSplitOut": "leads", "options": {} },
       "id": "split",
-      "name": "Ek Ek Lead",
+      "name": "One Lead At A Time",
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [650, 300]
     },
     {
       "parameters": {
-        "jsCode": "// Visit ka time nikaal ke decide karo: reminder bhejna hai, follow-up, ya kuch nahi.\nconst out = [];\nconst now = new Date();\n\nfor (const item of $input.all()) {\n  const l = item.json;\n  if (!l.phone || !l.date || !l.time) continue;\n\n  const when = new Date(`${l.date} ${l.time}`);\n  if (isNaN(when.getTime())) continue;\n\n  const hoursAway = (when - now) / 3600000;\n\n  let kind = null;\n  // 2 ghante pehle ka reminder (1.5 - 2.5 ghante ki window, kyunki cron har ghante chalta hai)\n  if (hoursAway > 1.5 && hoursAway <= 2.5) kind = 'reminder';\n  // visit ke 3 ghante baad feedback\n  else if (hoursAway < -3 && hoursAway >= -4 && l.status === 'Visit Done') kind = 'followup';\n\n  if (!kind) continue;\n\n  const msg = kind === 'reminder'\n    ? `Namaste ${l.tenant} ji! Yaad dila raha hoon — aaj ${l.time} baje ${l.property} ka visit hai.\\n\\nAgent: Rohit Sharma (98765 43210)\\nVisit ID: ${l.id}\\n\\nAane me dikkat ho to bata dijiye, reschedule kar denge.`\n    : `Namaste ${l.tenant} ji! ${l.property} ka visit kaisa raha?\\n\\n1 - Pasand aaya, aage badhna hai\\n2 - Theek tha, kuch aur dekhna hai\\n3 - Pasand nahi aaya\\n\\nBas number bhej dijiye.`;\n\n  out.push({ json: { ...l, kind, message: msg } });\n}\n\nreturn out;"
+        "jsCode": "// Work out the visit time and decide: send a reminder, a follow-up, or nothing.\nconst out = [];\nconst now = new Date();\n\nfor (const item of $input.all()) {\n  const l = item.json;\n  if (!l.phone || !l.date || !l.time) continue;\n\n  const when = new Date(`${l.date} ${l.time}`);\n  if (isNaN(when.getTime())) continue;\n\n  const hoursAway = (when - now) / 3600000;\n\n  let kind = null;\n  // Reminder 2 hours ahead (1.5 - 2.5 hour window, since the cron runs hourly)\n  if (hoursAway > 1.5 && hoursAway <= 2.5) kind = 'reminder';\n  // Feedback 3 hours after the visit\n  else if (hoursAway < -3 && hoursAway >= -4 && l.status === 'Visit Done') kind = 'followup';\n\n  if (!kind) continue;\n\n  const msg = kind === 'reminder'\n    ? `Hi ${l.tenant}! Just a reminder — your visit for ${l.property} is today at ${l.time}.\\n\\nAgent: Rohit (98765 43210)\\nVisit ID: ${l.id}\\n\\nLet us know if you can't make it and we'll reschedule.`\n    : `Hi ${l.tenant}! How did the visit to ${l.property} go?\\n\\n1 - Liked it, want to proceed\\n2 - It was fine, want to see more options\\n3 - Not for me\\n\\nJust reply with the number.`;\n\n  out.push({ json: { ...l, kind, message: msg } });\n}\n\nreturn out;"
       },
       "id": "decide",
-      "name": "Kya Bhejna Hai",
+      "name": "What To Send",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [860, 300]
@@ -61,7 +61,7 @@
         "textBody": "={{ $json.message }}"
       },
       "id": "send",
-      "name": "Tenant Ko Bhejo",
+      "name": "Send To Tenant",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [1090, 300]
@@ -79,7 +79,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ to: $('Kya Bhejna Hai').item.json.phone, kind: 'visit-' + $('Kya Bhejna Hai').item.json.kind, status: 'sent', workflow: 'visit-followup' }) }}"
+        "jsonBody": "={{ JSON.stringify({ to: $('What To Send').item.json.phone, kind: 'visit-' + $('What To Send').item.json.kind, status: 'sent', workflow: 'visit-followup' }) }}"
       },
       "id": "log",
       "name": "Delivery Log",
@@ -89,11 +89,11 @@
     }
   ],
   "connections": {
-    "Har Ghante": { "main": [[{ "node": "Leads Lao", "type": "main", "index": 0 }]] },
-    "Leads Lao": { "main": [[{ "node": "Ek Ek Lead", "type": "main", "index": 0 }]] },
-    "Ek Ek Lead": { "main": [[{ "node": "Kya Bhejna Hai", "type": "main", "index": 0 }]] },
-    "Kya Bhejna Hai": { "main": [[{ "node": "Tenant Ko Bhejo", "type": "main", "index": 0 }]] },
-    "Tenant Ko Bhejo": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] }
+    "Every Hour": { "main": [[{ "node": "Fetch Leads", "type": "main", "index": 0 }]] },
+    "Fetch Leads": { "main": [[{ "node": "One Lead At A Time", "type": "main", "index": 0 }]] },
+    "One Lead At A Time": { "main": [[{ "node": "What To Send", "type": "main", "index": 0 }]] },
+    "What To Send": { "main": [[{ "node": "Send To Tenant", "type": "main", "index": 0 }]] },
+    "Send To Tenant": { "main": [[{ "node": "Delivery Log", "type": "main", "index": 0 }]] }
   },
   "settings": { "executionOrder": "v1" },
   "pinData": {}

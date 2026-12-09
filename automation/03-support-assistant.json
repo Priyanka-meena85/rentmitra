@@ -1,13 +1,13 @@
 {
   "name": "RentMitraa — Support Assistant & Handover",
   "meta": {
-    "description": "Maujooda tenants/owners ke support sawaal. Mitraa confident ho to khud jawab deta hai; confidence kam ho to turant Sharma Ji ko poore context ke saath transfer kar deta hai.",
+    "description": "Support questions from existing tenants/owners. Mitraa answers directly when confident; when confidence is low, it hands over to the agent immediately with the full context.",
     "setup": [
-      "1. Webhook URL apne WhatsApp BSP ke inbound hook me daalo, ya WhatsApp Trigger use karo.",
-      "2. 'Mitraa Se Poochho' node ka URL apne server ka daalo.",
-      "3. Handover threshold Switch node me badal sakte ho (default 0.55)."
+      "1. Put the webhook URL in your WhatsApp BSP's inbound hook, or use the WhatsApp Trigger.",
+      "2. Point the 'Ask Mitraa' node's URL at your server.",
+      "3. The handover threshold can be changed in the Switch node (default 0.55)."
     ],
-    "why": "Har sawaal ka jawab dena zaroori nahi. Galat jawab dene se achha hai insaan ko bula lena — isliye confidence check beech me hai."
+    "why": "Not every question needs an answer. A wrong answer is worse than bringing in a human — that's why the confidence check sits in the middle."
   },
   "nodes": [
     {
@@ -41,7 +41,7 @@
         "options": { "timeout": 10000 }
       },
       "id": "ask",
-      "name": "Mitraa Se Poochho",
+      "name": "Ask Mitraa",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [450, 300]
@@ -64,14 +64,14 @@
                 "combinator": "and"
               },
               "renameOutput": true,
-              "outputKey": "Mitraa Khud Jawab De"
+              "outputKey": "Mitraa Answers Directly"
             }
           ]
         },
-        "options": { "fallbackOutput": "extra", "renameFallbackOutput": "Insaan Ko Do" }
+        "options": { "fallbackOutput": "extra", "renameFallbackOutput": "Hand Over To Human" }
       },
       "id": "switch",
-      "name": "Confident Hai?",
+      "name": "Confident?",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3,
       "position": [680, 300]
@@ -92,10 +92,10 @@
         "operation": "send",
         "phoneNumberId": "={{ $env.WHATSAPP_PHONE_NUMBER_ID }}",
         "recipientPhoneNumber": "={{ $env.AGENT_WHATSAPP_NUMBER }}",
-        "textBody": "=🙋 Support mein insaan chahiye\n\n{{ $json.agentNotice }}\n\nConfidence: {{ $json.confidence }}\nMitraa ne socha: {{ $json.intent }}\n\nSeedha reply karne ke liye: {{ $json.agentWhatsApp }}"
+        "textBody": "=🙋 Support needs a human\n\n{{ $json.agentNotice }}\n\nConfidence: {{ $json.confidence }}\nMitraa's read: {{ $json.intent }}\n\nReply directly here: {{ $json.agentWhatsApp }}"
       },
       "id": "handover",
-      "name": "Sharma Ji Ko Transfer",
+      "name": "Transfer To Agent",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1,
       "position": [930, 400]
@@ -103,7 +103,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ reply: 'Ye sawaal main theek se answer nahi kar paunga — Sharma Ji khud bataayenge. Main unhe aapka message bhej raha hoon, woh jaldi reply karenge.', handled_by: 'handover' }) }}"
+        "responseBody": "={{ JSON.stringify({ reply: \"I can't answer this one precisely — our agent will get back to you directly. I'm passing your message to them now, and they'll reply shortly.\", handled_by: 'handover' }) }}"
       },
       "id": "respond-handover",
       "name": "Handover Reply",
@@ -113,15 +113,15 @@
     }
   ],
   "connections": {
-    "Support Message": { "main": [[{ "node": "Mitraa Se Poochho", "type": "main", "index": 0 }]] },
-    "Mitraa Se Poochho": { "main": [[{ "node": "Confident Hai?", "type": "main", "index": 0 }]] },
-    "Confident Hai?": {
+    "Support Message": { "main": [[{ "node": "Ask Mitraa", "type": "main", "index": 0 }]] },
+    "Ask Mitraa": { "main": [[{ "node": "Confident?", "type": "main", "index": 0 }]] },
+    "Confident?": {
       "main": [
         [{ "node": "Auto Reply", "type": "main", "index": 0 }],
-        [{ "node": "Sharma Ji Ko Transfer", "type": "main", "index": 0 }]
+        [{ "node": "Transfer To Agent", "type": "main", "index": 0 }]
       ]
     },
-    "Sharma Ji Ko Transfer": { "main": [[{ "node": "Handover Reply", "type": "main", "index": 0 }]] }
+    "Transfer To Agent": { "main": [[{ "node": "Handover Reply", "type": "main", "index": 0 }]] }
   },
   "settings": { "executionOrder": "v1" },
   "pinData": {}

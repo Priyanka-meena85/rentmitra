@@ -19,7 +19,7 @@ async function handleProperties(req, res, pathname, method, query, parseBody, se
     const newProp = {
       id: 'FLAT-' + Math.floor(100 + Math.random() * 900),
       title: body.title || 'New Verified Flat',
-      locality: body.locality || 'Indirapuram',
+      locality: body.locality || 'Central District',
       fullAddress: body.fullAddress || `${body.title}, ${body.locality}`,
       rent: parseInt(body.rent) || 12000,
       deposit: parseInt(body.deposit) || 24000,
@@ -29,7 +29,7 @@ async function handleProperties(req, res, pathname, method, query, parseBody, se
       allowed: body.allowed || 'Family / Bachelor Both',
       status: body.status || 'Available',
       vacantDays: body.status === 'Available' ? 1 : 0,
-      owner: body.owner || 'Sharma Ji Verified Owner',
+      owner: body.owner || 'Verified Owner',
       availableFrom: body.availableFrom || 'Immediate',
       badge: 'New Verified',
       images: body.images || ['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80'],

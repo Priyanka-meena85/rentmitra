@@ -1,5 +1,5 @@
 /**
- * RentWala - Sharma Rentals
+ * RentMitraa
  * Centralized API Client (REST API + LocalStorage Fallback)
  */
 

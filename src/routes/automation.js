@@ -40,7 +40,7 @@ function agentWaLink(text) {
 
 function upiLink(amount, note) {
   // Standard UPI deep link. The payee VPA comes from env so it is never hard-coded.
-  const vpa = process.env.UPI_VPA || 'sharmarentals@upi';
+  const vpa = process.env.UPI_VPA || 'rentmitraa@upi';
   const name = encodeURIComponent(process.env.UPI_NAME || BRAND.name);
   return `upi://pay?pa=${vpa}&pn=${name}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
 }
@@ -216,7 +216,7 @@ module.exports = async function handleAutomation(req, res, pathname, method, par
       window: windowDays,
       count: out.length,
       skipped,
-      note: 'Platform ye messages khud nahi bhejta. n8n (WhatsApp Business API ke saath) bhejta hai, ya aap manually Send dabate ho.',
+      note: 'The platform does not send these messages itself. n8n (with the WhatsApp Business API) sends them, or you press Send manually.',
       reminders: out
     });
   }
