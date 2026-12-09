@@ -5,24 +5,33 @@
    ===================================================================== */
 
 /* ---------- 1. TOKENS ----------
-   THREE-COLOUR SYSTEM. Everything on the site resolves to one of three
-   brand colours plus a neutral grey ramp. Change the three values in
-   "SOURCE" below and the whole site follows.
+   BRAND SYSTEM, matched to the logo (orange house mark + indigo wordmark):
 
-     PRIMARY    #3730A3  Indigo  — buttons, links, icons, active states
-     SECONDARY  #1E293B  Slate   — headings, dark panels, footer
-     HIGHLIGHT  #F59E0B  Amber   — prices, badges, the one thing per screen
-                                   that must be noticed
+     PRIMARY    #3730A3  Indigo  — nav, links, headings' emphasis, the wordmark
+     ACCENT     #B45309  Amber/orange (terra) — primary buttons, prices, the
+                                   hero's one highlighted line; matches the
+                                   house mark, so it is NOT sparse — it is the
+                                   main call-to-action colour across the site
+     SECONDARY  #1E293B  Slate   — body text, dark panels, footer
+     SUCCESS    #047857  Green (olive) — "Available"/verified badges and every
+                                   WhatsApp touchpoint (WhatsApp green is a
+                                   recognised convention — it must stay green
+                                   regardless of site theme)
+     ALERT      #B91C1C  Red (maroon) — overdue/vacant/cancel warnings
 
-   The older --rm-terra / --rm-char / --rm-olive / --rm-maroon / --rm-cream
-   names are kept as ALIASES so the 32 generated pages and the homepage keep
-   working. They no longer name their own colours: terra -> primary,
-   char -> secondary, cream -> neutral surfaces, olive -> primary (positive),
-   maroon -> secondary (neutral/problem). Nothing outside this block needs
-   to know that.
+   An earlier pass collapsed terra/olive into indigo and maroon into slate to
+   force a strict 3-colour palette. In practice that meant almost nothing on
+   the page was actually orange (so it stopped matching the logo), and the
+   WhatsApp button rendered indigo instead of WhatsApp green (a real bug, not
+   a style choice). This restores five distinct, meaningful colours: indigo
+   and amber as the two brand colours (matching the logo exactly), slate as
+   neutral structure, and green/red kept OUTSIDE the brand palette as pure
+   status colours (same pattern as Stripe/Linear/GitHub) — the older --rm-terra
+   / --rm-char / --rm-olive / --rm-maroon / --rm-cream names are kept so the
+   32 generated pages and the homepage don't need touching class-by-class.
    ------------------------------------------------------------------ */
 :root {
-  /* ---- SOURCE: the only three brand colours ---- */
+  /* ---- SOURCE: the two brand colours ---- */
   --rm-primary:#3730A3;
   --rm-secondary:#1E293B;
   --rm-highlight:#F59E0B;
@@ -41,29 +50,29 @@
   --rm-h-50:#FFFBEB;  --rm-h-100:#FEF3C7; --rm-h-200:#FDE68A; --rm-h-300:#FCD34D;
   --rm-h-500:#F59E0B; --rm-h-600:#D97706; --rm-h-700:#B45309;
 
-  /* ================= ALIASES (do not add new uses) ================= */
-  /* surfaces: were warm cream, now neutral */
+  /* ================= ALIASES ================= */
+  /* surfaces: neutral, unchanged */
   --rm-cream-50:#FFFFFF;  --rm-cream-100:#F8FAFC; --rm-cream-200:#F1F5F9;
   --rm-cream-300:#E8EDF5; --rm-cream-400:#D7DFEC;
-  /* primary */
-  --rm-terra-100:var(--rm-p-100); --rm-terra-200:var(--rm-p-200); --rm-terra-500:var(--rm-p-500);
-  --rm-terra-600:var(--rm-p-600); --rm-terra-700:var(--rm-p-700); --rm-terra-800:var(--rm-p-800);
-  --rm-terra-900:var(--rm-p-900);
+  /* accent -> real amber/orange, matching the logo's house mark */
+  --rm-terra-100:#FEF3C7; --rm-terra-200:#FDE68A; --rm-terra-500:#F59E0B;
+  --rm-terra-600:#D97706; --rm-terra-700:#B45309; --rm-terra-800:#92400E;
+  --rm-terra-900:#78350F;
   /* secondary */
   --rm-char-700:var(--rm-s-700); --rm-char-800:var(--rm-s-800);
   --rm-char-900:var(--rm-s-900); --rm-char-950:var(--rm-s-950);
-  /* "positive / solution" tone -> primary */
-  --rm-olive-50:var(--rm-p-50);  --rm-olive-100:var(--rm-p-100);
-  --rm-olive-600:var(--rm-p-600); --rm-olive-700:var(--rm-p-700);
-  /* "problem" tone -> neutral slate, so amber stays the only attention colour */
-  --rm-maroon-50:var(--rm-s-50);  --rm-maroon-100:var(--rm-s-200);
-  --rm-maroon-700:var(--rm-s-600); --rm-maroon-800:var(--rm-s-700);
+  /* success -> real green (status colour, kept outside the 2-colour brand) */
+  --rm-olive-50:#ECFDF5;  --rm-olive-100:#D1FAE5;
+  --rm-olive-600:#059669; --rm-olive-700:#047857;
+  /* alert -> real red (status colour, kept outside the 2-colour brand) */
+  --rm-maroon-50:#FEF2F2;  --rm-maroon-100:#FEE2E2;
+  --rm-maroon-700:#B91C1C; --rm-maroon-800:#991B1B;
   /* text greys */
   --rm-stone-300:var(--rm-s-300); --rm-stone-400:var(--rm-s-400);
   --rm-stone-500:var(--rm-s-500); --rm-stone-600:var(--rm-s-600); --rm-stone-700:var(--rm-s-700);
 
   --rm-line:rgba(100,116,139,.22);
-  --rm-line-strong:rgba(55,48,163,.22);
+  --rm-line-strong:rgba(180,83,9,.22);
 
   /* Headings use the sans at tight tracking — reads more professional than a
      display serif for a global product. To bring the serif back, set this to

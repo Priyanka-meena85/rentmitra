@@ -26,19 +26,25 @@
 
   <script>
     /* ------------------------------------------------------------------
-       THREE-COLOUR SYSTEM — kept in step with assets/css/rm.css.
+       BRAND SYSTEM — kept in step with assets/css/rm.css. See that file's
+       top comment for the full reasoning; short version: the logo is an
+       orange house mark + an indigo wordmark, so the site needs BOTH
+       colours to actually show up, not just indigo everywhere.
 
-         PRIMARY    #3730A3  Indigo  — buttons, links, icons, active states
-         SECONDARY  #1E293B  Slate   — headings, dark panels, footer
-         HIGHLIGHT  #F59E0B  Amber   — prices, badges, the one thing that
-                                       must be noticed on a screen
+         PRIMARY    #3730A3  Indigo  — nav, links, headings' emphasis
+         ACCENT     #B45309  Amber/orange (terracotta) — primary buttons,
+                                       prices, the hero's highlighted line
+         SECONDARY  #1E293B  Slate   — body text, dark panels, footer
+         SUCCESS    #047857  Green (olive) — status badges + WhatsApp
+                                       (WhatsApp green is a fixed convention)
+         ALERT      #B91C1C  Red (maroon) — overdue/vacant/cancel warnings
 
        The palette NAMES below (terracotta / cream / charcoal / olive /
        maroon) are legacy aliases. Thousands of utility classes across this
        page use them, so remapping the values here recolours the whole page
-       without touching a single class. They no longer name their own
-       colours: terracotta -> primary, cream -> neutral surfaces,
-       charcoal -> secondary, olive -> primary, maroon -> neutral slate.
+       without touching a single class: terracotta -> accent (amber/orange),
+       cream -> neutral surfaces, charcoal -> secondary, olive -> success
+       (green), maroon -> alert (red).
        ------------------------------------------------------------------ */
     tailwind.config = {
       theme: {
@@ -80,14 +86,14 @@
               300: '#E8EDF5',
             },
             terracotta: {
-              50: '#EEF2FF',
-              100: '#E0E7FF',
-              200: '#C7D2FE',
-              500: '#6366F1',
-              600: '#4F46E5',
-              700: '#4338CA',
-              800: '#3730A3',
-              900: '#312E81',
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+              800: '#92400E',
+              900: '#78350F',
             },
             charcoal: {
               700: '#334155',
@@ -96,19 +102,26 @@
               950: '#020617',
             },
             olive: {
-              50: '#EEF2FF',
-              100: '#E0E7FF',
-              600: '#4F46E5',
-              700: '#4338CA',
-              800: '#3730A3',
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
             },
             maroon: {
-              50: '#F8FAFC',
-              100: '#E2E8F0',
-              600: '#475569',
-              700: '#334155',
-              800: '#1E293B',
-              900: '#0F172A',
+              50: '#FEF2F2',
+              100: '#FEE2E2',
+              200: '#FECACA',
+              300: '#FCA5A5',
+              400: '#F87171',
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+              900: '#7F1D1D',
             }
           },
           fontFamily: {
@@ -121,7 +134,7 @@
             'warm-soft': '0 20px 40px -15px rgba(55, 48, 163, 0.08), 0 0 20px 0 rgba(15, 23, 42, 0.04)',
             'warm-card': '0 24px 48px -12px rgba(30, 41, 59, 0.12), 0 10px 20px -5px rgba(15, 23, 42, 0.06)',
             'arch': '0 30px 60px -15px rgba(55, 48, 163, 0.28)',
-            'pill': '0 8px 24px -6px rgba(55, 48, 163, 0.35)',
+            'pill': '0 8px 24px -6px rgba(180, 83, 9, 0.35)',
           }
         }
       }
@@ -131,14 +144,14 @@
   <style>
     /* Unique Design System Specifics */
     :root {
-      /* Legacy names, three-colour values. See the tailwind.config
-         comment above — terracotta is now the indigo primary. */
+      /* Legacy names. See the tailwind.config comment above — terracotta is
+         the amber/orange accent, olive is success green, maroon is alert red. */
       --bg-cream: #F8FAFC;
       --bg-beige: #F1F5F9;
-      --primary-terracotta: #4338CA;
+      --primary-terracotta: #B45309;
       --dark-charcoal: #0F172A;
-      --accent-olive: #4338CA;
-      --accent-maroon: #334155;
+      --accent-olive: #047857;
+      --accent-maroon: #B91C1C;
     }
 
     html, body {
@@ -1048,13 +1061,6 @@
 
     <!-- ==================== PREMIUM LUXURY FOOTER ==================== -->
     <!-- Shared footer (assets/js/rm-shell.js) -->
-    <!-- Backend status pill. Lived in the old footer; initData() still
-         updates it to show whether the Node API answered. -->
-    <div id="backendStatusBadge" class="hidden" style="position:fixed;left:16px;bottom:16px;z-index:60;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#0F172A;color:#fff;font-size:11px;font-weight:700;box-shadow:0 8px 24px -8px rgba(15,23,42,.5)">
-      <span style="width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block"></span>
-      <span id="backendStatusText">Connecting...</span>
-    </div>
-
     <div id="rm-footer-slot"></div>
 
     <!-- DEDICATED FULL-PAGE INTERFACE: TENANT PORTAL PAGE -->
@@ -2580,26 +2586,6 @@
   </div>
 
 
-  <!-- ==================== FLOATING WHATSAPP BUTTON WITH PULSE ANIMATION ==================== -->
-  <aside class="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-    <!-- Hovering Tooltip -->
-    <div class="hidden md:flex items-center gap-2 bg-charcoal-900/90 backdrop-blur-md text-white text-xs font-semibold px-3.5 py-2 rounded-full shadow-lg border border-white/10 pointer-events-none">
-      <span class="w-2 h-2 rounded-full bg-olive-500 animate-ping"></span>
-      <span>We are online — start a chat</span>
-    </div>
-
-    <!-- Pulsing WhatsApp Button -->
-    <a 
-      href="https://wa.me/919876543210?text=Hello,%20I%20would%20like%20to%20view%20a%20property"
-      target="_blank" 
-      rel="noopener noreferrer"
-      aria-label="Direct WhatsApp Enquiry"
-      class="w-14 h-14 rounded-full bg-olive-700 hover:bg-olive-800 text-white flex items-center justify-center text-2xl shadow-xl pulse-wa transition-transform hover:scale-110 active:scale-95"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-    </a>
-  </aside>
-
   <!-- ==================== MODAL 5: TENANT PROFILE MODAL ==================== -->
   <div id="tenantProfileModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeTenantProfileModal()" class="fixed inset-0 bg-charcoal-950/60 backdrop-blur-sm"></div>
@@ -3307,12 +3293,6 @@
           const healthRes = await fetch('/api/health');
           if (healthRes.ok) {
             isBackendConnected = true;
-            const statusBadge = document.getElementById('backendStatusBadge');
-            const statusText = document.getElementById('backendStatusText');
-            if (statusBadge && statusText) {
-              statusBadge.classList.remove('hidden');
-              statusText.innerText = "Node.js Server LIVE";
-            }
 
             const propsRes = await fetch('/api/properties');
             if (propsRes.ok) {
