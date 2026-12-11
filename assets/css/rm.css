@@ -113,8 +113,14 @@ body.rm-body::before{
     radial-gradient(circle at 50% 92%,rgba(224,231,255,.32) 0%,transparent 52%);
 }
 .rm-body img{max-width:100%;display:block}
-.rm-body a,.rm-header a,.rm-footer a{color:inherit;text-decoration:none}
-.rm-body button,.rm-header button,.rm-footer button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+/* :where() keeps these resets at zero specificity contribution for the
+   container part, so any component class below (.rm-iconbtn, .rm-btn--*,
+   etc.) always wins on color/decoration regardless of whether it's applied
+   to an <a> or a <button> — without this, "tag+class" base resets like
+   ".rm-header a{color:inherit}" silently outrank "class-only" component
+   rules and the icon/text renders in the wrong (inherited) color. */
+:where(.rm-body,.rm-header,.rm-footer) a{color:inherit;text-decoration:none}
+:where(.rm-body,.rm-header,.rm-footer) button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .rm-body h1,.rm-body h2,.rm-body h3,.rm-body h4{font-family:var(--rm-serif);font-weight:800;line-height:1.14;letter-spacing:-.025em;margin:0}
 .rm-body p{margin:0}
 .rm-body ul,.rm-body ol,.rm-header ul,.rm-footer ul{margin:0;padding:0;list-style:none}
