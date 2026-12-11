@@ -351,13 +351,13 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-    // HTML must revalidate or users keep seeing yesterday's build.
-    // Fingerprint-free assets get a short cache; images get a long one.
-    const cache = ext === '.html'
-      ? 'no-cache'
-      : (ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.svg' || ext === '.ico')
-        ? 'public, max-age=604800'
-        : 'public, max-age=3600';
+    // HTML and other fingerprint-free assets (CSS/JS) must revalidate on every
+    // load, or users keep seeing yesterday's build after an edit. Last-Modified
+    // below still lets the browser get a cheap 304 when nothing changed.
+    // Images are fingerprinted-enough in practice (rarely edited) to cache long.
+    const cache = (ext === '.png' || ext === '.jpg' || ext === '.jpeg' || ext === '.svg' || ext === '.ico')
+      ? 'public, max-age=604800'
+      : 'no-cache';
 
     res.writeHead(200, {
       'Content-Type': contentType,

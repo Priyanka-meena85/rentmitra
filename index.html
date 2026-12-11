@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,6 +17,7 @@
   
   <!-- RentMitraa shared design system (header, footer, feature pages) -->
   <link rel="stylesheet" href="/assets/css/rm.css" />
+  <link rel="icon" href="/logo.png" />
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -229,16 +230,6 @@
       animation: pulse-dot 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
 
-    /* Floating WhatsApp button pulse */
-    @keyframes pulse-whatsapp {
-      0% { box-shadow: 0 0 0 0 rgba(77, 124, 15, 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(77, 124, 15, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(77, 124, 15, 0); }
-    }
-    .pulse-wa {
-      animation: pulse-whatsapp 2.2s infinite;
-    }
-
     /* Hide scrollbars for pill lists */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -347,6 +338,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#3730A3" />
 
 </head>
 <body class="bg-[#FFFFFF] text-charcoal-900 antialiased selection:bg-terracotta-200 selection:text-terracotta-900">
@@ -1362,12 +1354,12 @@
         </div>
       </div>
 
-      <!-- Bento Card 3: Vacant & Nuksaan (Red Light - SPECIAL VACANT LOSS HIGHLIGHT) -->
+      <!-- Bento Card 3: Vacant Loss Alert (Red Light - SPECIAL VACANT LOSS HIGHLIGHT) -->
       <div class="bg-maroon-50 rounded-3xl p-5 border-2 border-maroon-600 shadow-warm-card flex flex-col justify-between relative overflow-hidden">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-maroon-600 blink-red"></span>
-            <span class="text-xs font-bold uppercase tracking-wider text-maroon-900">Vacant Nuksaan Alert</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-maroon-900">Vacant Loss Alert</span>
           </div>
           <div class="w-9 h-9 rounded-xl bg-maroon-100 text-maroon-800 flex items-center justify-center">
             <i class="fa-solid fa-arrow-trend-down text-sm"></i>
@@ -1376,7 +1368,7 @@
         <div class="my-3">
           <div class="flex items-baseline gap-2">
             <p id="bentoVacantProps" class="font-serif text-4xl font-black text-maroon-900">12</p>
-            <span class="text-xs font-bold text-maroon-700">Khali Flats</span>
+            <span class="text-xs font-bold text-maroon-700">Empty Flats</span>
           </div>
           <!-- SPECIAL VACANT LOSS TEXT -->
           <div class="mt-1 bg-white/90 p-2 rounded-xl border border-maroon-200 text-xs">
@@ -1401,12 +1393,12 @@
         <div class="my-3">
           <p id="bentoCommission" class="font-serif text-4xl font-black text-terracotta-800">₹60,000</p>
           <p class="text-xs font-semibold text-terracotta-700 mt-1 flex items-center gap-1">
-            <i class="fa-solid fa-money-bill-wave"></i> Commission Bania Deal
+            <i class="fa-solid fa-money-bill-wave"></i> Commission Earned This Month
           </p>
         </div>
         <div class="text-[11px] text-terracotta-800 border-t border-terracotta-200/80 pt-2 flex justify-between">
-          <span>Mila: <b class="text-olive-700">₹48,000</b></span>
-          <span>Baki: <b class="text-maroon-700">₹12,000</b></span>
+          <span>Received: <b class="text-olive-700">₹48,000</b></span>
+          <span>Pending: <b class="text-maroon-700">₹12,000</b></span>
         </div>
       </div>
 
@@ -1433,8 +1425,8 @@
         </div>
 
         <div class="flex justify-between items-center text-xs font-semibold">
-          <span class="text-olive-700"><i class="fa-solid fa-circle-check mr-1"></i> Aaya: ₹3,80,000</span>
-          <span class="text-maroon-700"><i class="fa-solid fa-clock mr-1"></i> Baki: ₹70,000 (Late + Due)</span>
+          <span class="text-olive-700"><i class="fa-solid fa-circle-check mr-1"></i> Received: ₹3,80,000</span>
+          <span class="text-maroon-700"><i class="fa-solid fa-clock mr-1"></i> Pending: ₹70,000 (Late + Due)</span>
         </div>
       </div>
 
@@ -1442,7 +1434,7 @@
       <div class="bg-white rounded-3xl p-6 border border-amber-200/80 shadow-warm-soft flex flex-col justify-between">
         <div class="flex items-center justify-between mb-2">
           <div>
-            <h3 class="font-serif text-lg font-bold text-charcoal-900">Aaj Ki Site Visits</h3>
+            <h3 class="font-serif text-lg font-bold text-charcoal-900">Today's Site Visits</h3>
             <p class="text-xs text-stone-500">Scheduled for today</p>
           </div>
           <div class="flex items-center gap-1.5 px-3 py-1 bg-terracotta-100 text-terracotta-800 rounded-full text-xs font-bold">
@@ -1471,7 +1463,7 @@
 
         <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-amber-100">
           <span>Agent assigned: R. Mehta</span>
-          <button onclick="switchAdminTab('leadsTab')" class="text-terracotta-700 font-bold hover:underline">Sabhi Leads Dekhein →</button>
+          <button onclick="switchAdminTab('leadsTab')" class="text-terracotta-700 font-bold hover:underline">View All Leads →</button>
         </div>
       </div>
 
@@ -1521,9 +1513,9 @@
             <span class="text-xs font-semibold text-stone-500">Filter:</span>
             <select id="adminPropFilter" onchange="renderAdminPropertyTable()" class="bg-cream-100 text-xs font-bold rounded-full px-3 py-1.5 border border-amber-300">
               <option value="all">All Properties</option>
-              <option value="Vacant">Sirf Vacant (Khali)</option>
-              <option value="Rented">Sirf Rented</option>
-              <option value="Booked">Sirf Booked</option>
+              <option value="Vacant">Vacant Only</option>
+              <option value="Rented">Rented Only</option>
+              <option value="Booked">Booked Only</option>
             </select>
           </div>
         </div>
@@ -1535,7 +1527,7 @@
               <i class="fa-solid fa-calculator"></i>
             </div>
             <div>
-              <h4 class="font-bold text-maroon-900 text-xs sm:text-sm">Vacant Loss Calculator (Khali Property Ka Nuksaan)</h4>
+              <h4 class="font-bold text-maroon-900 text-xs sm:text-sm">Vacant Loss Calculator</h4>
               <p class="text-[11px] text-stone-600">Real-Time Vacancy Loss Tool</p>
             </div>
           </div>
@@ -1551,7 +1543,7 @@
               <input type="range" id="calcDaysRange" min="1" max="60" value="15" oninput="runVacantLossCalc()" class="accent-maroon-700 cursor-pointer w-28">
             </div>
             <div class="bg-white px-3 py-2 rounded-xl border border-maroon-300 text-center shadow-sm">
-              <span class="text-[9px] text-stone-500 uppercase font-bold block">Live Nuksaan</span>
+              <span class="text-[9px] text-stone-500 uppercase font-bold block">Live Loss</span>
               <span id="calcLossResult" class="font-serif font-black text-sm text-maroon-800">₹6,000</span>
             </div>
           </div>
@@ -1562,7 +1554,7 @@
             <thead>
               <tr class="bg-cream-200/80 text-charcoal-900 text-xs uppercase font-serif tracking-wider border-b border-amber-200">
                 <th class="p-4">Property</th>
-                <th class="p-4">Owner Naam</th>
+                <th class="p-4">Owner Name</th>
                 <th class="p-4">Rent / Deposit</th>
                 <th class="p-4">Current Status</th>
                 <th class="p-4">Days empty / loss</th>
@@ -1617,7 +1609,7 @@
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-cream-200/80 text-charcoal-900 text-xs uppercase font-serif tracking-wider border-b border-amber-200">
-                <th class="p-4">Tenant Naam & Profile</th>
+                <th class="p-4">Tenant Name & Profile</th>
                 <th class="p-4">Allotted Property</th>
                 <th class="p-4">Phone Number</th>
                 <th class="p-4">Monthly Rent</th>
@@ -1820,7 +1812,7 @@
                 <select id="agrPeriod" class="w-full text-xs p-2 rounded-xl border border-amber-300 bg-white" onchange="syncAgreementPreview()">
                   <option value="11">11 months (standard)</option>
                   <option value="22">22 months</option>
-                  <option value="36">3 Saal</option>
+                  <option value="36">36 months</option>
                 </select>
               </div>
             </div>
@@ -1923,9 +1915,9 @@
               <tr class="bg-cream-200/80 text-charcoal-900 text-xs uppercase font-serif tracking-wider border-b border-amber-200">
                 <th class="p-4">Ticket ID & Date</th>
                 <th class="p-4">Tenant & Property</th>
-                <th class="p-4">Samasya (Complaint)</th>
+                <th class="p-4">Complaint</th>
                 <th class="p-4">Photo Proof</th>
-                <th class="p-4">Assigned Mistri</th>
+                <th class="p-4">Assigned Tradesperson</th>
                 <th class="p-4">Status</th>
                 <th class="p-4 text-right">Actions</th>
               </tr>
@@ -2206,7 +2198,7 @@
 
         <!-- Nearby Distances -->
         <div>
-          <h4 class="font-serif text-sm font-bold text-charcoal-900 mb-2.5">Pass Ki Zaroori Jagah (Nearby Distances)</h4>
+          <h4 class="font-serif text-sm font-bold text-charcoal-900 mb-2.5">Nearby Distances</h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div class="p-2.5 rounded-xl bg-white border border-stone-200">
               <p class="text-[10px] text-stone-500">Metro Station</p>
@@ -2559,13 +2551,13 @@
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block font-bold text-stone-700 mb-1">Owner Ka Naam</label>
-            <input id="newPropOwner" placeholder="Makan Malik" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50">
+            <label class="block font-bold text-stone-700 mb-1">Owner's Name</label>
+            <input id="newPropOwner" placeholder="Property Owner" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50">
           </div>
           <div>
             <label class="block font-bold text-stone-700 mb-1">Initial Status</label>
             <select id="newPropStatus" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50">
-              <option value="Available">Available (Khali)</option>
+              <option value="Available">Available</option>
               <option value="Rented">Rented</option>
               <option value="Booked">Booked</option>
             </select>
@@ -2617,7 +2609,7 @@
       </div>
       <form onsubmit="handleAddTenantSubmit(event)" class="space-y-3 text-xs">
         <div>
-          <label class="block font-bold text-stone-700 mb-1">Tenant Ka Naam *</label>
+          <label class="block font-bold text-stone-700 mb-1">Tenant's Name *</label>
           <input id="modalTenantName" required placeholder="e.g. A. Kapoor" class="w-full p-2.5 rounded-xl border border-amber-200 bg-cream-50 focus:outline-none">
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -2682,7 +2674,7 @@
           <label class="block font-bold text-stone-700 mb-1.5 uppercase text-[10px]">1. Budget Range</label>
           <div class="space-y-1.5">
             <label class="flex items-center gap-2 cursor-pointer font-medium text-stone-700">
-              <input type="radio" name="sidebarBudget" value="" checked class="accent-terracotta-700"> Sabhi Budget
+              <input type="radio" name="sidebarBudget" value="" checked class="accent-terracotta-700"> Any Budget
             </label>
             <label class="flex items-center gap-2 cursor-pointer font-medium text-stone-700">
               <input type="radio" name="sidebarBudget" value="5k-10k" class="accent-terracotta-700"> ₹5,000 - ₹10,000
@@ -2934,7 +2926,7 @@
     <div class="relative bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 border border-amber-200 shadow-2xl z-10 animate-fade-in text-xs max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-100">
         <div>
-          <h3 class="font-serif text-lg font-bold text-charcoal-900">Assign Mistri</h3>
+          <h3 class="font-serif text-lg font-bold text-charcoal-900">Assign Tradesperson</h3>
           <p class="text-[11px] text-stone-500">Ticket ID: <span id="assignModalTicketId" class="font-mono font-bold text-terracotta-700"></span></p>
         </div>
         <button onclick="closeAssignMistriModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-stone-200 flex items-center justify-center text-stone-600">
@@ -2943,7 +2935,7 @@
       </div>
       <div class="space-y-3">
         <div>
-          <label class="block font-bold text-stone-700 mb-1">Mistri Name & Contact</label>
+          <label class="block font-bold text-stone-700 mb-1">Tradesperson Name & Contact</label>
           <select id="assignMistriSelect" class="w-full p-2.5 rounded-xl border border-amber-300 bg-cream-50 font-semibold text-xs">
             <option value="Raju Plumber (+91 98765 11223)">Raju Plumber (+91 98765 11223)</option>
             <option value="Mohan Electrician (+91 98765 33445)">Mohan Electrician (+91 98765 33445)</option>
@@ -3203,7 +3195,7 @@
 
     // Seed Complaints / Maintenance
     const DEFAULT_COMPLAINTS = [
-      { id: "TKT-401", date: "24 Nov", tenant: "R. Verma", property: "Flat 204", issue: "Master bathroom tap is leaking", category: "Plumbing", photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80", mistri: "Raju Mistri (Plumber - 9811199000)", status: "In Progress" },
+      { id: "TKT-401", date: "24 Nov", tenant: "R. Verma", property: "Flat 204", issue: "Master bathroom tap is leaking", category: "Plumbing", photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80", mistri: "Raju (Plumber - 9811199000)", status: "In Progress" },
       { id: "TKT-402", date: "22 Nov", tenant: "Amit Singhal", property: "Flat 302", issue: "Balcony light socket is sparking", category: "Electricity", photo: "https://images.unsplash.com/photo-1558227691-41ea78d1f631?auto=format&fit=crop&w=200&q=80", mistri: "Sonu Wireman (Electrician)", status: "Done" }
     ];
 
@@ -4506,10 +4498,10 @@
             <td class="p-4">
               ${p.status === 'Available' ? `
                 <div class="text-maroon-800 font-semibold">
-                  <p>${p.vacantDays} Din Se Khali</p>
-                  <p class="font-extrabold font-serif text-maroon-900">₹${lossAmount.toLocaleString('en-IN')} Nuksaan</p>
+                  <p>Vacant ${p.vacantDays} days</p>
+                  <p class="font-extrabold font-serif text-maroon-900">₹${lossAmount.toLocaleString('en-IN')} lost</p>
                 </div>
-              ` : `<span class="text-stone-400">0 Din (Occupied)</span>`}
+              ` : `<span class="text-stone-400">0 days (Occupied)</span>`}
             </td>
             <td class="p-4 text-right space-x-1 whitespace-nowrap">
               <button onclick="togglePropStatus('${p.id}', 'Available')" class="px-2 py-1 rounded-full bg-cream-200 text-stone-800 text-[10px] font-bold hover:bg-stone-300" title="Mark Vacant">Vacant</button>
@@ -5056,7 +5048,7 @@
               </span>
             </td>
             <td class="p-4 text-right space-x-1 whitespace-nowrap">
-              <button onclick="reassignMistri('${c.id}')" class="px-2 py-1 rounded-full bg-cream-200 text-stone-800 text-[10px] font-bold">Assign Mistri</button>
+              <button onclick="reassignMistri('${c.id}')" class="px-2 py-1 rounded-full bg-cream-200 text-stone-800 text-[10px] font-bold">Assign Tradesperson</button>
               <button onclick="toggleComplaintStatus('${c.id}')" class="px-2 py-1 rounded-full bg-olive-100 text-olive-800 text-[10px] font-bold">Mark Done</button>
             </td>
           </tr>
@@ -5086,7 +5078,7 @@
         saveState();
         renderAdminMaintenanceTable();
         closeAssignMistriModal();
-        showToast(`Mistri assigned to ticket ${currentAssignTicketId}!`, "success");
+        showToast(`Tradesperson assigned to ticket ${currentAssignTicketId}!`, "success");
       }
     }
 
@@ -5116,7 +5108,7 @@
         issue: randomIssue,
         category: "Plumbing",
         photo: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=200&q=80",
-        mistri: "Raju Mistri (Plumber)",
+        mistri: "Raju (Plumber)",
         status: "Pending"
       });
       saveState();

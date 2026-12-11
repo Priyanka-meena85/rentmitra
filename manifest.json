@@ -4,7 +4,7 @@
   "description": "The trusted platform to rent, buy, sell and manage property",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFBF5",
+  "background_color": "#F8FAFC",
   "theme_color": "#3730A3",
   "icons": [
     {

@@ -254,7 +254,7 @@
         '<div>' +
           '<div class="rm-footer__brand"><img src="' + url('logo.png') + '" alt="" width="40" height="40">' +
           '<span>Rent<span style="color:var(--rm-terra-500)">Mitraa</span></span></div>' +
-          '<p style="font-size:.86rem;line-height:1.7;max-width:330px;color:#A8A29E">' + esc(B.tagline) +
+          '<p style="font-size:.86rem;line-height:1.7;max-width:330px;color:#94A3B8">' + esc(B.tagline) +
           '</p>' +
           '<div class="rm-footer__social" style="margin-top:20px">' +
             '<a href="' + waLink('Hello!') + '" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>' +

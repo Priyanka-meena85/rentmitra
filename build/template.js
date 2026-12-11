@@ -22,7 +22,7 @@ const wa = txt => `https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(txt
 /* ------------------------------------------------------------------ */
 function head({ title, desc, rel, canonical, jsonld }) {
   return `<!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,7 +36,7 @@ function head({ title, desc, rel, canonical, jsonld }) {
 <meta property="og:image" content="${BRAND.domain}/logo.png">
 <meta property="og:site_name" content="${esc(BRAND.name)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C2410C">
+<meta name="theme-color" content="#3730A3">
 <link rel="icon" href="${rel}logo.png">
 <link rel="manifest" href="${rel}manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
